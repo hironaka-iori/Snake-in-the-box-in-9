@@ -33,7 +33,7 @@ worker() {
   for k in $(seq 1 1000000); do
     # fresh seed per run (a restart must not repeat earlier runs): machine, worker, clock, k
     s=$(( ((M*10 + j) << 40) + ($(date +%s%N) / 1000 + k) % (1 << 40) ))
-    f=$OUT/w${j}_$k.txt
+    f=$OUT/w${j}_${L0}_$k.txt
     case $VAR in
       sym)   bin/sym -n 9 -s $s -t 600 -r 188 -b $((4 + k%2)) -T 0.$((65 + 25*(k%2))) -o $f ;;
       q8)    python3 src/q8prime.py $s $OUT/init_$j.txt > /dev/null &&
@@ -48,6 +48,7 @@ worker() {
     found $f
   done
 }
+L0=$(date +%s)   # launch stamp in log names: a relaunch does not overwrite earlier logs
 echo "fleet $VAR machine $M jobs $JOBS started $(date -u), logs in $OUT"
 for j in $(seq 0 $((JOBS-1))); do worker $j & done
 wait
