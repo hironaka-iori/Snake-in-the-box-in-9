@@ -5,10 +5,10 @@ Requirements: gcc, python3; the `window` variant also needs `ortools` (the scrip
 
 ## Launch lines (run from the repository root)
 ```
-nohup milestones/40-lower-bound-search/src/fleet.sh sym    M > fleet_sym_M.out    2>&1 &
-nohup milestones/40-lower-bound-search/src/fleet.sh q8     M > fleet_q8_M.out     2>&1 &
-nohup milestones/40-lower-bound-search/src/fleet.sh window M > fleet_window_M.out 2>&1 &
-nohup milestones/40-lower-bound-search/src/fleet.sh plain  M > fleet_plain_M.out  2>&1 &
+setsid nohup milestones/40-lower-bound-search/src/fleet.sh sym    M > fleet_sym_M.out    2>&1 < /dev/null &
+setsid nohup milestones/40-lower-bound-search/src/fleet.sh q8     M > fleet_q8_M.out     2>&1 < /dev/null &
+setsid nohup milestones/40-lower-bound-search/src/fleet.sh window M > fleet_window_M.out 2>&1 < /dev/null &
+setsid nohup milestones/40-lower-bound-search/src/fleet.sh plain  M > fleet_plain_M.out  2>&1 < /dev/null &
 ```
 Optional third argument: number of parallel workers (default 4).
 
@@ -26,7 +26,9 @@ Bash wait (run_in_background, timeout 7000000) of
 
 When it ends (about every 110 min, or at once if the fleet died): if no `fleet.sh` is running, rerun the same
 nohup launch line (fresh clock seeds, nothing is repeated); then re-arm the same wait. Keep turns short; no
-progress reports. A detached shell loop is not enough: it dies with the container.
+progress reports. A detached shell loop is not enough: it dies with the container. Launch the fleet with
+`setsid` (as above) and never inside the wait's own command: a background task's process group is killed when
+the task ends or hits its timeout, and a fleet started in that group dies with it.
 
 ## Output
 - Logs: `milestones/40-lower-bound-search/logs/fleet/VARIANT_M/` (BEST lines carry full vertex lists).
