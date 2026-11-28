@@ -18,6 +18,16 @@ Optional third argument: number of parallel workers (default 4).
 - `window`: exact CP-SAT window repair (`src/window_repair.py`) of the 131 bank 191-snakes: frees 60-130 consecutive vertices and maximises the replacement exactly, 600 s per solve.
 - `plain`: baseline surgery annealing (10-min fresh restarts).
 
+## Keep-alive (needed: an idle session's container is reclaimed and the fleet dies with it)
+The same pattern as the milestone 39 farm (`milestones/39-dim8-lift/cert/WORKER.md`): a tracked background
+Bash wait (run_in_background, timeout 7000000) of
+
+    timeout 6600 bash -c 'while pgrep -f "[f]leet.sh" >/dev/null; do sleep 120; done'; date; uptime -s
+
+When it ends (about every 110 min, or at once if the fleet died): if no `fleet.sh` is running, rerun the same
+nohup launch line (fresh clock seeds, nothing is repeated); then re-arm the same wait. Keep turns short; no
+progress reports. A detached shell loop is not enough: it dies with the container.
+
 ## Output
 - Logs: `milestones/40-lower-bound-search/logs/fleet/VARIANT_M/` (BEST lines carry full vertex lists).
 - After every run any snake with >= 192 edges is re-validated by the independent checker `src/check.py`; only if it passes is it appended to `milestones/40-lower-bound-search/logs/fleet/FOUND192.txt` and printed to the nohup output with the full vertex list.
