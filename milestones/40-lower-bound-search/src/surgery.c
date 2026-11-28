@@ -1,3 +1,5 @@
+// [bal variant] energy adds GAMMA*sum_k max(0, CMIN - f_k), f_k = induced edges in direction k,
+// steering toward snakes whose least-used coordinate is crossed >= CMIN times (TRiEDGE c >= CMIN).
 // Snakepit simulated annealing with cube-surgery proposals in Q_n (n<=10).
 // State: induced linear forest F. Energy E = beta*|c-1| - v, c = v - e.
 // Proposal: random subcube of dimension d in [dmin,dmax]; remove occupied
@@ -16,6 +18,7 @@ static unsigned char occ[1<<MAXN], cnt[1<<MAXN];
 static short nb[1<<MAXN][2];
 static short oth[1<<MAXN];
 static int V, E_;           // vertices, induced edges
+static int dirc[MAXN]; static int CMIN=0; static double GAMMA=0;
 
 static uint64_t s[4];
 static inline uint64_t rotl(uint64_t x,int k){return (x<<k)|(x>>(64-k));}
@@ -33,7 +36,7 @@ static inline int canadd(int x){
 static inline void link_(int u,int w){ nb[u][cnt[u]-1]=w; } // called after cnt incremented
 static void add(int x){
   int a=-1,b=-1;
-  for(int k=0;k<N;k++){int y=x^(1<<k); cnt[y]++; if(occ[y]){ if(a<0)a=y; else b=y; nb[y][cnt[y]-1]=x; }}
+  for(int k=0;k<N;k++){int y=x^(1<<k); cnt[y]++; if(occ[y]){ dirc[k]++; if(a<0)a=y; else b=y; nb[y][cnt[y]-1]=x; }}
   occ[x]=1; V++;
   if(a<0){ oth[x]=x; }
   else if(b<0){ int ea=oth[a]; nb[x][0]=a; oth[x]=ea; oth[ea]=x; E_++; }
@@ -52,12 +55,12 @@ static void rem(int x){
       int na = nb[ca][0]==pa? nb[ca][1]:nb[ca][0]; pa=ca; ca=na;
       int nn = nb[cb][0]==pb? nb[cb][1]:nb[cb][0]; pb=cb; cb=nn;
     }
-    for(int k=0;k<N;k++){int y=x^(1<<k); if(occ[y]) unlink_(y,x); cnt[y]--; }
+    for(int k=0;k<N;k++){int y=x^(1<<k); if(occ[y]){ unlink_(y,x); dirc[k]--; } cnt[y]--; }
     occ[x]=0; V--; E_-=2;
     oth[a]=ea; oth[ea]=a; oth[b]=eb; oth[eb]=b;
   } else if(d==1){
     int a=nb[x][0], f=oth[x];
-    for(int k=0;k<N;k++){int y=x^(1<<k); if(occ[y]) unlink_(y,x); cnt[y]--; }
+    for(int k=0;k<N;k++){int y=x^(1<<k); if(occ[y]){ unlink_(y,x); dirc[k]--; } cnt[y]--; }
     occ[x]=0; V--; E_--;
     oth[a]=f; oth[f]=a;
   } else {
@@ -66,7 +69,7 @@ static void rem(int x){
   }
 }
 static double BETA=3.0;
-static inline double energy(void){ int c=V-E_; return BETA*abs(c-1) - V; }
+static inline double energy(void){ int c=V-E_; double p=0; if(GAMMA>0) for(int k=0;k<N;k++) if(dirc[k]<CMIN) p+=CMIN-dirc[k]; return BETA*abs(c-1) - V + GAMMA*p; }
 
 static int remlist[1<<MAXN], addlist[1<<MAXN], nrem, nadd;
 static int cube[1<<MAXN];
@@ -97,7 +100,8 @@ static void dump_comp(const char*tag,int L){
 static void dump_snake(const char*tag){
   // walk from an endpoint
   int st=-1; for(int u=0;u<NV;u++) if(occ[u]&&cnt[u]<=1){st=u;break;}
-  fprintf(outf,"%s v=%d edges=%d t=%.2f prop=%lld :",tag,V,V-1,now()-t0,nprop);
+  int mf=1<<30; for(int k=0;k<N;k++) if(dirc[k]<mf) mf=dirc[k];
+  fprintf(outf,"%s v=%d edges=%d minflip=%d t=%.2f prop=%lld :",tag,V,V-1,mf,now()-t0,nprop);
   int p=-1,c=st; for(int i=0;i<V;i++){ fprintf(outf," %d",c); int nx=-1; for(int j=0;j<cnt[c];j++) if(nb[c][j]!=p) nx=nb[c][j]; p=c; c=nx; if(c<0)break; }
   fprintf(outf,"\n"); fflush(outf);
 }
@@ -123,6 +127,8 @@ int main(int argc,char**argv){
     else if(!strcmp(argv[i],"-B")) {B0=atof(argv[++i]);B1=atof(argv[++i]);BETA=B0;}
     else if(!strcmp(argv[i],"-cchk")) cmaxchk=atoi(argv[++i]);
     else if(!strcmp(argv[i],"-r")) report_min=atoi(argv[++i]);
+    else if(!strcmp(argv[i],"-C")) CMIN=atoi(argv[++i]);
+    else if(!strcmp(argv[i],"-g")) GAMMA=atof(argv[++i]);
   }
   NV=1<<N;
   s[0]=seed*0x9E3779B97F4A7C15ULL+1; s[1]=seed^0xD1B54A32D192ED03ULL; s[2]=0x8CB92BA72F3D8DD7ULL+seed*3; s[3]=0xABCDEF12345ULL^(seed<<7);

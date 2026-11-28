@@ -5,13 +5,16 @@
 #            q8     surgery annealing started from two Q8 snakes glued across a facet
 #            window CP-SAT exact window repair (60-130 vertices) of the 131 bank 191-snakes
 #            plain  plain surgery annealing (fresh starts), the baseline method
+#            bal    surgery annealing with a flip-balance penalty: every coordinate is pushed to be
+#                   crossed >= C times (C cycles 6,9,12,15), the TRiEDGE region c >= C away from the
+#                   one- and two-crossing families excluded on main (Rounds 249-282)
 # Logs: logs/fleet/VARIANT_MACHINE/ ; any snake >= 192 edges is re-validated with the
 # independent checker src/check.py and written to logs/fleet/FOUND192.txt and stdout.
 set -u
 cd "$(dirname "$0")/.."
 VAR=$1; M=$2; JOBS=${3:-4}
 OUT=logs/fleet/${VAR}_$M; mkdir -p $OUT bin
-[ -x bin/surgery ] || gcc -O3 -march=native -o bin/surgery src/surgery.c -lm
+gcc -O3 -march=native -o bin/surgery src/surgery.c -lm
 [ -x bin/sym ] || gcc -O3 -march=native -o bin/sym src/sym.c -lm
 if [ "$VAR" = window ]; then python3 -c "import ortools" 2>/dev/null || pip install -q ortools; fi
 
@@ -36,6 +39,8 @@ worker() {
              bin/surgery -s $s -steps 100000000000 -t 600 -r 189 -b 4 -T0 0.65 -T1 0.65 -init $OUT/init_$j.txt -o $f ;;
       window) (cd src && python3 window_repair.py 9 "../data/bankinit/*.txt" "../$OUT/w*.txt" -min 190 \
                -t 3600 -s $s -wmin 60 -wmax 130 -tl 600 -o ../$f) ;;
+      bal)   C=$(( 6 + 3*(k%4) )); g=$([ $((k/4%2)) = 0 ] && echo 0.5 || echo 1.0)
+             bin/surgery -s $s -steps 100000000000 -t 600 -r 189 -b 4 -T0 0.65 -T1 0.65 -C $C -g $g -o $f ;;
       plain) bin/surgery -s $s -steps 100000000000 -t 600 -r 189 -b $((4 + k%2)) -T0 0.$((65 + 25*(k%2))) -T1 0.$((65 + 25*(k%2))) -o $f ;;
       *) echo "unknown variant $VAR"; exit 1 ;;
     esac
