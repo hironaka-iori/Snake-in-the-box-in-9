@@ -1,0 +1,9 @@
+# Round 284. Rebuilding both ends of the central 91 edges
+
+**The exact maximum is 191 for a nine-dimensional snake containing the central 91 edges of the frequent 95-edge middle, anywhere as a consecutive interval, up to cube isometry and reversal.** In the Round 282 coordinates the central interval keeps vertices 2 through 93 inclusive. Both endpoint parities at length 192 have replayed contradictions. For any longer hypothetical path, its two ends can be shortened to length 192 while retaining this interval. A verified archived 191-edge path supplies equality. [Interval and certificates](decisions.json) · [Ordered donor and interval positions](archive.json)
+
+This implies the same exact maximum for each of the three 93-edge intervals of that 95-edge path. All three contain the central 91 edges and occur in a 191-edge donor. The first 93-edge interval also has a direct exclusion in each parity, allowing all crossings. The central interval occurs in 100 of the 131 archived 191-edge snakes and 476 of the 1,042 archived 190-edge snakes. Membership was checked by matching the ordered flips and verifying the coordinate permutation on every vertex. [Archive calculation](transfer.py)
+
+Removing one more edge at each end gives an 89-edge interval. At length 192 the even endpoint parity was excluded. With odd endpoints, simultaneous retention of the two old neighbouring vertices implies the 91-edge exclusion. Retaining only the left old neighbour was separately excluded. The case omitting that neighbour remains open. [Partition and certificates](branches.json) · [Reconstruction of the formulas](branches.py) · [Run records](runs/)
+
+All maximum claims here concern paths containing the specified interval. To move beyond this family, the next round changes an interval inside an archived snake as well as its two ends.
