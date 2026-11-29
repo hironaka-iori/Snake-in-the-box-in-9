@@ -9,7 +9,8 @@
  * >= REPORT edges is built in Q9, checked pairwise and printed.  A histogram of the best
  * lift per (snake, axis) is printed at the end.
  *
- * usage: projnbr DEPTH TRIM REPORT < snakes.txt   (lines of Q9 vertex lists)
+ * usage: projnbr DEPTH TRIM REPORT [K N] < snakes.txt   (lines of Q9 vertex lists)
+ *   With K N, only the (snake, axis) pairs whose index (line-1)*9+axis is K mod N run.
  */
 #define main projlift_main
 #include "projlift.c"
@@ -105,6 +106,7 @@ int main(int argc, char **argv) {
   if (argc > 1) DEPTH = atoi(argv[1]);
   if (argc > 2) TRIM = atoi(argv[2]);
   if (argc > 3) REPORT = atoi(argv[3]);
+  int K = 0, N = 1; if (argc > 5) { K = atoi(argv[4]); N = atoi(argv[5]); }
   static char line[16384]; int nline = 0;
   while (fgets(line, sizeof line, stdin)) {
     char *s = strchr(line, ':'); s = s ? s + 1 : line;
@@ -113,6 +115,7 @@ int main(int argc, char **argv) {
     if (n9 < 10) continue;
     nline++;
     for (int ax = 0; ax < 9; ax++) {
+      if (((nline - 1) * 9 + ax) % N != K) continue;
       int q[MAXM + 2], qm = -1;
       for (int i = 0; i < n9; i++) { int v = v9[i]; int w = (v & ((1 << ax) - 1)) | ((v >> (ax + 1)) << ax);
         if (qm < 0 || q[qm] != w) q[++qm] = w; }
@@ -123,7 +126,7 @@ int main(int argc, char **argv) {
       fprintf(stderr, "line %d axis %d m=%d best=%d evals=%ld\n", nline, ax, qm, bestseen, nevals);
     }
   }
-  printf("SUMMARY lines=%d depth=%d trim=%d evals=%ld reports>=%d: %ld\n", nline, DEPTH, TRIM, nevals, REPORT, nreport);
+  printf("SUMMARY slice=%d/%d lines=%d depth=%d trim=%d evals=%ld reports>=%d: %ld\n", K, N, nline, DEPTH, TRIM, nevals, REPORT, nreport);
   for (int L = 0; L < 400; L++) if (hist[L]) printf("best %d: %d (snake,axis) pairs\n", L, hist[L]);
   return 0;
 }
