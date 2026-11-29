@@ -1,6 +1,8 @@
-# Active route · Rebuild both ends of a retained nine-dimensional interval
+# Active route · Rebuild a long snake by changing its projected path
 
-**Paused after Round 282.** Keep a consecutive part of an archived snake and allow both ends to grow in all nine coordinates. Every 100-edge interval of `191-0` excludes 192. The 22 long eight-dimensional middles also exclude 192 wherever they occur. The next retained piece is the first 93 edges of the 95-edge middle shared by 84 archived 191s. [Moving the interval](../../milestones/281-moving-the-retained-interval/README.md) · [Full-cube result](../../milestones/282-eight-dimensional-middle-in-the-full-cube/README.md)
+**Paused after Round 286.** A 192-edge snake must have a new contracted eight-dimensional order in every coordinate, relative to all intervals of the two archives. Keeping the central 91 edges of the frequent middle also excludes 192, with both ends free in the nine-cube. [Exact projection criterion](../../milestones/286-all-crossings-of-a-projected-interval/README.md) · [Central interval](../../milestones/284-unrestricted-93-edge-middle/README.md)
+
+The marked construction route keeps most of a donor, changes a short piece of its eight-dimensional projection, and then chooses crossings throughout the new path. Begin with the axis-zero projection of donor 190-537. Its 154 projected sites already support 191 edges. The next local calculation changes an interior corner of the projected path before lifting it again.
 
 ## Earlier one-crossing construction
 

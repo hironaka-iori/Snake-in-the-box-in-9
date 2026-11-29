@@ -1,9 +1,13 @@
 # Research milestones
 
-Each numbered folder holds the mathematical argument and evidence for one round. Paused after Round 282. [Complete numeric index](CATALOG.md) · [Marked construction route](../further-research/routes/ACTIVE.md)
+Each numbered folder holds the mathematical argument and evidence for one round. Paused after Round 286. [Complete numeric index](CATALOG.md) · [Marked construction route](../further-research/routes/ACTIVE.md)
 
 | Question | Where to read |
 |---|---|
+| Can any change of crossings lift an archived projected interval to 192? | [286 · Every lift of an archived projection interval](286-all-crossings-of-a-projected-interval/README.md) |
+| Can lifting one face interval improve an archived snake? | [285 · Lifting one interval and trimming both ends](285-lifting-an-interval/README.md) |
+| Can the central 91 edges survive in a longer snake? | [284 · Rebuilding both ends of the central 91 edges](284-unrestricted-93-edge-middle/README.md) |
+| Can the first nonterminal return through three sites reach 192? | [283 · Returning through three sites](283-returning-through-three-sites/README.md) |
 | Can any of the 22 old middles occur anywhere in a 192-edge snake? | [282 · Eight-dimensional intervals in the full cube](282-eight-dimensional-middle-in-the-full-cube/README.md) |
 | Can any 100 consecutive edges of archive path `191-0` survive? | [281 · Moving the retained interval](281-moving-the-retained-interval/README.md) |
 | What does taking the newly available step at the left tip permit? | [280 · Rebuilding both ends after the tip opens](280-unlocking-the-first-tip/README.md) |

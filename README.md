@@ -6,11 +6,11 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
-## Latest result · Round 282
+## Latest result · Round 286
 
-The maximum is 191 for any nine-dimensional snake containing one of the 22 specified eight-dimensional paths as a consecutive piece, even when both ends and every coordinate crossing are free. The shapes occur in 98 of the 131 archived 191-edge snakes. A separate calculation rules out all 100-edge intervals of the archived snake `191-0` as pieces of a 192-edge snake. [Eight-dimensional intervals](milestones/282-eight-dimensional-middle-in-the-full-cube/README.md) · [Moving the interval](milestones/281-moving-the-retained-interval/README.md)
+The maximum is 191 among snakes obtained by taking any interval of an archived coordinate projection and freely choosing all crossings. The result covers all nine axes of all 1,173 archived 190- and 191-edge donors. Of the 1,042 shorter donors, 266 can reach 191 this way. A separate full-cube calculation gives exact maximum 191 for a snake containing the central 91 edges of the frequent middle. [Projection theorem and independent verification](milestones/286-all-crossings-of-a-projected-interval/README.md) · [Central 91-edge interval](milestones/284-unrestricted-93-edge-middle/README.md)
 
-Paused after Round 282. [Active route](further-research/routes/ACTIVE.md) · [Long-term goal](further-research/routes/RESEARCH_GOAL.md) · [Other routes](further-research/routes/README.md)
+Paused after Round 286. [Active route](further-research/routes/ACTIVE.md) · [Long-term goal](further-research/routes/RESEARCH_GOAL.md) · [Other routes](further-research/routes/README.md)
 
 ## Explore the repository
 

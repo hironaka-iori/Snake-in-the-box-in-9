@@ -1,6 +1,6 @@
 # Research handoffs
 
-The Round 282 handoff covers the 22 forbidden intervals in the full nine-cube, the overlap bound for archive path `191-0` and the marked interval for resumption. [Current handoff](CURRENT_STATUS.md) · [Marked route](../further-research/routes/ACTIVE.md)
+The Round 286 handoff covers the exact ceiling for archived projected intervals and the next change to a projected donor. [Current handoff](CURRENT_STATUS.md) · [Marked route](../further-research/routes/ACTIVE.md)
 
 | Earlier transfer | Contents |
 |---|---|

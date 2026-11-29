@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 282, 28 November 2026}
+\date{Research state after round 286, 29 November 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -107,6 +107,11 @@ twelve references under every cube isometry. For the separate distant
 reference, at least four omissions are necessary. Every one of the 41 shapes reached
 from that reference by repeated single-site exchanges requires at least
 two omissions.
+
+Across all 1,173 archived 190- and 191-edge donors, arbitrary lifts of
+any interval of an ordered coordinate projection have exact maximum 191.
+The central 91 edges of the frequent middle separately have full-cube
+maximum 191 with both outer ends free.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -11577,6 +11582,92 @@ Let \(M\) be the fixed interval in one eight-dimensional face and let \(U\) cons
 The upper-face calculation finds 59 choices of \(C\) and a set of terminal returns, counted separately for each fixed interval. A second enumeration by subsets of the available face vertices recovers the same choices. For each target, select the departing ends of \(C\), require the lower copies of departure and return sites, and exclude lower copies of all other sites on \(C\). Degree and parity constraints, induced-path capacities in small faces, and explicit exclusions of disjoint cycles constrain the opposite-face paths. A whole-cube contradiction may already settle one endpoint parity. The remaining configurations use the two-crossing theorem when applicable or checked opposite-face contradictions, with partitions by the neighbour of a crossing port where needed. With one departure, the opposite-face path also has at most 98 edges by the eight-cube theorem \cite{ostergard}. The 95-edge interval shared by 84 archived 191s dominates its entire face and has just three possible containing runs in that face. Even as an arbitrary interval of a nine-dimensional snake, its exact maximum is 191.
 
 A second result concerns the reference nine-dimensional snake \texttt{191-0}. Retaining its first 134 edges permits exactly two labelled 191-edge completions. Both are in the archive. Keeping its first 92 edges still gives a maximum of 191. When its first 127 edges and the additional left step from vertex 0 to 32 are retained, the exact maximum is 186. Finally, every one of the 92 possible 100-edge intervals of this donor excludes 192 with both ends unrestricted. Thus a 192-edge snake could share at most 99 consecutive edges with this particular donor, up to cube isometry and reversal. This restriction concerns consecutive overlap and permits reuse of several separated portions.
+
+\subsection{Shortening the frequent middle}\label{sec:central-91}
+The central 91 edges of the 95-edge middle shared by 84 archived
+191-edge snakes already have full-cube maximum 191. They occupy
+positions 2 through 93, starting at zero. Both endpoint parities
+at 192 have replayed contradiction certificates. Trimming the two free
+ends of a longer path would retain the interval at length 192, and an
+archived 191-edge donor attains the bound. This proves the same maximum
+for each of the three 93-edge subintervals. The central 91 edges occur
+in 100 of the 131 archived 191-edge paths and 476 of the 1,042
+archived 190-edge paths, up to isometry and reversal.
+
+For the first 93 edges, the only separate visit that returns to the
+original face and leaves it again traverses \(12,28,29\) or its reverse,
+in the saved face coordinates. These are the only undominated sites.
+A visit of one site would need two distinct vertical neighbours, and a
+visit of two sites would create a square chord. A checked 180-edge path
+makes the three-site visit. For the central 89 edges the even endpoint
+parity at 192 is excluded. With odd endpoints the unresolved case omits
+the old neighbouring vertex on the left.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/284-unrestricted-93-edge-middle}{Round 284 records}.
+
+\section{Lifts of an ordered projection}\label{sec:ordered-projection}
+Delete one coordinate and merge consecutive equal sites. A snake gives a
+simple projected path: if a projected site is visited twice, its two
+original vertices are adjacent and must be consecutive. The projected
+path may have chords.
+
+\begin{theorem}[Lifting an ordered projection]\label{thm:lift-ordered-projection}
+Let \(q_0,\ldots,q_m\) be a simple path in \(Q_{n-1}\).
+There is a snake in \(Q_n\) with this ordered projection and crossings
+at exactly the positions \(D\subseteq\{0,\ldots,m\}\) if and only if
+no consecutive positions belong to \(D\), no chord endpoint belongs
+to \(D\), and each chord has an odd number of elements of \(D\)
+strictly between its endpoints. Its length is \(m+|D|\).
+\end{theorem}
+\begin{proof}
+A crossing visits both face copies of its site. Doubling consecutive
+sites gives a square chord. A doubled chord endpoint touches the other
+endpoint in whichever face it occupies. Single chord endpoints must
+occupy opposite faces, which gives the parity condition. Conversely,
+start in either face, follow the projected order and cross at each
+specified site. Every vertical edge is prescribed, every consecutive
+projected pair contributes exactly its intended horizontal edge, and
+each projected chord has its endpoints in opposite faces. These account
+for every possible adjacency. Each crossing adds one edge.
+\end{proof}
+
+Mark the chord endpoints. In a gap of \(t\) consecutive unmarked
+positions the number of crossings can be any integer from zero to
+\(c=\lceil t/2\rceil\), by choosing alternate sites. In an internal
+gap the face bits of the bounding marks prescribe the parity of this
+number. Thus its maximum is \(c\) or \(c-1\), with equal face bits
+required for an empty gap. The two outer gaps have no parity
+restriction. With no marks there is a single unrestricted gap.
+
+\begin{corollary}[Archived projection intervals]\label{cor:archived-projection}
+Among all nine-dimensional snakes whose entire contracted projection
+along some coordinate is isometric, in either order, to an interval
+of any coordinate projection of an archived 190- or 191-edge path,
+the maximum length is 191.
+\end{corollary}
+\begin{proof}
+The finite calculation optimised the crossing positions on every such
+interval by Theorem~\ref{thm:lift-ordered-projection}. The 190-edge and
+191-edge banks contributed respectively \(137\,136\,603\) and
+\(17\,423\,378\) intervals, with multiplicity. All 131 of the
+191-edge donors attain 191. Of the 1,042 shorter donors, 266 attain
+191 and 776 have maximum 190. A separate calculation verified every
+donor--coordinate maximum by solving equations modulo two for the loss
+of zero or one crossing in each internal gap. The lower bounds are
+attained by the donors or by explicit paths checked for every pair of
+vertices. An isometry of the projected cube extends to both faces, and
+path reversal preserves the length.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/286-all-crossings-of-a-projected-interval}{Enumeration, witnesses and independent verification}.
+\end{proof}
+
+As a lower-dimensional comparison, four of eleven 96-edge \(Q_8\) donors
+reach 97 by the same operation; the other seven have maximum 96.
+The saved 98-edge donor has maximum 98. A narrower construction moves
+one face interval to its parallel copy and trims the original ends.
+For that operation the 190-edge bank attains 191 in eight ways and the
+191-edge bank has maximum 188. The eight results match eight distinct
+archived 191-edge paths. Allowing arbitrary crossings removes that
+one-interval restriction. Corollary~\ref{cor:archived-projection}
+still permits a new path to reuse a proper part of an old projection.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

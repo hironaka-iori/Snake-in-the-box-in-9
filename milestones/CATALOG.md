@@ -314,3 +314,7 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 280 | [Rebuilding both ends after the first tip opens](280-unlocking-the-first-tip/README.md) |
 | 281 | [Moving the retained interval through every position](281-moving-the-retained-interval/README.md) |
 | 282 | [The 22 eight-dimensional middle shapes anywhere in the nine-cube](282-eight-dimensional-middle-in-the-full-cube/README.md) |
+| 283 | [Returning through three sites](283-returning-through-three-sites/README.md) |
+| 284 | [Rebuilding both ends of the central 91 edges](284-unrestricted-93-edge-middle/README.md) |
+| 285 | [Lifting one interval and trimming both ends](285-lifting-an-interval/README.md) |
+| 286 | [Every lift of an archived projection interval](286-all-crossings-of-a-projected-interval/README.md) |

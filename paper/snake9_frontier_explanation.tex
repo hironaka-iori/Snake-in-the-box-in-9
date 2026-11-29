@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 282, 28 November 2026}
+\date{Research state after round 286, 29 November 2026}
 \begin{document}
 \maketitle
 
@@ -1742,6 +1742,30 @@ The geometry explains how the extra crossings were handled. Mark the sites of th
 
 For the archived snake \texttt{191-0}, every 100-edge consecutive piece is too restrictive to reach 192 even if both ends are drawn afresh. Different separated pieces may still survive. Keeping the first 127 edges illustrates why freeing an end need not improve the result. The newly available step from 0 to 32 leads to an exact maximum of 186 if it is taken.
 
+\section{What can changing a crossing achieve?}
+The central 91 edges of the frequent 95-edge middle already prevent a
+192-edge snake, even when both ends grow freely in all nine coordinates.
+This shorter piece occurs in 100 of the 131 archived 191-edge snakes.
+Keeping only its central 89 edges leaves an open case.
+
+Delete one coordinate from a snake and merge consecutive equal vertices.
+The remaining ordered path lies in an eight-dimensional cube. To lift
+it back, choose the sites at which the snake visits both faces. Each
+choice adds one crossing edge. Consecutive sites cannot both be chosen.
+If two nonconsecutive sites are neighbours in the projection, neither
+can be a crossing and there must be an odd number of crossings between
+them. These conditions are sufficient: the two sites then lie in opposite
+faces, and all other possible adjacencies are already accounted for.
+
+This gives an exact search even if every old crossing is discarded.
+Among the 1,042 archived 190-edge donors, 266 can reach 191 by lifting
+an interval of a projection; the other 776 reach at most 190.
+Across those donors and all 131 archived 191-edge donors the maximum
+is 191. Every coordinate and every consecutive projected interval was
+included. Thus a 192-edge construction needs a different projected order
+in every coordinate. It can still reuse short pieces of archived paths.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/286-all-crossings-of-a-projected-interval}{Paths and verification}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -1763,7 +1787,7 @@ The written-source review through Round 282 covers both manuscripts.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 282.
+in the companion manuscript and milestones through round 286.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

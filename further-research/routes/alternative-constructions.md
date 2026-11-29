@@ -10,3 +10,7 @@ The [active route](ACTIVE.md) retains one intact parent. The following alternati
 | Open a coil or reconnect several components | Preserve a shorter arc of the 192-vertex coil, change the cuts, or reconnect induced path components. Long retained arcs have already been searched. [Coil opening](../../milestones/243-coil-opening/README.md) · [Published snakepit constructions](https://arxiv.org/abs/2607.15270) |
 | Change the starting path | Use independent 190-edge seeds, new eight-dimensional shapes, or partial transition sequences. Direct growth and beam search can generate candidates. Each candidate needs a complete induced-path check. [190-edge parents](../../milestones/244-190-path-construction/README.md) · [Free endpoints](../../milestones/245-free-endpoint-reconstruction/README.md) · [Parent diversity](../../milestones/199-parent-diversity/) |
 | Search for symmetric paths | Impose a coordinate isometry or repeated transition pattern on a construction and check all adjacencies across pieces. A proof for a symmetric family leaves general paths open. [Symmetry placements](../../milestones/197-symmetry-placement/) · [Cyclic symmetry](../../milestones/204-cyclic-symmetry/) |
+
+## Retaining the central 89 edges
+
+The 192-edge case left by Round 284 has odd endpoints and omits the old left neighbour of the central 89-edge interval. Its two ends may grow anywhere in the nine-cube. The saved search and incomplete branch remain available if this route is resumed. [Round 284 partition](../../milestones/284-unrestricted-93-edge-middle/branches.json)
