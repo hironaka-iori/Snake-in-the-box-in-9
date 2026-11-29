@@ -22,6 +22,10 @@ Status: in progress. Calibration running. Best so far: 190 edges (validated by `
   interval trimmed by at most TRIM vertices at each end is scored exactly. Any lift of at least
   REPORT edges is rebuilt in Q9 and checked. `src/nbr3.sh IDX` runs one farm machine's share
   (4 of 144 slices) of the radius-3 run.
+- `src/onecross.c`: `projlns` with the one-crossing score m + 1 - W * (chords not straddling the
+  best crossing position c). It searches for two induced Q8 paths that share one endpoint.
+  Build: `gcc -O2 -o bin/onecross src/onecross.c -lm`. Run it with AX=8 and an init file of
+  one-crossing bank snakes with the crossing coordinate moved to bit 8.
 - `src/onecross_half.py`: CP-SAT model for one-crossing 192s. It keeps one half of a
   one-crossing 191 and asks for an induced Q8 path from the crossing vertex that avoids the
   kept half.

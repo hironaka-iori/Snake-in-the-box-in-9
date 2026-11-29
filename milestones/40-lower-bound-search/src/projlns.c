@@ -13,6 +13,10 @@
 #define main projlift_main
 #include "projlift.c"
 #undef main
+#ifndef LNS_EVAL
+#define LNS_EVAL() eval(0)
+#define LNS_BAD(L) ((L) < 0)
+#endif
 
 static int W = 24, BUDGET = 20000, LS = 4;
 static int seg[MAXM + 2], bestseg[MAXM + 2], bestlen, bestval;
@@ -31,7 +35,7 @@ static int materialise(int d) {
 static void score(int d) {
   materialise(d);
   for (int i = A + 1; i <= m; i++) pos[p[i]] = i;   /* eval needs true indices */
-  int L = eval(0);
+  int L = LNS_EVAL();
   for (int k = 0; k < d; k++) pos[seg[k]] = 1000 + k; /* back to DFS markers */
   /* tiny random tie-break so equal routes vary */
   if (L > bestval || (L == bestval && (rnd() & 3) == 0)) {
@@ -117,32 +121,30 @@ int main(int argc, char **argv) {
     char *s = strchr(line, ':'); s = s ? s + 1 : line; int v9[600], n9 = 0;
     char *tok = strtok(s, " \t\n");
     while (tok) { v9[n9++] = atoi(tok); tok = strtok(0, " \t\n"); }
-    int ax = rnd() % 9; m = -1;
+    char *axe = getenv("AX"); int ax = axe ? atoi(axe) : (int)(rnd() % 9); m = -1;
     for (int i = 0; i < n9; i++) { int v = v9[i]; int w = (v & ((1 << ax) - 1)) | ((v >> (ax + 1)) << ax);
       if (m < 0 || p[m] != w) p[++m] = w; }
     for (int i = 0; i <= m; i++) pos[p[i]] = i;
     fprintf(stderr, "init line %d axis %d m=%d lift=%d\n", pick, ax, m, eval(0));
   }
   FILE *fo = fopen(outf, "a");
-  int cur = eval(0); if (cur < 0) cur = 0; int best = cur;
+  int cur = LNS_EVAL(); if (LNS_BAD(cur)) cur = 0; int best = cur;
   clock_t t0 = clock(); long it = 0;
   while ((double)(clock() - t0) / CLOCKS_PER_SEC < tl) {
     it++;
     save();
     if (!lnsmove()) { restore(); continue; }
-    int L = eval(0);
-    if (L < 0) { restore(); continue; }
+    int L = LNS_EVAL();
+    if (LNS_BAD(L)) { restore(); continue; }
     int dE = cur - L;
     if (dE <= 0 || urand() < exp(-dE / T)) {
       cur = L;
-      if (L > best || L >= rep) {
+      if (L > best) { best = L; fprintf(stderr, "it %ld best %d (m=%d)\n", it, best, m); }
+      if (L >= rep) {
         int n = build9();
-        if (n - 1 != L || !check9(out9, n)) fprintf(stderr, "BUILD MISMATCH L=%d n=%d\n", L, n);
-        else {
-          if (L > best) { best = L; fprintf(stderr, "it %ld best %d (m=%d)\n", it, best, m); }
-          if (L >= rep) { fprintf(fo, "BEST v=%d edges=%d m=%d it=%ld :", n, n - 1, m, it);
-            for (int i = 0; i < n; i++) fprintf(fo, " %d", out9[i]); fprintf(fo, "\n"); fflush(fo); }
-        }
+        if (!check9(out9, n)) fprintf(stderr, "BUILD MISMATCH L=%d n=%d\n", L, n);
+        else if (n - 1 >= rep) { fprintf(fo, "BEST v=%d edges=%d m=%d it=%ld :", n, n - 1, m, it);
+          for (int i = 0; i < n; i++) fprintf(fo, " %d", out9[i]); fprintf(fo, "\n"); fflush(fo); }
       }
     } else restore();
   }
