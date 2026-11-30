@@ -321,3 +321,5 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 287 | [Changing one corner of a projected path](287-one-projected-corner/README.md) |
 | 288 | [Fixing alternate projected sites](288-alternating-projected-sites/README.md) |
 | 289 | [Lengthening one gap in the projected order](289-lengthening-a-projected-gap/README.md) |
+| 290 | [Releasing one retained projected site](290-releasing-a-projected-site/README.md) |
+| 291 | [Simultaneous detours and unordered vertex overlap](291-simultaneous-projected-detours/README.md) |

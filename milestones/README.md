@@ -1,9 +1,11 @@
 # Research milestones
 
-Each numbered folder holds the mathematical argument and evidence for one round. Paused after Round 289. [Complete numeric index](CATALOG.md) · [Marked construction route](../further-research/routes/ACTIVE.md)
+Each numbered folder holds the mathematical argument and evidence for one round. Paused after Round 291. [Complete numeric index](CATALOG.md) · [Marked construction route](../further-research/routes/ACTIVE.md)
 
 | Question | Where to read |
 |---|---|
+| How many old vertices must a longer path omit? | [291 · Simultaneous detours and unordered overlap](291-simultaneous-projected-detours/README.md) |
+| What changes when a single retained projected site is released? | [290 · Releasing a projected site](290-releasing-a-projected-site/README.md) |
 | Can one gap between retained sites grow in the rigid example? | [289 · Lengthening one projected gap](289-lengthening-a-projected-gap/README.md) |
 | How often does fixing alternate sites force the whole order? | [288 · Alternate projected sites](288-alternating-projected-sites/README.md) |
 | Can one changed corner survive in a longer lift after trimming? | [287 · Changing one projected corner](287-one-projected-corner/README.md) |

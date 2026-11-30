@@ -1,6 +1,6 @@
 # Research handoffs
 
-The Round 289 handoff records which anchored projections permit a change, which changes still attain 191 and which single-gap detours have been excluded. [Current handoff](CURRENT_STATUS.md) · [Marked route](../further-research/routes/ACTIVE.md)
+The Round 291 handoff records archive-wide overlap bounds and the restrictions on the marked 191-edge witness. [Current handoff](CURRENT_STATUS.md) · [Marked route](../further-research/routes/ACTIVE.md)
 
 | Earlier transfer | Contents |
 |---|---|

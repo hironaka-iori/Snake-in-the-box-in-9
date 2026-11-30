@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 289, 30 November 2026}
+\date{Research state after round 291, 30 November 2026}
 \begin{document}
 \maketitle
 
@@ -1788,6 +1788,36 @@ a retained site gives a different construction question.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/288-alternating-projected-sites}{Alternating sites and examples}
 and \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/289-lengthening-a-projected-gap}{lengthened gaps}.
 
+\subsection{How much of the changed 191-edge snake can survive?}
+The changed path from donor 190-156 is the same shape, up to a cube
+symmetry and reversal, as archive path 191-9. In its 161-edge
+projection, releasing one of the retained sites lets two adjacent gaps
+be rebuilt together. The best unchanged-length rebuild reaches 191.
+Adding two steps to that gap prevents every lift. Shortening it by two
+steps works at only two positions and gives lengths at most 187 and
+189, respectively. Even allowing any combination of the original 81
+gaps to gain two steps, with the alternating sites kept in order, gives
+no lift with a lengthened gap.
+
+There is a restriction that dispenses with the projected order
+altogether. Select 68 specified actual vertices from this 191-edge snake.
+Every snake containing them has at most 191 edges, even if it visits
+them in a different order and starts and ends elsewhere. A separate
+calculation leaves every individual vertex free and requires only that
+a longer snake keep at least 184 of the original 192 vertices. This
+is also impossible. Thus a longer snake must omit at least nine of the
+old vertices, however many new vertices it uses.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/291-simultaneous-projected-detours}{Specified vertices, proof records and scope}.
+
+A bound applies to all 131 archived 191-edge snakes. A longer snake
+can share at most 188 of the 192 vertices of any one of them, even
+after aligning the two snakes by a cube symmetry. The calculation
+considered every way to omit up to three old vertices and any number
+of new vertices that could join the surviving ones into an induced path.
+For 41 of the archive shapes, comparison with the stronger nine-omission
+result raises the minimum from four omissions to at least five.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/291-simultaneous-projected-detours/archive-overlap}{Archive-wide overlap calculation}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -1809,7 +1839,7 @@ The written-source review through Round 282 covers both manuscripts.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 289.
+in the companion manuscript and milestones through round 291.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

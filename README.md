@@ -6,11 +6,11 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
-## Latest result · Round 289
+## Latest result · Round 291
 
-The endpoints and every other site of a projected snake can sometimes be kept while changing the intermediate sites. Across 1,073 archived projection shapes in nine dimensions, this construction has exact maximum 191. In 1,249 of the 2,146 choices of shape and parity the retained sites force the whole projected order. On coordinate zero of donor 190-537, even lengthening one gap by two or four steps gives no lift in any of 308 cases. [Alternating sites and the 191-edge example](milestones/288-alternating-projected-sites/README.md) · [Lengthened gaps](milestones/289-lengthening-a-projected-gap/README.md) · [Changing one corner and trimming](milestones/287-one-projected-corner/README.md)
+A snake of at least 192 edges can share at most 188 of the 192 vertices of any archived 191-edge snake, even after a cube symmetry. For shape 191-9 the maximum possible overlap is bounded above by 183. The enumeration and an independent full-cube calculation cover all 131 archived shapes. Keeping either of two specified sets of 68 and 69 actual vertices of 191-9 also gives exact maximum 191, with both endpoints and the visiting order free. [Round 291 and its scope](milestones/291-simultaneous-projected-detours/README.md) · [Archive-wide verification](milestones/291-simultaneous-projected-detours/archive-overlap/README.md) · [Releasing one retained site](milestones/290-releasing-a-projected-site/README.md)
 
-Paused after Round 289. [Active route](further-research/routes/ACTIVE.md) · [Long-term goal](further-research/routes/RESEARCH_GOAL.md) · [Other routes](further-research/routes/README.md)
+Paused after Round 291. [Active route](further-research/routes/ACTIVE.md) · [Long-term goal](further-research/routes/RESEARCH_GOAL.md) · [Other routes](further-research/routes/README.md)
 
 ## Explore the repository
 

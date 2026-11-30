@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 289, 30 November 2026}
+\date{Research state after round 291, 30 November 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -11721,6 +11721,108 @@ successive adjacency and the ordered projection theorem account for all
 remaining restrictions. This conclusion concerns the specified gap
 lengths and this particular donor and coordinate.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/289-lengthening-a-projected-gap}{Gap decisions and replayed certificates}.
+
+\subsection{Releasing projected sites and retaining actual cube vertices}
+\label{sec:retained-cube-vertices}
+The changed 191-edge lift of donor 190-156 is isometric, up to reversal,
+to archive path 191-9. Its coordinate-2 projection has 161 edges. Keep
+the projected endpoints and either parity of indices, then release one
+interior retained site. This merges its two neighbouring gaps. With the
+original gap lengths the maximum over all 160 releases is 191. Adding
+two steps to the merged gap admits no lift. Removing two steps permits
+exactly two releases, both with the odd indices retained. Their exact
+maxima are 187 at index 25 and 189 at index 55. Allowing the same
+three gap lengths for the changed 97-edge control and the Carlson
+98-edge control gives respective maxima 97 and 98.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/290-releasing-a-projected-site}{Paths, coordinate isometry and gap certificates}.
+
+In the 191-edge example, keep all the alternating sites and allow each
+of the 81 gaps independently to retain its original length or gain two
+steps. Even with all intermediate sites and crossings free, neither
+choice of the retained parity admits a lift with any lengthened gap.
+The same obstruction holds in the two eight-dimensional controls.
+For the finite proof, choose a simple route between each pair of
+consecutive retained sites. No interior site may occur in two routes.
+The entry and exit faces differ exactly at a crossing. Successive sites
+have matching exit and entry faces and cannot both be doubled.
+Nonconsecutive neighbours must be single and on opposite faces. These
+conditions are sufficient by Theorem~\ref{thm:lift-ordered-projection}.
+The calculation excludes a simultaneous choice with even one lengthened
+gap, without requiring a minimum number of crossings.
+
+\begin{proposition}[Unordered vertex sets in the 191-edge example]
+Let \(P\) be the changed 191-edge path above. A snake of length at
+least 192 omits at least nine vertices of \(P\). There are also explicit
+subsets of \(P\), of sizes 68 and 69, such that the maximum length
+of a snake containing either entire subset is 191. These conclusions
+hold for every cube image of \(P\).
+\end{proposition}
+\begin{proof}
+For projected index \(i\), take the first actual vertex visited there
+by \(P\). For the 68-site set take the even indices except those
+congruent to 4 modulo 12, then include indices 0 and 161. For the 69-site
+set take the odd indices except those congruent to 5 modulo 12, again
+including indices 0 and 161. At index 161 the first visit is vertex 318,
+followed by the final crossing to vertex 314. Select a set of at least 193 vertices in
+\(Q_9\). In its induced graph exactly two selected vertices must have
+degree one and all others must have degree two. Three separate
+certificate replays exclude such a selection when it contains the
+68-site set, when it contains the 69-site set, and when it omits at
+most eight vertices of \(P\). The last condition designates no individual
+vertex as compulsory. All three exclusions already follow from the
+degree constraints and the stated cardinalities. The original \(P\)
+attains 191 and contains both sets. Cube isometries preserve
+adjacencies and vertex counts.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/291-simultaneous-projected-detours}{Projected routes, actual vertex sets and certificates}.
+\end{proof}
+
+\begin{proposition}[Unordered overlap with the 191-edge archive]
+A snake in \(Q_9\) of length at least 192 omits at least four of the
+192 vertices of every cube image of each of the 131 archived 191-edge
+snakes. Thus their intersection has at most 188 vertices.
+\end{proposition}
+\begin{proof}
+Fix an archived path and let \(D\) be the set of its omitted vertices.
+For an outside vertex to enter the new snake it can have at most two
+neighbours among the surviving old vertices. Each such neighbour
+must have at most one surviving neighbour on the original path.
+These two local conditions are necessary even if many other new vertices
+are added. For each \(|D|\leq3\) the enumeration formed the set of
+eligible outside vertices. A longer snake requires at least
+\(|D|+1\) additions. Within the eligible set all possible additions
+were considered subject to necessary degree and connectivity conditions.
+Any partial choice producing degree three or a cycle can be discarded,
+since the induced subgraph on the chosen vertices persists under further
+additions. This covers \(154\,554\,979\) donor--deletion choices,
+allowing both endpoints and the order to vary. None admits a snake
+of length at least 192. The minimal local deletion sets for all outside
+vertices were independently reconstructed. A second calculation
+selected vertices directly in \(Q_9\), required exactly two vertices
+of degree one and degree two at all other selected vertices, and
+independently replayed an exclusion certificate for every donor.
+Isometries preserve the intersection count.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/291-simultaneous-projected-detours/archive-overlap}{Exhaustive enumeration and per-donor records}.
+\end{proof}
+
+The stronger bound for \(P\) transfers to nearby archive shapes.
+If a cube image of an archived path \(Q\) omits \(d\) vertices of
+\(P\), any snake \(T\) of length at least 192 satisfies
+\[
+  |Q\setminus T|\ \geq\ 9-d
+\]
+in that alignment. This follows from
+\(|P\setminus T|\leq |P\setminus Q|+|Q\setminus T|\).
+Up to isometry, the numbers of archive shapes at distances
+\(d=0,1,2,3,4\) from \(P\) are \(1,2,6,8,24\), respectively.
+Thus 41 archived shapes require at least five omissions, and 17
+require at least six. To find every alignment with \(d\leq8\),
+observe that deleting \(d\) vertices splits \(P\) into at most
+\(d+1\) runs, with at least 184 shared vertices in total. Some run
+has at least 21 vertices. Since both paths are induced, this run
+occurs consecutively in both, in one of the two orders. Matching all
+20-edge subpaths and extending their coordinate maps therefore
+covers all such alignments.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/291-simultaneous-projected-detours/archive-overlap/transfer.json}{Distances and explicit aligning isometries}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
