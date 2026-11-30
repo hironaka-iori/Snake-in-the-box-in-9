@@ -1,0 +1,18 @@
+# Round 288. Fixing alternate projected sites
+
+Fix the endpoints of a simple projected path and either its even-indexed or its odd-indexed sites at their old indices. Let every other site and every crossing change. The projected length stays fixed. **The exact nine-dimensional family maximum is 191, even when at least one projected site must change.** A checked example comes from donor 190-156 on coordinate 2, with a different midpoint at index 5. The order of the sites is read from the saved representative. [Counts and witness key](summary.json) · [Vertex sequences and certificate receipts](archive-results.jsonl)
+
+| Dimension | Labelled donor–axis pairs | Distinct projected shapes | Rigid for both choices | Rigid for one | Rigid for neither |
+|---|---:|---:|---:|---:|---:|
+| Nine | 1,469 | 1,073 | 368 | 513 | 192 |
+| Eight | 96 | 92 | 38 | 41 | 13 |
+
+Rigidity means the chosen sites force the entire original projected order whenever a lift exists. The nine-dimensional input comprises all nine axes of the 131 archived 191-edge donors and the 290 donor–axis pairs of Round 287. The eight-dimensional controls comprise all eight axes of eleven 96-edge donors and one 98-edge donor. Shapes are identified under translation, coordinate permutation and reversal. Reversing a projection can interchange the two choices. [Representatives and labelled sources](projections.json)
+
+Of the 2,146 nine-dimensional choices of a shape and a parity, 1,249 are rigid. The other 897 have a checked changed order, and each excludes 192. The old orders also exclude 192 by [Round 286](../286-all-crossings-of-a-projected-interval/README.md). In eight dimensions 117 of the 184 choices are rigid. Each of the other 67 admits a change and excludes 99. A saved changed example reaches 97. Including the unchanged 98-edge donor gives exact maximum 98 in the eight-dimensional family.
+
+For 190-537 on coordinate zero, either choice forces the whole 154-site order. The independent derivation uses the two common neighbours of the fixed sites on either side of each midpoint. A projected chord must join single sites on opposite faces. Adjacent sites that must both be single have equal face bits. A repeated fixed site or an inconsistent cycle of these face equations excludes that choice. For either parity, branching first at the first free midpoint and propagating these conditions leaves only the original order. Crossing positions can still vary. [Independent derivation](derive.py) · [Derivation counts](rigidity-derivation.json)
+
+The general finite calculation assigns a site to each index. Distances and parity to consecutive anchors restrict its domain. Each site must be used at most once, and successive sites must be neighbours. An entry-face bit and an exit-face bit differ exactly at a crossing. Consecutive crossings are forbidden. Each nonconsecutive neighbouring pair must be single and on opposite faces. These conditions are sufficient by the ordered projection theorem. The length equals the projected edge count plus the number of crossings. The calculation first asks for any changed order and then asks for a changed order attaining the threshold wherever the first question has a witness. All 2,330 distinct exclusion certificates across both dimensions were replayed independently. Every saved path was also checked directly for the required adjacencies, indices and length. [Encoding](anchors.py) · [Enumeration](bank.py) · [Certificate archive](archive-proofs.zip) · [Evidence inventory](summary.py)
+
+The fixed indices restrict the distance available between consecutive anchors. Round 289 frees the length of one such gap in the rigid example.
