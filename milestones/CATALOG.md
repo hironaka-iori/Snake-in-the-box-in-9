@@ -318,3 +318,6 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 284 | [Rebuilding both ends of the central 91 edges](284-unrestricted-93-edge-middle/README.md) |
 | 285 | [Lifting one interval and trimming both ends](285-lifting-an-interval/README.md) |
 | 286 | [Every lift of an archived projection interval](286-all-crossings-of-a-projected-interval/README.md) |
+| 287 | [Changing one corner of a projected path](287-one-projected-corner/README.md) |
+| 288 | [Fixing alternate projected sites](288-alternating-projected-sites/README.md) |
+| 289 | [Lengthening one gap in the projected order](289-lengthening-a-projected-gap/README.md) |

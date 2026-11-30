@@ -1,6 +1,6 @@
 # Research handoffs
 
-The Round 286 handoff covers the exact ceiling for archived projected intervals and the next change to a projected donor. [Current handoff](CURRENT_STATUS.md) · [Marked route](../further-research/routes/ACTIVE.md)
+The Round 289 handoff records which anchored projections permit a change, which changes still attain 191 and which single-gap detours have been excluded. [Current handoff](CURRENT_STATUS.md) · [Marked route](../further-research/routes/ACTIVE.md)
 
 | Earlier transfer | Contents |
 |---|---|

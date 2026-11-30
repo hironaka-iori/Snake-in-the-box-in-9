@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 286, 29 November 2026}
+\date{Research state after round 289, 30 November 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -11668,6 +11668,59 @@ For that operation the 190-edge bank attains 191 in eight ways and the
 archived 191-edge paths. Allowing arbitrary crossings removes that
 one-interval restriction. Corollary~\ref{cor:archived-projection}
 still permits a new path to reuse a proper part of an old projection.
+
+\subsection{Changing sites in the projection}\label{sec:changing-projected-sites}
+An interior corner \(x,y,z\) in a simple cube path has one alternative
+midpoint, \(x\mathbin{\oplus}y\mathbin{\oplus}z\). Require the change
+and retain all three sites of the edited corner. If the new midpoint
+occurs elsewhere in the original order, a retained interval must omit
+that occurrence. Theorem~\ref{thm:lift-ordered-projection} now applies
+to each eligible interval, allowing every crossing to change.
+For the 282 attaining donor--coordinate pairs of the 266 shorter donors
+in the preceding corollary, together with the eight remaining coordinates
+of donor 190-537, this gives exact maximum 191. There are 67 attaining
+choices of donor, coordinate and corner among 44,692 choices. In
+coordinate zero of 190-537, the original order lifts to 191, whereas the
+best lift after a required corner change has length 178. For the twelve
+eight-dimensional controls the corresponding maximum is 97.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/287-one-projected-corner}{Interval counts, witnesses and independent calculation}.
+
+\begin{proposition}[Fixing alternate projected sites]
+Take either the 290 donor--coordinate pairs above or any coordinate of
+any of the 131 archived 191-edge snakes. Keep both endpoints of the
+entire projection and keep either all even-indexed or all odd-indexed
+sites at their original indices. With at least one change to the other
+sites, the greatest attainable lift length in this family is 191.
+\end{proposition}
+\begin{proof}
+Consecutive retained sites two steps apart have exactly two common
+neighbours. Choosing each missing site from these possibilities,
+excluding repetitions and applying Theorem~\ref{thm:lift-ordered-projection}
+is therefore exhaustive. Translation, coordinate permutation and reversal
+reduce the 1,469 labelled projections to 1,073 shapes. In 1,249 of the
+2,146 choices of shape and index parity, only the original projected
+order admits a lift. Each of the other 897 has a changed order and
+excludes length at least 192. The exclusion certificates were independently
+replayed. A checked example from donor 190-156 in coordinate 2 attains
+191 after changing the midpoint at index 5.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/288-alternating-projected-sites}{Shapes, vertex sequences and certificates}.
+\end{proof}
+
+The axis-zero projection of 190-537 illustrates a stronger obstruction.
+Either choice of alternating sites forces its entire 154-site order.
+One can also move the indices after a single gap. Keep the same 78
+anchors in their original order, allow one gap two or four extra
+projected steps and retain the old step counts in the other gaps.
+All intermediate sites and all crossings are free. None of the
+\(2\cdot77\cdot2=308\) cases admits a lift of any length. Indeed, the
+resulting projected length would be 155 or 157, respectively. The
+finite calculation excludes a lift already at that minimum length,
+before requiring any extra crossing. Domain restrictions use only
+distance and parity to the two bounding anchors. Distinctness of sites,
+successive adjacency and the ordered projection theorem account for all
+remaining restrictions. This conclusion concerns the specified gap
+lengths and this particular donor and coordinate.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/289-lengthening-a-projected-gap}{Gap decisions and replayed certificates}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

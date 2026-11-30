@@ -1,9 +1,12 @@
 # Research milestones
 
-Each numbered folder holds the mathematical argument and evidence for one round. Paused after Round 286. [Complete numeric index](CATALOG.md) · [Marked construction route](../further-research/routes/ACTIVE.md)
+Each numbered folder holds the mathematical argument and evidence for one round. Paused after Round 289. [Complete numeric index](CATALOG.md) · [Marked construction route](../further-research/routes/ACTIVE.md)
 
 | Question | Where to read |
 |---|---|
+| Can one gap between retained sites grow in the rigid example? | [289 · Lengthening one projected gap](289-lengthening-a-projected-gap/README.md) |
+| How often does fixing alternate sites force the whole order? | [288 · Alternate projected sites](288-alternating-projected-sites/README.md) |
+| Can one changed corner survive in a longer lift after trimming? | [287 · Changing one projected corner](287-one-projected-corner/README.md) |
 | Can any change of crossings lift an archived projected interval to 192? | [286 · Every lift of an archived projection interval](286-all-crossings-of-a-projected-interval/README.md) |
 | Can lifting one face interval improve an archived snake? | [285 · Lifting one interval and trimming both ends](285-lifting-an-interval/README.md) |
 | Can the central 91 edges survive in a longer snake? | [284 · Rebuilding both ends of the central 91 edges](284-unrestricted-93-edge-middle/README.md) |

@@ -1,8 +1,8 @@
 # Active route · Rebuild a long snake by changing its projected path
 
-**Paused after Round 286.** A 192-edge snake must have a new contracted eight-dimensional order in every coordinate, relative to all intervals of the two archives. Keeping the central 91 edges of the frequent middle also excludes 192, with both ends free in the nine-cube. [Exact projection criterion](../../milestones/286-all-crossings-of-a-projected-interval/README.md) · [Central interval](../../milestones/284-unrestricted-93-edge-middle/README.md)
+**Paused after Round 289.** The marked route changes the eight-dimensional projection of a long donor and chooses all its crossings again. An unchanged interval of an archived projection has maximum 191. In the 1,073 shapes studied, keeping the endpoints and alternate sites at their indices also has maximum 191. [Exact projection criterion](../../milestones/286-all-crossings-of-a-projected-interval/README.md) · [Alternating sites](../../milestones/288-alternating-projected-sites/README.md)
 
-The marked construction route keeps most of a donor, changes a short piece of its eight-dimensional projection, and then chooses crossings throughout the new path. Begin with the axis-zero projection of donor 190-537. Its 154 projected sites already support 191 edges. The next local calculation changes an interior corner of the projected path before lifting it again.
+The examples distinguish two behaviours. On coordinate zero of 190-537, changing one corner and trimming gives at most 178. With both endpoints retained, either alternating set forces the entire order, and lengthening one gap by two or four steps admits no lift. On coordinate 2 of 190-156 a changed midpoint already attains 191. The latter donor is the marked starting point for further projected changes. [One-corner results](../../milestones/287-one-projected-corner/README.md) · [Gap exclusions](../../milestones/289-lengthening-a-projected-gap/README.md) · [Checked changed example](../../milestones/288-alternating-projected-sites/summary.json)
 
 ## Earlier one-crossing construction
 
