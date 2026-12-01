@@ -35,6 +35,7 @@ class ForestJoin {
     static long proposed,pointMaps,affines,intersections,successes;
     static int nearLimit=-1;
     static bool census;static HashSet<string> shapes=new HashSet<string>();
+    static HashSet<string> known;static int harvest,harvested;
     static long[] badCount=new long[257], chainCount=new long[257];
     static int[] saved=new int[257];
     static int best=0;
@@ -119,6 +120,13 @@ class ForestJoin {
         }
         if(bad>0)return false;
         successes++;int length=path.Count-1;
+        if(harvest>0 && length<192){
+            string a=Word(path,false),b=Word(path,true);string key=string.CompareOrdinal(a,b)<=0?a:b;
+            if(known.Contains(key) || !shapes.Add(key))return false;
+            best=Math.Max(best,length);
+            Console.WriteLine("PATH "+left.forest.id+" "+right.forest.id+" "+code+" "+shift+" "+string.Join(",",path));
+            Console.Out.Flush();return ++harvested>=harvest;
+        }
         bool emit=length>best;
         if(census){
             string f=Word(path,false),r=Word(path,true);emit=shapes.Add(string.CompareOrdinal(f,r)<=0?f:r);
@@ -150,6 +158,9 @@ class ForestJoin {
         if(args.Length>4)nearLimit=int.Parse(args[4]);
         census=args.Length>5 && args[5]=="census";
         novelThreshold=args.Length>6?int.Parse(args[6]):0;
+        if(args.Length>8){harvest=int.Parse(args[7]);if(harvest>0)known=new HashSet<string>(File.ReadLines(args[8]));}
+        int firstId=args.Length>9?int.Parse(args[9]):0;
+        int lastId=args.Length>10?int.Parse(args[10]):int.MaxValue;
         pop=new int[n];for(int v=1;v<n;v++)pop[v]=pop[v>>1]+(v&1);
         salt=new ulong[d+1];ulong x=734719;for(int j=0;j<=d;j++){x^=x<<13;x^=x>>7;x^=x<<17;salt[j]=x;}
         Perm(0,0,0,new byte[n]);
@@ -166,7 +177,7 @@ class ForestJoin {
                 List<Variant> list;if(!table.TryGetValue(a.key,out list))table[a.key]=list=new List<Variant>();
                 list.Add(a);
             }
-            foreach(var f in banks)foreach(var b in Variants(f,2-e)){
+            foreach(var f in banks)if(f.id>=firstId && f.id<lastId)foreach(var b in Variants(f,2-e)){
                 List<Variant> group;if(!table.TryGetValue(b.key,out group))continue;
                 foreach(var a in group)if((e==0 || a.forest.id<=b.forest.id) && Join(b,a)){
                     Console.WriteLine("STOP "+best);return;

@@ -2003,12 +2003,13 @@ segments form one path.
 The 131 archived 191-edge snakes and the 1,042 archived 190-edge
 snakes supply 21,114 labelled facets and 8,278 different occupied
 patterns up to eight-dimensional cube symmetry.
-\textbf{For a snake of at least 191 edges, even one coordinate split
-with both patterns in this catalogue identifies an archived 191-edge
-shape.} Each archived shape satisfies this in all nine splits. Every
-other snake of at least 191 edges must have an outside pattern in
-each split, giving at least nine labelled facet occurrences. Their
-patterns may repeat.
+\textbf{For a snake of at least 190 edges, even one coordinate split
+with both patterns in this catalogue identifies one of the 1,173
+archived shapes.} Each archived shape satisfies this in all nine
+splits. Every other snake of at least 190 edges must have a pattern
+outside the catalogue in each split, giving at least nine labelled
+facet occurrences. This includes any new 190- or 191-edge shape and
+any snake of 192 edges or more. The nine patterns may repeat.
 
 For 192 edges or more, two exhaustive enumerations find 98,172,543
 maps aligning prospective crossing sets. Every alignment creates a
@@ -2017,7 +2018,26 @@ both enumerations find 587,979,019 maps aligning crossing sets.
 Of these, 2,131 have exactly the desired
 contacts, and 1,406 give a single path. Those paths occur across
 1,173 unordered facet-class pairs and have precisely the 131 archived
-shapes.
+191-edge shapes. At 190 edges or more, both enumerations find
+1,532,121,975 crossing-set maps, of which 16,556 have exactly
+the required contacts. The 12,382 paths arise from 10,387 unordered
+pairs of facet classes. Of the paths, 10,976 have 190 edges and
+belong to the 1,042 archived 190-edge shapes. The remaining 1,406
+have 191 edges.
+
+A 189-edge path shows why the threshold is 190. Two catalogue
+patterns can be joined to make this path, while a different
+coordinate split exposes a facet outside the catalogue. Its 102
+occupied sites have \(87,632,1201,1266,1195,627,114,29\) unordered
+pairs at distances one to eight, respectively. No catalogue pattern
+has those counts. Thus 189 edges is the greatest length at which
+one join of two catalogue patterns can introduce an outside pattern.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/298-facet-reconstruction/join/descent-witness.json}{189-edge example}.
+
+Across 64 verified 189-edge paths, 426 such facet occurrences gave
+264 different patterns up to symmetry. Joining one of these patterns
+to another of the 264 or to an original catalogue pattern also
+excludes 192 edges and all greater lengths.
 
 In eight dimensions the same construction recovers a 98-edge snake
 from two 96-edge sources. In a single coordinate split, the initial

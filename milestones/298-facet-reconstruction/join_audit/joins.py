@@ -43,14 +43,21 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--target",type=int,default=192)
     ap.add_argument("--extended",action="store_true")
-    ap.add_argument("--classify-191",action="store_true")
+    census=ap.add_mutually_exclusive_group()
+    census.add_argument("--classify-191",action="store_true")
+    census.add_argument("--classify-190",action="store_true")
+    ap.add_argument("--output",type=Path)
     ap.add_argument("--start",type=int,default=0)
     ap.add_argument("--count",type=int)
     args=ap.parse_args()
     if args.classify_191:
         args.target=191
-    if args.target<191 or args.start<0 or (args.count is not None and args.count<1):
-        raise ValueError("Expected a threshold of at least 191 and a nonempty index range")
+    if args.classify_190:
+        if not args.extended:
+            raise ValueError("The two-bank descent census requires --extended")
+        args.target=190
+    if args.target<190 or args.start<0 or (args.count is not None and args.count<1):
+        raise ValueError("Expected a threshold of at least 190 and a nonempty index range")
     faces=PREV/"faces-archive.json"
     bank=PREV.parents[1]/"work"/"bank9.json"
     groups=json.loads(faces.read_bytes())
@@ -81,7 +88,7 @@ def main():
         subprocess.run([str(compiler),"/nologo","/optimize+",f"/out:{exe}",str(HERE/"Footprints.cs")],check=True)
         command=[str(exe),str(inp),str(args.target),str(output),str(args.start),
                  str(args.count if args.count is not None else len(forests))]
-        if args.classify_191:
+        if args.classify_191 or args.classify_190:
             command.append("census")
         subprocess.run(command,check=True)
         rows=[json.loads(l) for l in output.read_bytes().splitlines()]
@@ -95,7 +102,11 @@ def main():
         assert set(path)==set(forests[row["to"]])|{256+map_site(v) for v in forests[row["from"]]}
         assert len(set(path))==len(path)>args.target
         assert all(((u^v).bit_count()==1)==(j==i+1) for i,u in enumerate(path) for j,v in enumerate(path) if j>i)
-    if args.classify_191:
+    reference={}
+    if args.classify_190:
+        from descent import classify_190
+        reference=classify_190(rows,summary,faces,bank,audit)
+    elif args.classify_191:
         by_word={normal(r["vertex_sequence"]):i for i,r in enumerate(donors)}
         assert len(by_word)==len(donors)==131
         produced=set()
@@ -116,11 +127,11 @@ def main():
     else:
         assert summary["successful_pairs"]==len(rows)
     result=dict(summary=summary,forests_sha256=sha256(faces.read_bytes()).hexdigest(),
-                bank_sha256=sha256(bank.read_bytes()).hexdigest(),witnesses=rows)
+                bank_sha256=sha256(bank.read_bytes()).hexdigest(),witnesses=rows,**reference)
     label="extended" if args.extended else "joins"
-    if args.classify_191:
+    if args.classify_191 or args.classify_190:
         label+="-census"
-    dest=HERE/f"{label}-{args.target}-{summary['first']}-{summary['last_exclusive']}.json"
+    dest=args.output or HERE/f"{label}-{args.target}-{summary['first']}-{summary['last_exclusive']}.json"
     dest.write_text(json.dumps(result,separators=(",",":"))+"\n",encoding="utf8")
     print(summary,flush=True)
 

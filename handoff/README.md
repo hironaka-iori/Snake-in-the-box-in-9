@@ -1,6 +1,6 @@
 # Research handoffs
 
-The Round 298 handoff records the characterisation of the 131 archived 191-edge snakes, the full census of facet pairs and the current construction route. [Current handoff](CURRENT_STATUS.md) and [marked route](../further-research/routes/ACTIVE.md)
+The Round 298 handoff records the characterisation of all 1,173 archived snakes at 190 or 191 edges, the sharp 189-edge example and the current construction route. [Current handoff](CURRENT_STATUS.md) and [marked route](../further-research/routes/ACTIVE.md)
 
 | Earlier transfer | Contents |
 |---|---|

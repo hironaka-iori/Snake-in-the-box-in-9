@@ -6,9 +6,9 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
-## Recognising the 191-edge shapes by a single coordinate split
+## Recognising the archive by a single coordinate split
 
-Among all nine-dimensional snakes of at least 191 edges, precisely the 131 archived shapes have even one split in which both occupied halves come from the 190- and 191-edge archives. The calculation covers all pairings of 8,278 facet shapes, permitting independent choices and arbitrary relative cube isometries. A longer snake must introduce an unfamiliar facet on at least one side of every axis. [Round 298 theorem, full census and direct construction attempts](milestones/298-facet-reconstruction/README.md)
+Among all nine-dimensional snakes of at least 190 edges, exactly the 1,173 archived 190- and 191-edge shapes have a coordinate split in which both occupied halves belong to the catalogue of 8,278 facet shapes. The threshold is sharp. An explicit 189-edge snake made from two catalogue facets produces new shapes when split in another direction. A sample of 64 such snakes supplied 264 new facet shapes for the continuing search. [Round 298 theorem, sharpness example and full census](milestones/298-facet-reconstruction/README.md)
 
 ## How many coordinates must change to reach 192?
 

@@ -120,11 +120,14 @@ For every archived 191-edge shape and every placement of that shape,
 the symmetric difference with any snake of at least 192 edges varies
 in at least eight coordinates. A change confined to a single
 seven-dimensional coordinate face cannot improve any of the 131 donors.
-Among snakes of at least 191 edges, the 131 archived shapes are exactly
-those having a coordinate split in which both occupied facet patterns
-belong to the 8,278 facet shapes of the 1,173 archived 190- and
-191-edge donors. Each archived shape has this property in all nine
-splits. Every other snake at those lengths has it in none.
+Among snakes of at least 190 edges, the 1,173 archived 190- and
+191-edge shapes are exactly those having a coordinate split in which
+both occupied facet patterns belong to the catalogue of 8,278 shapes.
+Each archived shape has this property in all nine splits. Every
+other snake at those lengths has it in none.
+A 189-edge path obtained by joining two catalogue patterns has a
+facet pattern outside the catalogue in another split, so the
+threshold of 190 is sharp.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -12505,21 +12508,21 @@ row, order and orient the \(k\) pairs up to reversal. In the last
 row start at one designated unmatched label and end at the other,
 ordering and orienting the intervening \(k-1\) pairs.
 
-\begin{theorem}[Characterisation of the 191-edge archive by one coordinate split]
+\begin{theorem}[Characterisation of the 190- and 191-edge archives by one coordinate split]
 \label{thm:facet-pattern298}
 Let \(\mathcal F\) consist of the occupied facet sets of the 131
 archived 191-edge snakes and the 1,042 archived 190-edge snakes,
-up to isometry of \(Q_8\). A snake \(P\) of at least 191 edges in
-\(Q_9\) has one of the 131 archived 191-edge shapes if and only if
+up to isometry of \(Q_8\). A snake \(P\) of at least 190 edges in
+\(Q_9\) has one of these 1,173 archived shapes if and only if
 there exists a coordinate split in which both occupied facet patterns
 belong to \(\mathcal F\).
 
 Every archived shape satisfies this condition in all nine splits.
-Every other snake of at least 191 edges satisfies it in none.
+Every other snake of at least 190 edges satisfies it in none.
 Consequently at least nine of the eighteen labelled facet occurrences
 of such a snake have a pattern outside \(\mathcal F\). This applies
-both to a new 191-edge shape and to any longer snake. Several of
-the nine occurrences may have the same shape.
+to a new 190-edge shape, a new 191-edge shape and any snake of at
+least 192 edges. Several of the nine occurrences may have the same shape.
 \end{theorem}
 \begin{proof}
 The \(18(131+1{,}042)=21{,}114\) labelled donor facets give
@@ -12551,9 +12554,47 @@ alignments the full occupied sets intersect exactly at the designated
 labels. Of those alignments, 1,406 form a connected induced path,
 across 1,173 unordered pairs of facet classes. Classifying those
 paths up to cube isometry and reversal gives exactly the 131 archived
-shapes. Conversely, every coordinate split of each archived 191-edge
-path has both facet patterns in \(\mathcal F\) by construction.
+shapes.
+
+At 190 edges or more, the two enumerations give 1,532,121,975
+crossing-set maps. Of these, 16,556 give exactly the required
+contacts and 12,382 give a single path, across 10,387 unordered
+pairs of facet classes. The 10,976 placements of length 190 have
+the 1,042 archived 190-edge shapes. The other 1,406 placements
+have the 131 archived 191-edge shapes. Conversely, each archived donor contributes
+both of its occupied facet patterns to \(\mathcal F\) in every split,
+and cube isometries preserve the catalogue.
 \end{proof}
+
+\begin{corollary}[Sharpness at 189 edges]
+The greatest length of a snake obtained by joining two patterns from
+\(\mathcal F\) that has any facet pattern outside \(\mathcal F\)
+is 189 edges.
+\end{corollary}
+\begin{proof}
+At 190 edges or more the theorem identifies every successful join
+as an archived snake, so all eighteen of its facet patterns belong
+to \(\mathcal F\). For equality, joining classes 117 and 2,650
+gives a directly checked 189-edge path. The zero facet in coordinate
+0 contains 102 occupied sites. Its numbers of unordered occupied
+pairs at Hamming distances \(1,\ldots,8\), respectively, are
+\[
+(87,\ 632,\ 1{,}201,\ 1{,}266,\ 1{,}195,\ 627,\ 114,\ 29).
+\]
+None of the 8,278 catalogue patterns has these pair counts. Cube
+isometries preserve Hamming distance, so this facet lies outside
+the catalogue. The same comparison of sizes and distance counts
+distinguishes eight labelled facet occurrences of this path.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/298-facet-reconstruction/join/descent-witness.json}{Explicit 189-edge path and its facet counts}.
+\end{proof}
+
+A collection of 64 verified 189-edge paths obtained from catalogue
+joins supplied 426 outside-catalogue facet occurrences in 264
+isometry classes. Each of the 64 paths supplied at least one such
+facet. Pairing one of these 264 patterns with an original catalogue
+pattern or with another of the 264 gives no snake of 192 edges or
+more. All 884,925 maps matching prospective crossing sets create
+an additional crossing. This calculation concerns these 264 patterns.
 
 The analogous construction can succeed in eight dimensions using two
 96-edge sources. In Carlson's 98-edge snake the first two vertices

@@ -27,6 +27,24 @@ def main():
     root=HERE/"join"
     name_by_shape={shape(q):k for k,(_,q) in archive.items()}
     result={}
+    census=read(HERE/"join_audit/extended-census-190-0-8278.json")
+    report=census["summary"]
+    c190=read(root/"extended-190-harvest64.json")
+    assert c190["complete"] and c190["fully_covered_indices"]==8278 and not c190["distinct_snakes"]
+    totals=[0,0,0]
+    indices=set()
+    for lo,hi,complete in c190["ranges"]:
+        r=read(root/f"extended-190-harvest64-{lo}-{hi}.json")
+        assert complete and r["complete"] and (r["first"],r["last_exclusive"])==(lo,hi)
+        assert not (indices&set(range(lo,hi)));indices.update(range(lo,hi))
+        totals=[a+b for a,b in zip(totals,r["partitions"][-1][-3:])]
+    assert indices==set(range(8278))
+    assert totals==[report[k] for k in ("matched_footprints","exact_contacts","solutions")]
+    assert report["inequivalent"]==len(census["witnesses"])==len(census["source_shape_sha256_to_labels"])==1173
+    assert len({shape(v["path"]) for v in census["witnesses"]})==1173
+    assert Counter(len(v["path"])-1 for v in census["witnesses"])=={190:1042,191:131}
+    result[190]=dict(footprint_alignments=totals[0],exact_intersections=totals[1],induced_paths=totals[2],
+                     shape_pairs=report["successful_pairs"],length190_shapes=1042,length191_shapes=131)
     for target,f1,f2 in [(192,"extended-192-near3.json","extended-192-0-8278.json"),
                          (191,"extended-191-census.json","extended-census-191-0-8278.json")]:
         one=read(root/f1);two=read(HERE/"join_audit"/f2)
@@ -68,6 +86,14 @@ def main():
             closed_classes=len(new|old),closed_labelled=sum(len(groups[i]) for i in new|old))
     result["q8_control"]=dict(initial_donor=["q8-15","q8-17"][donors.index(shape(windows[0]))],
         final_donor=["q8-15","q8-17"][donors.index(shape(windows[1]))],splits=splits,path=q)
+    descent=read(root/"descent-witness.json");w=descent["witness"]
+    valid(w["path"],9)
+    assert len(w["path"])==190 and w["new_facets"] and descent["archive_classes"]==8278
+    second=read(root/"descent-192-near2.json")
+    assert second["complete"] and second["partitions"][-1][-2:]==[0,0]
+    result["sharp_escape"]=dict(maximum_edges=189,first_class=w["first_class"],second_class=w["second_class"],
+        sample_index=w["sample_index"],exhibited_new_facet=w["new_facets"][0],
+        new_classes=len(read(root/"descent.json")["new_classes"]),second_stage_footprint_alignments=second["partitions"][-1][-3])
     (HERE/"conclusions.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
     print(result[191],result[192],result["unrestricted_fixed_facets"],splits)
 
