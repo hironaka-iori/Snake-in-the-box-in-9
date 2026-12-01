@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 298, 2 December 2026}
+\date{Research state after round 299, 2 December 2026}
 \begin{document}
 \maketitle
 
@@ -2039,11 +2039,93 @@ Across 64 verified 189-edge paths, 426 such facet occurrences gave
 to another of the 264 or to an original catalogue pattern also
 excludes 192 edges and all greater lengths.
 
+Taking \emph{all} 189-edge snakes obtainable from a pair of original
+catalogue patterns gives 912 different shapes and 4,640 additional
+facet patterns. Even with all 12,918 patterns available, a single
+coordinate split whose two facets lie in the enlarged catalogue
+still identifies an archived snake among all paths of at least 190
+edges. For pairs using a new pattern, two independent enumerations
+found 302,449,866 maps aligning the proposed crossing sets. Only
+414 gave exactly these contacts, and none made a connected path.
+
+Continue the operation as often as desired. At each step join one
+facet from each of two earlier snakes, retain every result with
+at least 189 edges, and cut the new paths in all nine coordinates.
+The successive stages add 912, 468, 362, 611, 240 and 23
+different 189-edge snakes. The next stage adds none. Together
+these give 2,616 shapes at 189 edges and a final catalogue of
+22,526 facet patterns. At 190 and 191 edges the original 1,173
+archive members remain the only outputs. No longer path occurs.
+Independent enumeration on the final catalogue checked
+4,965,545,535 maps of the proposed crossing sets and found 38,568
+placements forming a single path. All gave one of the listed shapes.
+
+\textbf{Any construction by repeated facet joins from this archive
+that reaches a new snake of at least 190 edges must pass through
+a snake of at most 188 edges.} Indeed, all results obtainable
+through 189 edges have already been cut and every possible new
+pair has already been joined. In a snake of at least 190 edges,
+even one coordinate split having both facets in the final catalogue
+identifies an archived shape. Every other snake of those lengths
+has a facet outside the 22,526 in each of its nine splits.
+
+Allowing 188-edge intermediates produces a new 189-edge shape.
+Cutting 64 distinct 188-edge joins supplied 437 patterns outside
+the closed catalogue. Rejoining one of them produced a 189-edge
+snake outside the 2,616. Joining any of these 437 with any partner
+among all 22,963 patterns still gives at most 189 edges.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/299-generated-facets/free/descent188}{Explicit 188-to-189 construction}.
+
+Among the 2,616 reachable 189-edge shapes, 1,434 admit no extension at either end and
+therefore cannot occur as consecutive subpaths of any longer snake.
+For the other 1,182, adding vertices at either end in all possible
+orders reaches a maximum of 190 edges for 832 shapes and 191 edges
+for 350. The 807 resulting 190-edge shapes and all 131 resulting
+191-edge shapes belong to the archive.
+Consequently one 189-edge subpath can identify an archived
+191-edge snake. In a path of at least 191 edges, it suffices that
+some 189-edge consecutive subpath has one split with both facets
+in the final 22,526-pattern catalogue. Every archived 191-edge shape has such
+a subpath. In a hypothetical 192-edge path, each of its four
+189-edge windows must therefore have an outside-catalogue facet in
+each of the nine coordinate splits, giving 36 necessary conditions.
+For 53 of the first 264 additional facet patterns, fixing that
+pattern alone makes 189 the exact maximum, even with the other
+facet entirely free. Each has a 189-edge witness, and independent
+replay of the search trees excludes 190 edges and above.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/299-generated-facets}{Complete 189-edge enumeration and extension records}.
+
 In eight dimensions the same construction recovers a 98-edge snake
 from two 96-edge sources. In a single coordinate split, the initial
 96-edge window of Carlson's snake supplies its whole occupied zero
 facet, and the final 96-edge window supplies its whole occupied one
 facet. \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/298-facet-reconstruction}{Facet-joining records}.
+
+\textbf{A 192-edge snake exists if and only if some 190-edge snake
+can extend at both ends.} A legal new neighbour touches just its
+own endpoint on the original path. The two endpoints have the same
+parity, so the new vertices have the same parity as each other and
+cannot be adjacent. They are distinct because each touches only
+its own endpoint. Thus any pair of legal choices works. Conversely,
+removing both endpoints of a 192-edge snake gives its unique
+central 190-edge path. More generally, an even-length path with
+\(\ell\) legal choices at one end and \(r\) at the other gives
+exactly \(\ell r\) such extensions.
+
+In Carlson's central 96-edge path in eight dimensions, the two
+ends each have exactly one legal choice, vertices 0 and 78. Adding
+both gives 98 edges. In nine dimensions, the legal-neighbour
+counts at the ends of the 1,042 archived 190-edge shapes are
+\((0,0)\) for 796 shapes, \((0,1)\) for 230 and \((0,2)\) for 16,
+up to interchanging the ends. Every pair has a zero. Extending
+just one end gives exactly the 131 archived 191-edge shapes.
+
+With unrestricted shorter intermediates, facet joins can also
+produce every snake. Choose a coordinate in which its endpoints
+differ. Removing the last vertex leaves its occupied facet on
+the first endpoint's side intact. Removing the first leaves the
+opposite facet intact. Joining those facets reconstructs the
+snake from its two overlapping, one-edge-shorter paths.
 
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
@@ -2066,7 +2148,7 @@ The written-source review through Round 293 covers both manuscripts.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 298.
+in the companion manuscript and milestones through round 299.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

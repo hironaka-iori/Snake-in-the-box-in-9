@@ -335,3 +335,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 296 | [Reducing the two one-vertex bridges to one for every length of at least 191](296-escaping-inherited-prefixes/README.md) |
 | 297 | [How many coordinates must change to improve a 191-edge snake?](297-bridge-48/README.md) |
 | 298 | [Recognising the archived snakes from one coordinate split](298-facet-reconstruction/README.md) |
+| 299 | [Recognising all archived 191-edge snakes from a 189-edge segment](299-generated-facets/README.md) |

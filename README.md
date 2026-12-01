@@ -8,6 +8,8 @@ The short explanation compares 96- and 98-edge parents. The full paper gives the
 
 ## Recognising the archive by a single coordinate split
 
+A 191-edge snake is one of the 131 archived shapes exactly when it contains a 189-edge segment whose two occupied halves in some coordinate direction both occur in the final catalogue of 22,526 facet shapes. Every hypothetical 192-edge snake must avoid this condition for each of its four 189-edge windows in all nine directions. Repeated facet joining, with all intermediates at least 189 edges long, reaches exactly 3,789 shapes. Its maximum is 191. Every record improvement by this construction must pass through 188 edges or fewer. [Round 299 theorem and complete census](milestones/299-generated-facets/README.md)
+
 Among all nine-dimensional snakes of at least 190 edges, exactly the 1,173 archived 190- and 191-edge shapes have a coordinate split in which both occupied halves belong to the catalogue of 8,278 facet shapes. The threshold is sharp. An explicit 189-edge snake made from two catalogue facets produces new shapes when split in another direction. A sample of 64 such snakes supplied 264 new facet shapes for the continuing search. [Round 298 theorem, sharpness example and full census](milestones/298-facet-reconstruction/README.md)
 
 ## How many coordinates must change to reach 192?
