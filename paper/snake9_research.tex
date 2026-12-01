@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 297, 2 December 2026}
+\date{Research state after round 298, 2 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -120,6 +120,11 @@ For every archived 191-edge shape and every placement of that shape,
 the symmetric difference with any snake of at least 192 edges varies
 in at least eight coordinates. A change confined to a single
 seven-dimensional coordinate face cannot improve any of the 131 donors.
+Among snakes of at least 191 edges, the 131 archived shapes are exactly
+those having a coordinate split in which both occupied facet patterns
+belong to the 8,278 facet shapes of the 1,173 archived 190- and
+191-edge donors. Each archived shape has this property in all nine
+splits. Every other snake at those lengths has it in none.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -192,6 +197,8 @@ by paths in two eight-dimensional faces and gives an exact criterion
 for a 192-edge construction.
 \item Theorem~\ref{thm:repair-dimension297} bounds the dimension of the
 changes required to improve any of the 131 archived 191-edge paths.
+Theorem~\ref{thm:facet-pattern298} gives a necessary condition in
+every coordinate split, allowing the two facets to come from different donors.
 \item Section~\ref{sec:bound231} gives the completed contributor bound 230.
 The square census and local inequalities explain the upper-bound methods.
 The earlier completed 233 argument and the alternative conditional 234
@@ -12434,6 +12441,130 @@ of any coordinate facet of the 190-, 181- or 182-edge example
 through 48 is fixed in addition to the middle, the 54 choices of
 example, coordinate and side all exclude 191 edges or more.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/297-bridge-48}{Face placements, reference paths and verification records}.
+
+\subsection[\texorpdfstring{\enspace}{}Joining two independently chosen facet forests]{Joining two independently chosen facet forests}
+
+Split \(Q_d\) into two facets. Write \(A_0,A_1\subseteq Q_{d-1}\)
+for their occupied label sets and \(C=A_0\cap A_1\) for the crossing
+labels. Suppose \(c=|C|>0\). Each induced facet graph must be a
+disjoint union of paths, including singletons. Require that every
+component meets \(C\) and that crossing sites have degree at most
+one in each facet. A component with two crossing sites pairs their
+labels. In facet \(i\) the resulting pairs form a matching \(M_i\)
+on \(C\). A component with one crossing site leaves its label
+unmatched in \(M_i\), including when the component is a singleton.
+
+\begin{proposition}[Crossing orders and endpoint counts]
+Under these requirements the two facets form a single snake exactly
+when \(M_0,M_1\) have two unmatched incidences in total and their
+union contains no alternating cycle. An edge belonging to both
+matchings counts as a two-edge cycle. For a fixed labelled \(C\),
+there are \(c!\) pairs of matchings meeting these conditions
+before imposing cube geometry.
+\end{proposition}
+\begin{proof}
+Contract the crossing edges and shorten every facet component with
+two crossing sites to its matching edge. Components with one crossing
+site terminate the path there or extend it by a terminal segment.
+The two-coloured multigraph on \(C\) has maximum degree two. Each
+path component, including an isolated crossing label, contributes
+two unmatched incidences. Each cycle contributes zero. Thus the
+conditions leave one path and no other component. Expanding the
+segments gives the snake, as in Theorem~\ref{thm:triedge}.
+
+Order \(C\) along an oriented traversal and choose the facet of its
+starting endpoint. Pair the first crossing with the second in the
+opposite facet, the second with the third in the starting facet,
+and continue alternately. The \(2c!\) choices give each matching pair
+twice by reversal. This includes \(c=1\), when either starting facet
+gives the same empty matchings. If \(c=0\), a nonempty snake must
+lie entirely in one facet.
+\end{proof}
+
+For a facet with \(s\) singleton components and \(t\) longer
+components, let \(h\) be the number of global endpoints in that
+facet. All singletons must cross. Exactly \(h-s\) longer components
+cross at one of their ends, and the others cross at both. Hence there
+are \(2^{h-s}\binom{t}{h-s}\) possible labelled crossing sets
+before testing the opposite facet, where \(s\le h\le\min(2,s+t)\).
+Each has \(c=2(s+t)-h\) crossings. Across the two facets the endpoint
+counts sum to two, so their numbers of components differ by at most one.
+
+For a fixed \(M_0\), the number of partner matchings \(M_1\) is
+\[
+\begin{array}{c|c|c}
+c & \text{unmatched labels in }M_0 & \text{number of partners}\\\hline
+2k+1&1&2^k k!\\
+2k\ (k\ge1)&0&2^{k-1}k!\\
+2k\ (k\ge1)&2&2^{k-1}(k-1)!
+\end{array}
+\]
+All other counts vanish. In the first row, start at the unmatched
+label and order and orient the \(k\) paired components. In the second
+row, order and orient the \(k\) pairs up to reversal. In the last
+row start at one designated unmatched label and end at the other,
+ordering and orienting the intervening \(k-1\) pairs.
+
+\begin{theorem}[Characterisation of the 191-edge archive by one coordinate split]
+\label{thm:facet-pattern298}
+Let \(\mathcal F\) consist of the occupied facet sets of the 131
+archived 191-edge snakes and the 1,042 archived 190-edge snakes,
+up to isometry of \(Q_8\). A snake \(P\) of at least 191 edges in
+\(Q_9\) has one of the 131 archived 191-edge shapes if and only if
+there exists a coordinate split in which both occupied facet patterns
+belong to \(\mathcal F\).
+
+Every archived shape satisfies this condition in all nine splits.
+Every other snake of at least 191 edges satisfies it in none.
+Consequently at least nine of the eighteen labelled facet occurrences
+of such a snake have a pattern outside \(\mathcal F\). This applies
+both to a new 191-edge shape and to any longer snake. Several of
+the nine occurrences may have the same shape.
+\end{theorem}
+\begin{proof}
+The \(18(131+1{,}042)=21{,}114\) labelled donor facets give
+8,278 isometry classes. Choose two classes independently, allowing
+the same class twice, with at least 193 vertices in total. Enumerate
+the candidate crossing sets for complementary endpoint counts
+\(h,2-h\). To align one set to the other, choose a source crossing
+label and its target image and enumerate the coordinate permutations
+preserving the necessary distance counts. The two anchor labels then
+determine the translation. Check the actual crossing sets under each
+permutation and translation.
+
+When one side supplies both endpoints it is taken as the source.
+For one endpoint on each side, the larger class index is the source,
+and equal classes retain the two facet labels. Two independent
+enumerations give 98,172,543 maps taking the prescribed crossing set
+exactly to its partner with this convention. In every case the full
+occupied sets also meet
+at a label outside that crossing set. Such a meeting creates an
+additional crossing. Since the scan includes every admissible choice
+of crossing set, none of the facet pairs forms a snake at the stated
+lengths. Every coordinate split of an actual snake would pass this
+calculation if both of its patterns belonged to \(\mathcal F\).
+
+Lower the threshold by one edge, so the two facets together must
+have at least 192 occupied vertices. Both independent enumerations find
+587,979,019 maps of the prescribed crossing sets. In 2,131
+alignments the full occupied sets intersect exactly at the designated
+labels. Of those alignments, 1,406 form a connected induced path,
+across 1,173 unordered pairs of facet classes. Classifying those
+paths up to cube isometry and reversal gives exactly the 131 archived
+shapes. Conversely, every coordinate split of each archived 191-edge
+path has both facet patterns in \(\mathcal F\) by construction.
+\end{proof}
+
+The analogous construction can succeed in eight dimensions using two
+96-edge sources. In Carlson's 98-edge snake the first two vertices
+are \(0,1\) and the last two are \(70,78\). With coordinates numbered
+from zero, the first pair has bit 1 equal to zero and the last pair
+has it equal to one. The initial 96-edge window therefore supplies
+the entire occupied zero facet for this coordinate, and the final
+96-edge window supplies the entire occupied one facet. Joining these
+two patterns, from donors 15 and 17 in their window alignments,
+recovers all 98 edges.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/298-facet-reconstruction}{Facet patterns, relative isometries and independent enumeration}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

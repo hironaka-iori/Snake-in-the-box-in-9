@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 297, 2 December 2026}
+\date{Research state after round 298, 2 December 2026}
 \begin{document}
 \maketitle
 
@@ -1989,6 +1989,42 @@ as well as the middle. All 54 choices prevent a completion of
 191 edges or more.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/297-bridge-48}{Face reconstructions and certificates}.
 
+\section{Joining two archived facet patterns}
+
+Allow each side of a coordinate split to come from a different
+archived snake, in any cube-isometric placement. The occupied label
+sets meet exactly at the crossing edges. Within either facet, a path
+segment joining two crossings pairs their labels. A segment meeting
+only one crossing contains a global endpoint. If the pairings leave
+exactly two unmatched incidences, they can still contain a separate
+alternating cycle. Excluding such cycles ensures that all the
+segments form one path.
+
+The 131 archived 191-edge snakes and the 1,042 archived 190-edge
+snakes supply 21,114 labelled facets and 8,278 different occupied
+patterns up to eight-dimensional cube symmetry.
+\textbf{For a snake of at least 191 edges, even one coordinate split
+with both patterns in this catalogue identifies an archived 191-edge
+shape.} Each archived shape satisfies this in all nine splits. Every
+other snake of at least 191 edges must have an outside pattern in
+each split, giving at least nine labelled facet occurrences. Their
+patterns may repeat.
+
+For 192 edges or more, two exhaustive enumerations find 98,172,543
+maps aligning prospective crossing sets. Every alignment creates a
+further crossing outside the prescribed set. At 191 edges or more
+both enumerations find 587,979,019 maps aligning crossing sets.
+Of these, 2,131 have exactly the desired
+contacts, and 1,406 give a single path. Those paths occur across
+1,173 unordered facet-class pairs and have precisely the 131 archived
+shapes.
+
+In eight dimensions the same construction recovers a 98-edge snake
+from two 96-edge sources. In a single coordinate split, the initial
+96-edge window of Carlson's snake supplies its whole occupied zero
+facet, and the final 96-edge window supplies its whole occupied one
+facet. \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/298-facet-reconstruction}{Facet-joining records}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -2010,7 +2046,7 @@ The written-source review through Round 293 covers both manuscripts.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 297.
+in the companion manuscript and milestones through round 298.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

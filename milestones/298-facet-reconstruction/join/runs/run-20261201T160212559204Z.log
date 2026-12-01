@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "E:\Snake-in-a-box\milestones\298-facet-reconstruction\join\run.py", line 74, in <module>
+    a.add_argument("--target",type=int);a.add_argument("--stop",type=int);main(a.parse_args())
+                                                                          ~~~~^^^^^^^^^^^^^^^^
+  File "E:\Snake-in-a-box\milestones\298-facet-reconstruction\join\run.py", line 53, in main
+    if args.census:result.setdefault("shapes",[]).append(result["witness"])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'append'

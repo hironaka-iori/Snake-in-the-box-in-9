@@ -1,6 +1,6 @@
 # Research handoffs
 
-The Round 297 handoff records the eight-coordinate theorem, the exact eight-dimensional controls and the next facet reconstructions. [Current handoff](CURRENT_STATUS.md) and [marked route](../further-research/routes/ACTIVE.md)
+The Round 298 handoff records the characterisation of the 131 archived 191-edge snakes, the full census of facet pairs and the current construction route. [Current handoff](CURRENT_STATUS.md) and [marked route](../further-research/routes/ACTIVE.md)
 
 | Earlier transfer | Contents |
 |---|---|
