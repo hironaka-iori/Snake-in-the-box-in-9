@@ -1,6 +1,6 @@
 # Research handoffs
 
-The Round 291 handoff records archive-wide overlap bounds and the restrictions on the marked 191-edge witness. [Current handoff](CURRENT_STATUS.md) · [Marked route](../further-research/routes/ACTIVE.md)
+The Round 293 handoff records the exact reconstruction moves between the 131 archived shapes and the wider placements that remain open. [Current handoff](CURRENT_STATUS.md) · [Marked route](../further-research/routes/ACTIVE.md)
 
 | Earlier transfer | Contents |
 |---|---|

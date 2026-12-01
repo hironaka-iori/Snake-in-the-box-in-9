@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 291, 30 November 2026}
+\date{Research state after round 293, 1 December 2026}
 \begin{document}
 \maketitle
 
@@ -1794,8 +1794,8 @@ symmetry and reversal, as archive path 191-9. In its 161-edge
 projection, releasing one of the retained sites lets two adjacent gaps
 be rebuilt together. The best unchanged-length rebuild reaches 191.
 Adding two steps to that gap prevents every lift. Shortening it by two
-steps works at only two positions and gives lengths at most 187 and
-189, respectively. Even allowing any combination of the original 81
+steps works at only two positions. The exact maxima are 187 at index 25
+and 189 at index 55. Even allowing any combination of the original 81
 gaps to gain two steps, with the alternating sites kept in order, gives
 no lift with a lengthened gap.
 
@@ -1818,6 +1818,37 @@ For 41 of the archive shapes, comparison with the stronger nine-omission
 result raises the minimum from four omissions to at least five.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/291-simultaneous-projected-detours/archive-overlap}{Archive-wide overlap calculation}.
 
+\section{What if both ends and a middle interval may change?}
+Take any of the 131 archived 191-edge snakes. Allow its first eight
+vertices, its last eight and a further 48 consecutive vertices to
+change. The other 128 vertices must belong to the new snake, whose
+endpoints and order may change. The 48-vertex interval starts at
+positions \(8,24,\ldots,136\), counting from zero. Every one of the
+\(131\cdot9=1\,179\) choices has exact maximum 191. On the marked
+191-edge example the same conclusion holds at nine positions even
+when twelve vertices may change at each end and 72 in the middle.
+Only 96 vertices are required in each of these wider choices.
+
+Keeping 128 vertices still leaves considerable freedom. For the
+marked example the nine choices give 48 distinct 191-edge vertex
+sets, representing 29 shapes up to cube symmetry. In eight dimensions
+the same kind of change can give a longer snake. Of eleven 96-edge
+examples, four reach 98 when four vertices at each end and 24
+consecutive vertices in the interior may change. Each of the four
+succeeds at all 18 interval positions considered. The other seven
+exclude 98 at every one of those positions.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/292-rebuilding-a-free-block}{Full-cube decisions and eight-dimensional constructions}.
+
+Could several changes in succession eventually reach 192? If every
+intermediate snake keeps at least 191 edges and each change uses one
+of the nine 48-vertex intervals, every step returns an archived
+shape. This was checked by listing all archive placements that keep
+the required vertices and excluding every other completion. Starting
+from shape 191-9, exactly 117 shapes can be reached in this way.
+The result leaves open sequences that pass through a shorter snake
+or release a different set of vertices.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/293-iterated-free-block-reconstruction}{All permitted changes and their repeated application}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -1835,11 +1866,11 @@ a universal 197-edge exclusion. Constructions can change several
 separated pieces of the coil, permitting both parity classes and the
 path order to change. The unrestricted 192-edge question remains open.
 The universal seven-erasure proof still awaits Lean verification.
-The written-source review through Round 282 covers both manuscripts.
+The written-source review through Round 293 covers both manuscripts.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 291.
+in the companion manuscript and milestones through round 293.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 291, 30 November 2026}
+\date{Research state after round 293, 1 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -108,10 +108,14 @@ reference, at least four omissions are necessary. Every one of the 41 shapes rea
 from that reference by repeated single-site exchanges requires at least
 two omissions.
 
-Across all 1,173 archived 190- and 191-edge donors, arbitrary lifts of
-any interval of an ordered coordinate projection have exact maximum 191.
+The maximum over all intervals of all coordinate projections of the
+1,173 archived 190- and 191-edge donors, allowing arbitrary crossings,
+is 191.
 The central 91 edges of the frequent middle separately have full-cube
 maximum 191 with both outer ends free.
+If each step releases eight vertices at each end and one of nine
+specified 48-vertex intervals, retaining at least 191 edges at every
+step keeps every archived shape inside the archive.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -11823,6 +11827,91 @@ occurs consecutively in both, in one of the two orders. Matching all
 20-edge subpaths and extending their coordinate maps therefore
 covers all such alignments.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/291-simultaneous-projected-detours/archive-overlap/transfer.json}{Distances and explicit aligning isometries}.
+
+\subsection{Rebuilding both ends and an interior interval}
+Write an archived 191-edge snake as \(p_0,\ldots,p_{191}\).
+Release the first and last eight vertices and the 48 vertices
+\(p_s,\ldots,p_{s+47}\), where \(s=8+16j\) and \(0\leq j\leq8\).
+Require the other 128 vertices to belong to the new induced path.
+The released vertices may be reused. Both endpoints and the order
+of the selected vertices are free.
+
+\begin{proposition}[Rebuilding three intervals of an archived snake]
+For every one of the 131 archived shapes and each of the nine choices
+of \(s\), the maximum length under these requirements is 191 edges.
+For the marked reconstruction of shape 191-9 the same maximum holds
+when twelve vertices are released at each end and 72 consecutive
+vertices are released internally, starting at \(s=12+12j\),
+\(0\leq j\leq8\). This second family retains 96 vertices.
+\end{proposition}
+\begin{proof}
+The donor attains 191 in each case. For the upper bound, select vertices
+in \(Q_9\), including every required vertex. An outside vertex adjacent
+to three required vertices, or adjacent to a required vertex already
+of degree two among them, is ineligible. Keep only the component of
+the resulting graph which contains the required vertices.
+Require at least 193 selected vertices, with exactly two of degree one
+and all others of degree two in the induced subgraph. A disconnected
+selection satisfying these degrees contains a cycle. For each such
+cycle encountered, require that at least one of its vertices be omitted.
+This preserves every induced path. The final propositional formula has
+a checked exclusion certificate for each of the \(131\cdot9=1\,179\)
+choices and for all nine wider choices.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/292-rebuilding-a-free-block}{Retained intervals, degree formula and certificates}.
+\end{proof}
+
+For the marked reconstruction, all 191-edge completions across the
+nine 48-vertex releases comprise 48 distinct vertex sets in 29
+archive shapes up to cube isometry. To enumerate compatible archive
+images, match a longest required run in either direction and extend
+its coordinate map in every possible way. Inducedness forces any such
+run to occur consecutively in a completion. Keep the images containing
+every required vertex. Blocking each compatible image and requiring
+at least 192 vertices gives a checked exclusion in all nine cases.
+
+The analogous construction in \(Q_8\) releases four vertices at
+each end and 24 consecutive vertices internally. For each of eleven
+96-edge donors, 18 interval positions were considered. Four donors
+admit a 98-edge completion at every position. For each of the other
+seven, every position excludes 98 edges. The 72 positive cases and
+18 control cases using the 98-edge donor all have verified
+constructions isometric to the archived 98-edge path. These witnesses
+establish existence within each positive case.
+
+\subsection{Iterating the reconstruction at record length}
+Form a directed graph on the 131 archived shapes. Join \(P\) to
+\(Q\) if a 191-edge path of shape \(Q\) contains the required
+vertices of \(P\) for one of its nine 48-vertex releases. Either
+shape may be placed by a cube isometry. Reversing the donor exchanges
+the starting indices \(s\) and \(144-s\), so the move depends only
+on its shape.
+
+\begin{theorem}[Closure under the nine interval choices]
+Starting from an archived shape, every finite sequence of these moves
+which retains at least 191 edges at every step stays inside the
+archive. Starting from shape 191-9, exactly 117 shapes are reachable.
+\end{theorem}
+\begin{proof}
+For each donor and release, enumerate the compatible archive images
+as above. The degree formula asks for a path with at least 192
+vertices and requires at least one vertex of each compatible image
+to be absent. The preceding proposition bounds every completion by
+192 vertices, so any completion outside the list would satisfy this
+formula. Of the 1,179 exclusions, 1,176 have direct certificates and
+three follow by explicit cube isometries carrying the required
+vertices of a certified case onto those of the case in question.
+Thus every allowed successor has 191 edges and occurs in the archive.
+Induction gives the assertion for any finite sequence.
+
+The resulting graph has 4,865 ordered pairs, including its 131 loops.
+Its strongly connected components have sizes \(117,10,2,2\).
+The 117 shapes in the component of 191-9 reach exactly that component.
+The ten shapes reach all 127 shapes in the two larger components.
+Each two-shape component reaches only its own members. The largest
+finite shortest-path distance between an ordered pair of shapes is
+five moves.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/293-iterated-free-block-reconstruction}{Remaining certificates, directed graph and reachability}.
+\end{proof}
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

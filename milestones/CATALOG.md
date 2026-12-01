@@ -2,7 +2,7 @@
 
 Open a round to read its account and supporting material. The [milestone guide](README.md) groups the recent rounds by research question. The index follows the numbered folders published on the main branch. Round 26 has no separate published folder.
 
-[1–49](#rounds-1-to-49) · [50–99](#rounds-50-to-99) · [100–149](#rounds-100-to-149) · [150–199](#rounds-150-to-199) · [200–239](#rounds-200-to-239) · [240–278](#rounds-240-to-278)
+[1–49](#rounds-1-to-49) · [50–99](#rounds-50-to-99) · [100–149](#rounds-100-to-149) · [150–199](#rounds-150-to-199) · [200–239](#rounds-200-to-239) · [240–278](#rounds-240-to-278) · [279–293](#rounds-279-to-293)
 
 ## Rounds 1 to 49
 
@@ -310,6 +310,11 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 276 | [Reconstructing partners of an optimal eight-dimensional arm](276-partners-of-optimal-arms/README.md) |
 | 277 | [The shorter arm of a one-crossing optimal candidate](277-shorter-seven-dimensional-arms/README.md) |
 | 278 | [Rebuilding outer arms around a retained interval](278-regrowing-two-free-ends/README.md) |
+
+## Rounds 279 to 293
+
+| Round | Milestone |
+|---|---|
 | 279 | [Exact completions of the first 134 edges of a 191-edge snake](279-prefix-tail-spectrum/README.md) |
 | 280 | [Rebuilding both ends after the first tip opens](280-unlocking-the-first-tip/README.md) |
 | 281 | [Moving the retained interval through every position](281-moving-the-retained-interval/README.md) |
@@ -323,3 +328,5 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 289 | [Lengthening one gap in the projected order](289-lengthening-a-projected-gap/README.md) |
 | 290 | [Releasing one retained projected site](290-releasing-a-projected-site/README.md) |
 | 291 | [Simultaneous detours and unordered vertex overlap](291-simultaneous-projected-detours/README.md) |
+| 292 | [Rebuilding both ends and an interior block](292-rebuilding-a-free-block/README.md) |
+| 293 | [Iterated free-block reconstruction](293-iterated-free-block-reconstruction/README.md) |
