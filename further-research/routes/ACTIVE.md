@@ -1,5 +1,7 @@
 # Active route · Rebuilding both ends and an interior block
 
+**Paused during Round 296.** The marked route remains the two one-vertex bridges at placement 88. The next constructive step is to regrow the tails of the 190-edge example through vertex 48 after independently auditing the saved prefix and donor-omission exclusions. [Round 296 checkpoint](../../milestones/296-escaping-inherited-prefixes/README.md)
+
 **Active route after Round 295.** Keep the two retained runs of the marked example and rebuild both tails around a short connector. All six placements and 24 joining-end choices together give 1,190 shortest middle shapes. Only one occurs among the archived 190- or 191-edge parent middles. The exact maximum with two independently inherited tails is 190 even when a donor need match only eight vertices at its free end. [Round 295 catalogue and maxima](../../milestones/295-short-connectors/README.md)
 
 At start 88, vertex 48 or 305 alone can join the two runs. A snake of length 191 through either point cannot retain a 16-vertex tail prefix from a donor matching the entire run. Both bridges are among the 128 shortest middles still open with arbitrary tails at 192. Each of the six two-run placements has unresolved shortest connectors. [Open shapes and corresponding joining vertices](../../milestones/295-short-connectors/remaining.json) [Recorded one-sided exclusions](../../milestones/295-short-connectors/prefix16-at191.jsonl) and [earlier wide-placement results](../../milestones/294-wider-free-block/README.md)

@@ -6,7 +6,9 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
-## Latest results from Round 295
+**Research paused during Round 296.** The saved calculations leave 11 of 192 inherited eight-vertex tail prefixes open across the two one-vertex bridges. Independent reconstruction of the new exclusions is pending. [Round 296 checkpoint](milestones/296-escaping-inherited-prefixes/README.md)
+
+## Results from the last completed round
 
 Across six placements of two retained runs, the marked example admits 1,190 different shortest middle shapes. With both tails taken from independently aligned 190- or 191-edge donors, the exact maximum is 190. This maximum persists when an inherited tail needs to match only eight consecutive vertices at the free end of each run. With arbitrary tails, 1,062 of the 1,190 fixed middles exclude 192 edges. The other 128 remain open, including both one-vertex bridges at start 88. [Round 295 results and constructions](milestones/295-short-connectors/README.md)
 
