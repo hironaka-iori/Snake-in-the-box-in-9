@@ -6,13 +6,13 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
-## Latest result from Round 294
+## Latest results from Round 295
 
-Release sixteen vertices at each end of the marked 191-edge snake and a block of 80 vertices. In six placements the retained vertices split into two runs. Every way of connecting those runs found in the 191-edge archive gives one of 64 middle shapes. Even with both tails free to change, each of the 64 has exact maximum 191. The 190-edge archive supplies those same 64 middle shapes and 229 more. The unrestricted 192-edge question remains open for all eight placements. [Round 294 and the reconstruction evidence](milestones/294-wider-free-block/README.md)
+Across six placements of two retained runs, the marked example admits 1,190 different shortest middle shapes. With both tails taken from independently aligned 190- or 191-edge donors, the exact maximum is 190. This maximum persists when an inherited tail needs to match only eight consecutive vertices at the free end of each run. With arbitrary tails, 1,062 of the 1,190 fixed middles exclude 192 edges. The other 128 remain open, including both one-vertex bridges at start 88. [Round 295 results and constructions](milestones/295-short-connectors/README.md)
 
 The earlier reconstruction that keeps 128 prescribed vertices reaches exactly 117 archived shapes from the marked example. Every step preserving at least 191 edges stays within the archive. [Round 292 and the eight-dimensional comparison](milestones/292-rebuilding-a-free-block/README.md) and [Round 293 and the graph of moves](milestones/293-iterated-free-block-reconstruction/README.md)
 
-Paused after Round 294. [Active route](further-research/routes/ACTIVE.md) and [long-term goal](further-research/routes/RESEARCH_GOAL.md)
+[Active route](further-research/routes/ACTIVE.md) and [long-term goal](further-research/routes/RESEARCH_GOAL.md)
 
 ## Explore the repository
 
@@ -20,7 +20,7 @@ Paused after Round 294. [Active route](further-research/routes/ACTIVE.md) and [l
 |---|---|
 | Recent results by research question | [Milestone guide](milestones/README.md) |
 | A particular numbered round | [Complete round index](milestones/CATALOG.md) |
-| The open cases at the pause | [Current research handoff](handoff/CURRENT_STATUS.md) |
+| The open construction cases | [Current research handoff](handoff/CURRENT_STATUS.md) |
 | Witnesses, proof records and search programs | [Workspace map](WORKSPACE.md) |
 | Earlier checkpoint reports and ledgers | [Historical documents](docs/history/README.md) |
 

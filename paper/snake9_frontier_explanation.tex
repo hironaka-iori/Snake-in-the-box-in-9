@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 294, 1 December 2026}
+\date{Research state after round 295, 1 December 2026}
 \begin{document}
 \maketitle
 
@@ -1869,6 +1869,23 @@ on each side of the resulting middle are also kept, the maximum is
 completion remains open.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/294-wider-free-block}{Wider placements and proofs for the middle paths}.
 
+Across the six placements with two retained runs, choosing their joining
+endpoints and taking a shortest chord-free connection gives 1,190 distinct
+middle shapes. Suppose that each tail follows a donor aligned to its own
+run, and may stop anywhere along that donor. The longest result has
+178 edges with 191-edge donors, or 190 when 190-edge donors are also
+available. At start 88 the same two endpoints have a second one-vertex
+connection, through vertex 305 in place of 48. Tails from the combined
+archives reach 183 there. Rebuilding the tails freely produces a verified
+185-edge path through this new middle. With both tails free, every
+shortest middle has an upper bound of 216 edges. The exact-length search
+excludes 192 and all greater lengths for 1,062 of the 1,190 middles.
+Both one-vertex connections are among the 128 still open.
+For either one-vertex connection,
+keeping the first 16 vertices of an aligned donor tail on just one side
+already rules out 191 edges.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/295-short-connectors}{Shortest connections and reconstructed paths}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -1890,7 +1907,7 @@ The written-source review through Round 293 covers both manuscripts.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 294.
+in the companion manuscript and milestones through round 295.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

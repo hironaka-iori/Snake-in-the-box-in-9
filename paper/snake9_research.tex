@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 294, 1 December 2026}
+\date{Research state after round 295, 1 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -11992,6 +11992,97 @@ argument using the nine 72-vertex releases on the marked path gives
 two omissions in positions \(12,\ldots,179\) with indices differing
 by at least 61.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/294-wider-free-block}{Wider placements, connector catalogue and certificates}.
+
+\subsection{Shortest connections between the two retained runs}
+
+Choose one joining endpoint on each run. Remove the retained vertices other
+than the two joining endpoints, and remove every unretained vertex adjacent
+to one of the removed retained vertices. A shortest path between the two
+joining endpoints in the resulting induced graph has no chord. Its interior
+meets neither run and can touch the runs only at the joining endpoints.
+It therefore gives an induced middle. Conversely, every induced connection
+uses this graph, so its distance gives the minimum possible connecting length.
+
+For the six placements, the four endpoint choices per placement yield
+1,190 shortest connections. All 1,190 middles have distinct shapes,
+and their sizes range from 81 to 87 vertices. Exactly one occurs among the
+middle shapes supplied by the 190- and 191-edge archives in the preceding
+subsection. At start 88 the two joining endpoints 49 and 304 admit
+two shortest connections. Their single interior vertices are 48 and 305.
+The connection through 48 is the one supplied by donor 190-153.
+
+\begin{proposition}[Archived tails on shortest connections]
+For each shortest connection, align a donor independently to each entire
+run and take any consecutive continuation beyond its free endpoint.
+Each continuation may be truncated to any length, including zero.
+The exact maximum over the resulting induced paths is 178 edges using
+the 191-edge donors, and 190 using both the 190- and 191-edge donors.
+With both archives available, the exact maximum over the 1,189 middles
+absent from the preceding archive catalogues is 183.
+\end{proposition}
+\begin{proof}
+Match the transitions in the oriented run to consecutive transitions
+of a donor. Repeated transitions prescribe the same coordinate, and each
+new coordinate can use any unused image. Enumerate each outward continuation
+in this way and retain every truncation. For each middle remove tails that
+intersect it or meet it across an extra edge. Two remaining tails give an
+induced path precisely when their vertex sets are disjoint and there is no
+edge between them. Maximising their combined size gives the following
+lengths in edges.
+\[
+\begin{array}{c|rrrrrr}
+\text{Start} &28&40&52&64&76&88\\\hline
+\text{191-edge donors} &161&164&163&163&168&178\\
+\text{190- and 191-edge donors} &164&170&164&166&175&190
+\end{array}
+\]
+At start 88 the middle through 48 gives 190 and the middle through 305
+gives 183. The other 1,188 middles give at most 175.
+\end{proof}
+
+There is also an upper bound when both tails are arbitrary. Discard optional
+vertices that cannot occur in a tail of the prescribed middle. On any
+four-dimensional coordinate face the selected optional vertices induce a
+disjoint union of paths, allowing isolated vertices. Compute the largest
+size of such a subset of the allowed vertices of that face. At a vertex
+with three neighbours, at least one of the four vertices must be removed.
+Branching on these four omissions is exhaustive. Once all degrees are at
+most two, deleting one vertex from each cycle suffices and is necessary.
+Sum the face bounds over a partition into four-dimensional faces, choosing
+the smallest sum over all recursive splits by a free coordinate. Adding
+the mandatory vertices gives an upper bound on the total vertex count.
+
+Taking the smaller of this bound and the connected-component and parity
+bound yields at most 216 edges for any completion of any of the 1,190
+shortest middles. Only the middle through 48 gives 216. The remaining
+1,189 have bounds of at most 215 and eight have bounds of at most 199.
+With both tails arbitrary, the exact-length calculation excludes 192
+for 1,062 of the 1,190 shortest middles by checked LRAT certificates.
+Trimming the two tails would reduce any longer completion to exactly
+192 edges with its middle intact. Thus the same 1,062 middles exclude
+every length above 191. The remaining 128 include both one-vertex
+connections at start 88.
+
+A free reconstruction can improve on 183 while retaining the middle through
+305. In the recorded image of donor 190-153, replacing vertex 48 at
+index 95 with 305 introduces a single extra edge, to vertex 307 at index 20.
+Retain the modified interval from index 40 through 167 and allow arbitrary
+tails. A witness has 185 edges. The exact-length decisions exclude every
+length from 186 to 192. A longer path could be trimmed to 192 at its ends
+while retaining this entire interval, so the exact maximum is 185.
+
+For either 81-vertex middle, consider a tail whose first 16 vertices
+outward from its run agree with a donor aligned to that entire run.
+These initial segments yield 154 distinct shapes of middle with one
+segment attached. Direct certificates exclude every completion of at
+least 191 edges in all 154 cases. The original donor attains 190 for
+the middle through 48, giving equality over the combined family.
+Consequently, a completion of at least 191 edges must differ within
+its first 16 outward vertices from every donor continuation on each
+side where its tail reaches that length. With eight vertices fixed in
+this way, the first pass excludes 148 of 192 shapes. The other 44
+reached their time limits.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/295-short-connectors}{Shortest connections, reconstructed paths and decision records}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

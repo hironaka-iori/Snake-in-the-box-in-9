@@ -1,0 +1,34 @@
+88-forward-forward [5825, 165627] best 167
+88-forward-reverse [7202, 105438] best 190
+Traceback (most recent call last):
+  File "E:\Snake-in-a-box\milestones\295-short-connectors\arms.py", line 308, in <module>
+    main()
+    ~~~~^^
+  File "E:\Snake-in-a-box\milestones\295-short-connectors\arms.py", line 287, in main
+    counts,result=optimise(pair,by_pair[key],seed,donors,args.suffix)
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Snake-in-a-box\milestones\295-short-connectors\arms.py", line 200, in optimise
+    right = Tails(b, a, donors,suffix,eligible,all_connectors)
+  File "E:\Snake-in-a-box\milestones\295-short-connectors\arms.py", line 93, in __init__
+    self.extend_words(0,b"",0,len(words),axes,blocked,all_connectors,eligible,words,sources)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Snake-in-a-box\milestones\295-short-connectors\arms.py", line 129, in extend_words
+    self.extend_words(child,next_prefix,i,end,axes if fixed else (*axes,image),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      blocked,live,eligible,words,sources)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Snake-in-a-box\milestones\295-short-connectors\arms.py", line 129, in extend_words
+    self.extend_words(child,next_prefix,i,end,axes if fixed else (*axes,image),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      blocked,live,eligible,words,sources)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Snake-in-a-box\milestones\295-short-connectors\arms.py", line 129, in extend_words
+    self.extend_words(child,next_prefix,i,end,axes if fixed else (*axes,image),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      blocked,live,eligible,words,sources)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "E:\Snake-in-a-box\milestones\295-short-connectors\arms.py", line 125, in extend_words
+    self.tip.append(v)
+    ~~~~~~~~~~~~~~~^^^
+MemoryError

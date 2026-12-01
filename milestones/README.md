@@ -1,9 +1,10 @@
 # Research milestones
 
-Each numbered folder holds the mathematical argument and evidence for one round. Paused after Round 294. [Complete numeric index](CATALOG.md) · [Marked construction route](../further-research/routes/ACTIVE.md)
+Each numbered folder holds the mathematical argument and evidence for one round. [Complete numeric index](CATALOG.md) · [Marked construction route](../further-research/routes/ACTIVE.md)
 
 | Question | Where to read |
 |---|---|
+| Which shortest connectors can still reach 192 with two unrestricted tails? | [295. Shortest connectors and free tails](295-short-connectors/README.md) |
 | Can a wider release preserve an archived connector and reach 192? | [294. Wider free-block reconstruction](294-wider-free-block/README.md) |
 | Can repeated reconstruction reach a new record-length shape? | [293 · Iterated free-block reconstruction](293-iterated-free-block-reconstruction/README.md) |
 | What happens when both ends and one block are released? | [292 · Rebuilding a free block](292-rebuilding-a-free-block/README.md) |
@@ -63,4 +64,4 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 | Exclusions for the five longest partners and the four one-vertex replacements | [Longest-partner proof replay](247-relative-middle-placements/cert-replay.json) · [One-vertex replacement proof replay](247-relative-middle-placements/near-replay.json) |
 | First-step cases left after Round 247 and settled in Round 248 | [Round 247 endpoint summary](247-relative-middle-placements/partner-children-summary.json) · [Round 248 classification](248-rooted-arm-capacity/README.md) |
 
-For a continuous account, read the [manuscripts](../paper/README.md). For the open cases at the pause, see the [handoff](../handoff/CURRENT_STATUS.md).
+For a continuous account, read the [manuscripts](../paper/README.md). For the current open cases, see the [handoff](../handoff/CURRENT_STATUS.md).

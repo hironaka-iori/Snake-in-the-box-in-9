@@ -1,6 +1,6 @@
 # Research handoffs
 
-The Round 294 handoff records the tested connector families and the eight wider placements that remain open. [Current handoff](CURRENT_STATUS.md) and [marked route](../further-research/routes/ACTIVE.md)
+The Round 295 handoff records the shortest connectors, the maxima with inherited tails, and the 128 shortest middles that remain open with arbitrary tails. [Current handoff](CURRENT_STATUS.md) and [marked route](../further-research/routes/ACTIVE.md)
 
 | Earlier transfer | Contents |
 |---|---|
