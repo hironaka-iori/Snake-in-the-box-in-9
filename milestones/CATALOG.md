@@ -332,4 +332,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 293 | [Iterated free-block reconstruction](293-iterated-free-block-reconstruction/README.md) |
 | 294 | [Wider free-block reconstruction](294-wider-free-block/README.md) |
 | 295 | [Shortest connectors between two retained runs](295-short-connectors/README.md) |
-| 296 (paused) | [Escaping the inherited tail prefixes](296-escaping-inherited-prefixes/README.md) |
+| 296 | [Reducing the two one-vertex bridges to one for every length of at least 191](296-escaping-inherited-prefixes/README.md) |

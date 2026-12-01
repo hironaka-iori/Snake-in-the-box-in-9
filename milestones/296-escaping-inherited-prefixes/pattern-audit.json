@@ -1,0 +1,75 @@
+{
+  "patterns191.json": {
+    "sha256": "84f95365ae4ac099887a30f42b37216857fd3177ce96264b21c177201e38cb63",
+    "bridges": {
+      "48": {
+        "masks": 128,
+        "source_counts": {
+          "295-prefix8": 78,
+          "294-bridge": 2,
+          "296-prefix8": 20,
+          "295-prefix16": 28
+        }
+      },
+      "305": {
+        "masks": 87,
+        "source_counts": {
+          "295-prefix8": 70,
+          "296-prefix8": 13,
+          "295-prefix16": 4
+        }
+      }
+    }
+  },
+  "patterns192.json": {
+    "sha256": "7a9b8dd4f0d985c4dba0e37d54bd9013f8bd63923dd8cd6d6eb3ed9e3ce28482",
+    "bridges": {
+      "48": {
+        "masks": 129,
+        "source_counts": {
+          "295-prefix8": 78,
+          "294-bridge": 2,
+          "296-prefix8": 20,
+          "294-short-middle": 1,
+          "295-prefix16": 28
+        }
+      },
+      "305": {
+        "masks": 87,
+        "source_counts": {
+          "295-prefix8": 70,
+          "296-prefix8": 13,
+          "295-prefix16": 4
+        }
+      }
+    }
+  },
+  "source_decisions": 216,
+  "decision_references_sha256": "a158126106aab12a62082cfb0e6167ae8df12ad1ad62721dae5d12390c2322a3",
+  "threshold_192_additions": [
+    {
+      "bridge": 48,
+      "vertices": [
+        59,
+        122,
+        123,
+        356,
+        357,
+        358,
+        373,
+        375,
+        383,
+        511
+      ],
+      "ledger": "294-wider-free-block/short-middle-decisions.jsonl",
+      "decision_id": "012342154234167403243521342381234215423416014324152432140234215385215324512504251243125146",
+      "threshold": 192,
+      "cnf_sha256": "5e2d270b2a65fa2c7a51b3a4b3936093fce2ba8f0623a9ee16ca4b88c061e325",
+      "proof_sha256": "92558d738966b4905c7f3a2da22ea80a09d04e832cdbe78291715e108f1a09cd"
+    }
+  ],
+  "294_bridge_source_ids": {
+    "0123412013561702104230120832012341201357310213421023172012340842340214324712432103243158": "left4-right4",
+    "01231403123052312067241321530123180312305231206402132053213024312305185305132503542350321035": "left12-right0"
+  }
+}

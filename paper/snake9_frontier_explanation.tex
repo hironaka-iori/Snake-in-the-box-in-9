@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 295, 1 December 2026}
+\date{Research state after round 296, 1 December 2026}
 \begin{document}
 \maketitle
 
@@ -1886,6 +1886,47 @@ keeping the first 16 vertices of an aligned donor tail on just one side
 already rules out 191 edges.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/295-short-connectors}{Shortest connections and reconstructed paths}.
 
+Take the first eight outward vertices of a tail copied from an archived
+snake aligned to the same run. Of the 192 resulting shapes, 186 rule
+out a completion of 191 edges or more. Four shapes remain open through
+vertex 48 and two through vertex 305. The two tails can also depart
+from the archive earlier.
+
+How much of the original 190-edge donor could a longer path retain?
+Keep the donor in its recorded position through 48 and count how many of
+its 191 vertices are missing from the whole new path. For a path of
+at least 191 edges, the checked lower bound is 13 missing donor vertices
+when the middle goes through 48 and 17 when it goes through 305. A
+192-edge path has two more vertices than the donor, so at least 15 or
+19 of its vertices, respectively, must come from outside that donor.
+
+The same two tails sometimes work with either joining vertex. A path
+through 305 can switch to 48 precisely when neither tail contains
+vertex 56. This gives a second realisation of the 185-edge example.
+In the other direction the switch requires both tails to avoid
+\(273,289,307,309\). Of these four, only 307 prevents the 190-edge
+donor from switching to 305.
+
+For any path of at least 191 edges through the prescribed middle at
+305, the calculations exclude all three ways its tails could use 56.
+Vertex 56 would have to be an endpoint next to 40 or 58, or an
+internal vertex between the two.
+Every such path can therefore move its joining vertex to 48 with both
+tails intact. Its image consists exactly of the paths through 48
+whose tails omit \(273,289,307,309\), because those and only those
+paths admit the reverse switch. Keeping 48 as the representative
+for this pair reduces the 192-edge existence search from 128 open
+shortest middles to 127. Whether either joining vertex admits 192
+edges is still open.
+
+Explicit paths of 181 edges through 48 and 177 through 305 avoid all
+recorded forbidden tail patterns for both 191 and 192 edges. Their two
+tails each depart from every eligible eight-vertex archive continuation.
+A different path through 48 reaches 182 edges and avoids the patterns
+for 191 edges. Three vertices on its left tail and seven on its right
+together rule out a 192-edge completion retaining those ten vertices.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/296-escaping-inherited-prefixes}{How far the tails must depart from the fixed donor}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -1907,7 +1948,7 @@ The written-source review through Round 293 covers both manuscripts.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 295.
+in the companion manuscript and milestones through round 296.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

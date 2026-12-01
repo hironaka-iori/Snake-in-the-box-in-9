@@ -2,9 +2,17 @@
 from collections import Counter
 from itertools import permutations
 import json
+import subprocess
 import sys
 from escape import HERE,PREV,archives,bridges,closure,latest,read
 from bridge import parent
+
+def checkpoint_prefixes():
+    rev="01afcb56adfbcc81bd5ea802e58e585d908cdec4"
+    prefix_path=(HERE/"prefix-191.jsonl").relative_to(HERE.parent.parent).as_posix()
+    rows=subprocess.check_output(["git","show",rev+":"+prefix_path],cwd=HERE.parent.parent)
+    return {r["id"] for r in map(json.loads,rows.splitlines()) if r["status"]=="excluded"}
+
 
 def sources(target):
     bank={}
@@ -17,8 +25,9 @@ def sources(target):
             if r["status"] in ("excluded","capacity"):
                 add(c[k]["path"],f"295-prefix{n}")
     c=archives()[8][0]
-    for k,r in latest(HERE/"prefix-191.jsonl").items():
-        if r["status"]=="excluded":
+    snapshot=checkpoint_prefixes()
+    for k in latest(HERE/"prefix-191.jsonl"):
+        if k in snapshot:
             add(c[k]["path"],"296-prefix8")
     q,a,b=parent()
     earlier=PREV.parent/"294-wider-free-block"

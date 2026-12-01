@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 295, 1 December 2026}
+\date{Research state after round 296, 1 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -12083,6 +12083,194 @@ side where its tail reaches that length. With eight vertices fixed in
 this way, the first pass excludes 148 of 192 shapes. The other 44
 reached their time limits.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/295-short-connectors}{Shortest connections, reconstructed paths and decision records}.
+
+\subsection{How far the tails must depart from a donor}
+
+Keep the runs of 72 and eight vertices at start 88 joined through
+either 48 or 305.
+If the vertex set of an induced path contains the prescribed middle and
+an eight-vertex donor continuation, their union occurs consecutively in
+the path, up to reversal. Indeed, the edges of this connected subpath
+join consecutive vertices of the containing path. A certified exclusion
+for an initial segment on either side can therefore be imposed while
+examining an initial segment on the other side.
+
+Of the 44 previously unresolved eight-vertex initial-segment shapes,
+this calculation excludes another 24 through vertex 48 and 14 through
+vertex 305. Independent reconstruction of the decision problems and
+replay of their LRAT certificates give 186 exclusions among the 192
+shapes. Four shapes through 48 and two through 305 remain unresolved.
+A tail that differs from every aligned archive continuation within its
+first eight vertices is outside this catalogue.
+
+\begin{proposition}[Distance from the fixed donor]
+Let \(D\) be the 191-vertex set of donor 190-153 in the recorded
+alignment through 48. Suppose an induced path \(P\) of at least 191
+edges contains one of the two prescribed middles. Then
+\[
+|D\setminus V(P)|\ \ge\
+\begin{cases}
+13 &\text{if the joining vertex is }48,\\
+17 &\text{if the joining vertex is }305.
+\end{cases}
+\]
+In particular a 192-edge path must use at least 15 vertices outside
+\(D\) through 48, or at least 19 through 305.
+\end{proposition}
+\begin{proof}
+Fix a middle and impose the previously certified initial-segment
+exclusions used in the decision record. Every completion of at least
+191 edges obeys them. Count an omitted donor vertex once, whether
+its omission is forced by the middle or chosen in constructing the
+tails. With these restrictions, the checked certificates exclude
+every completion of at least 190 edges that omits at most 12 donor
+vertices through 48 or at most 16 through 305. Finally, a 192-edge
+path has 193 vertices, so it uses \(193-191+|D\setminus V(P)|\)
+vertices outside \(D\).
+\end{proof}
+
+\begin{proposition}[Exchanging the joining vertex]
+For the two fixed middles at start 88, a completion through 305 can
+replace 305 by 48 and keep the same two tails if and only if the path
+omits 56. If 56 occurs internally, its two path neighbours are 40 and
+58. If 56 is an endpoint, its neighbour is one of these two vertices.
+A completion through 48 can replace 48 by 305 with the same tails if
+and only if it omits all four vertices \(273,289,307,309\).
+\end{proposition}
+\begin{proof}
+The joining vertices have exactly two common neighbours, 49 and 304,
+and these are their neighbours along the prescribed middle. The unused
+joining vertex cannot already belong to either tail, since both 49 and
+304 have two prescribed path neighbours. Thus the exchange is valid
+precisely when the new joining vertex has no neighbour on a tail.
+
+For a middle \(M_b\) through \(b\), let \(A_b\) contain the vertices
+outside \(M_b\) that are adjacent to no internal vertex of \(M_b\) and
+to at most one of its endpoints, 114 and 366. Every tail vertex lies
+in \(A_b\). An adjacency with an internal vertex would create a chord,
+and adjacency with both endpoints would close a cycle.
+Flipping each of the nine coordinates of \(v\) and applying these
+conditions gives
+\[
+\begin{array}{r|r|l}
+b&v&N(v)\cap A_b\\\hline
+305&48&\{56\}\\
+305&56&\{40,58\}\\
+48&305&\{273,289,307,309\}.
+\end{array}
+\]
+Vertex 56 is adjacent to no vertex of \(M_{305}\), so its path
+neighbours must both come from the second row whenever it is internal.
+The first and third rows give the two exchange criteria.
+\end{proof}
+The 185-edge example through 305 admits this exchange. Among the four
+possible obstructions for the 190-edge donor through 48, only 307
+occurs in that donor.
+
+\begin{theorem}[Reduction to one joining vertex at 191 edges]
+Every induced path of at least 191 edges through the prescribed middle
+at 305 can replace 305 by 48 without changing either ordered tail.
+For each \(L\ge191\), this is a bijection from the labelled
+\(L\)-edge completions through 305 to the labelled \(L\)-edge
+completions through 48 whose tails omit \(273,289,307,309\).
+In particular, any path through the prescribed middle at 305 that
+also uses vertex 56 has at most 190 edges.
+\end{theorem}
+\begin{proof}
+It suffices to exclude vertex 56 from any such path through 305.
+The preceding proposition gives three possibilities for its set of
+path neighbours. When 40 occurs, its other neighbour, if any, must
+be one of \(8,41,42,296\), by the same nine-coordinate enumeration.
+The table gives all cases at the threshold of 191 edges. An entry
+\emph{end} means the path stops at the vertex under consideration.
+\[
+\begin{array}{c|l|l|l}
+\text{Neighbours of 56}&\text{Next at 40}&\text{Next at 8}&\text{Exclusion}\\\hline
+\{58\}&\text{--}&\text{--}&\text{certificate}\\
+\{40\}&\text{end}&\text{--}&\text{isolated edge}\\
+ &41,42,296&\text{--}&\text{certificates}\\
+ &8&\text{end}&\text{isolated path}\\
+ &8&0,12,264&\text{certificates}\\
+\{40,58\}&42&\text{--}&\text{square}\\
+ &\text{end},41,296&\text{--}&\text{certificates}\\
+ &8&\text{end},0,12,264&\text{certificates}
+\end{array}
+\]
+If 56 is an endpoint followed by 40, stopping at 40 or after one
+more step to 8 makes this short path a whole connected component.
+The four vertices \(56,40,42,58\) induce a square. These configurations
+cannot belong to a path containing the middle. After \(56,40,8\),
+the only possible extensions are \(0,12,264\), again by enumerating
+neighbours outside the fixed middle and removing forbidden contacts.
+In the remaining entries the degree constraints, the bounds on
+four-dimensional faces, and the previously excluded tail patterns
+apply to all completions at or above the threshold. The decision requires
+at least 192 selected vertices, so its LRAT refutations cover longer
+paths directly. The
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/296-escaping-inherited-prefixes/switch-cases.jsonl}{decisions at 56},
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/296-escaping-inherited-prefixes/switch-step40.jsonl}{at 40} and
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/296-escaping-inherited-prefixes/switch-step8.jsonl}{at 8}
+record the certificates. With 56 excluded, each path through 305 admits
+the exchange. A path through 48 admits the inverse exchange precisely
+when its tails omit the four specified vertices. On this domain,
+applying the exchange twice restores the original ordered path.
+\end{proof}
+For existence at any fixed length \(L\ge192\), it therefore suffices to
+retain the middle through 48 when considering this pair. Among the 128
+shortest middles still open after the preceding subsection, 127
+representatives suffice. The criterion leaves open whether the
+prescribed middle through 48 or the one through 305 admits such a path.
+
+There are explicit paths in which both tails depart from all 192
+catalogued eight-vertex shapes. One has 181 edges through 48 and tails
+of 18 and 83 vertices. In the recorded orientation its left tail agrees
+with an eligible archived continuation for at most one outward vertex,
+and its right tail for at most seven. A second path has 177 edges
+through 305 and tails of 35 and 62 vertices. The corresponding longest
+agreements are three and seven. In each case the shape of the middle
+with the first eight vertices added at either end is absent from the
+catalogue, even up to reversal and cube isometry. Both paths avoid
+all recorded forbidden tail patterns at the 191- and 192-edge
+thresholds. A different path through 48 reaches 182 edges and avoids
+every 191-edge pattern. Its tails together contain one forbidden
+192-edge pattern, with vertices \(59,123,122\) on the left and
+\(358,356,357,373,375,383,511\) on the right. Keeping all ten prevents
+a 192-edge completion even if both tails are otherwise rebuilt.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/296-escaping-inherited-prefixes}{Initial-segment exclusions and donor-omission certificates}.
+
+\subsection{Lifting a prescribed walk with fixed vertices}
+
+Combining two binary coordinates into their parity sends
+\((z,u,v)\in Q_d\) to \((z,u\oplus v)\in Q_{d-1}\) for \(d\ge2\).
+Every edge projects to an edge. To construct an induced path with \(L\)
+edges, prescribe a walk \((z_i,a_i)_{i=0}^{L}\) in \(Q_{d-1}\);
+repeated vertices are allowed. At any chosen indices, fix the actual
+lifted vertices in their respective fibres. The two possible lifts
+at index \(i\) are \((z_i,b_i,b_i\oplus a_i)\) for \(b_i\in\{0,1\}\).
+
+\begin{proposition}[Induced lifts of a prescribed walk]
+Contract each maximal run of consecutive indices with constant \(a_i\)
+to one vertex of an auxiliary graph. For each pair of nonconsecutive
+indices \(i,j\) with \(a_i=a_j\) and \(d_{\mathrm H}(z_i,z_j)\le1\),
+join their runs by an edge, retaining any loop. An induced lift exists
+if and only if there is no nonconsecutive pair with \(a_i\ne a_j\) and
+\(z_i=z_j\), and the graph admits a proper two-colouring with the
+prescribed values of \(b_i\). If so, there are \(2^c\) ordered
+labelled lifts, where \(c\) counts the components without a prescribed
+value.
+\end{proposition}
+\begin{proof}
+For \(k=d_{\mathrm H}(z_i,z_j)\), the lifted distance is \(k+1\) when
+the two parities differ, and \(k+2(b_i\oplus b_j)\) when they agree.
+Consecutive indices of equal parity must therefore have equal bits.
+For nonconsecutive indices the required distance is at least two,
+giving precisely the stated obstruction and colouring constraints.
+Each component with no prescribed bit admits either orientation of
+its colouring.
+\end{proof}
+For a known lift with the parities fixed, this specialises to the
+component switches in Theorem~\ref{thm:history205}. The prescribed-walk
+criterion also detects when an altered walk has no induced lift.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

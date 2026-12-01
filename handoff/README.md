@@ -1,6 +1,6 @@
 # Research handoffs
 
-The Round 295 handoff records the shortest connectors, the maxima with inherited tails, and the 128 shortest middles that remain open with arbitrary tails. [Current handoff](CURRENT_STATUS.md) and [marked route](../further-research/routes/ACTIVE.md)
+The Round 296 handoff records the bridge reduction, its certificate replay and the explicit constructions. Of the 128 shortest middles left open in Round 295, 127 suffice for the existence question at 192 edges. [Current handoff](CURRENT_STATUS.md) and [marked route](../further-research/routes/ACTIVE.md)
 
 | Earlier transfer | Contents |
 |---|---|
