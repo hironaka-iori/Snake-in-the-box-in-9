@@ -6,6 +6,10 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+## How many coordinates must change to reach 192?
+
+A snake of at least 192 edges must differ from every isometric copy of each of the 131 archived 191-edge snakes across at least eight coordinates. Each of the 18,864 seven-dimensional face replacements has exact maximum 191 when its exterior is fixed. The analogous repair in eight dimensions can require one, four, six or all eight coordinates, depending on the 96-edge starting shape. [Round 297 theorem, worked example and certificates](milestones/297-bridge-48/README.md)
+
 ## Bridge reduction in Round 296
 
 At the fixed 81-vertex middle of placement 88, every snake of at least 191 edges through vertex 305 can switch to vertex 48 with the same length and both tails intact. To search these two middles for 192 edges, it suffices to search through 48. Calculations also exclude 186 of the 192 inherited eight-vertex prefix shapes. Explicit 181- and 177-edge constructions depart from every such prefix on both sides. The project paused after the independent certificate replay. [Theorem, proof and constructions](milestones/296-escaping-inherited-prefixes/README.md)

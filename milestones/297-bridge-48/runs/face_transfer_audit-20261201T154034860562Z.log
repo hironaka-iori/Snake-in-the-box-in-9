@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "E:\Snake-in-a-box\milestones\297-bridge-48\face_transfer_audit.py", line 220, in <module>
+    main()
+    ~~~~^^
+  File "E:\Snake-in-a-box\milestones\297-bridge-48\face_transfer_audit.py", line 181, in main
+    blocks = original(occ["source"])
+  File "E:\Snake-in-a-box\milestones\297-bridge-48\face_transfer_audit.py", line 141, in original
+    return verify_282(fields[2])
+  File "E:\Snake-in-a-box\milestones\297-bridge-48\face_transfer_audit.py", line 121, in verify_282
+    proof(row,directory/"return-proofs")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Snake-in-a-box\milestones\297-bridge-48\face_transfer_audit.py", line 30, in proof
+    assert row["status"] == "excluded" and row["replay"].startswith("VERIFIED UNSAT ")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

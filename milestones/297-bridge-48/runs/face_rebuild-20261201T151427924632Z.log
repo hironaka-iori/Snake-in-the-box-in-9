@@ -1,0 +1,20 @@
+equivalence classes 54 labelled 54
+Traceback (most recent call last):
+  File "E:\Snake-in-a-box\milestones\297-bridge-48\face_rebuild.py", line 177, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "E:\Snake-in-a-box\milestones\297-bridge-48\face_rebuild.py", line 167, in main
+    r=solve(k,d,p,c,axis,side,t,args.seconds,work,tools,pack)
+  File "E:\Snake-in-a-box\milestones\297-bridge-48\face_rebuild.py", line 133, in solve
+    r=closure.decision(job,seconds,work,tools,pack)
+  File "E:\Snake-in-a-box\milestones\292-rebuilding-a-free-block\compact.py", line 71, in decision
+    proof=cube.certificate(f,cnf,trace,work,tools,row["cnf_sha256"],work)
+  File "E:\Snake-in-a-box\milestones\291-simultaneous-projected-detours\full-cube\anchor_set.py", line 170, in certificate
+    subprocess.run([str(tools[1]), str(len(f.clauses)), str(original), str(spool), str(trimmed)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   capture_output=True, check=True, timeout=120)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hironakaiori\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\HIRONA~1\\AppData\\Local\\Temp\\tmp7z56iwle\\trim.exe', '5052', 'C:\\Users\\HIRONA~1\\AppData\\Local\\Temp\\tmp7z56iwle\\original.gz', 'C:\\Users\\HIRONA~1\\AppData\\Local\\Temp\\tmp7z56iwle\\hints.bin', 'C:\\Users\\HIRONA~1\\AppData\\Local\\Temp\\tmp7z56iwle\\trimmed.lrat']' returned non-zero exit status 1.

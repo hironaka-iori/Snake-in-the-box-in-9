@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 296, 1 December 2026}
+\date{Research state after round 297, 2 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -116,6 +116,10 @@ maximum 191 with both outer ends free.
 If each step releases eight vertices at each end and one of nine
 specified 48-vertex intervals, retaining at least 191 edges at every
 step keeps every archived shape inside the archive.
+For every archived 191-edge shape and every placement of that shape,
+the symmetric difference with any snake of at least 192 edges varies
+in at least eight coordinates. A change confined to a single
+seven-dimensional coordinate face cannot improve any of the 131 donors.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -186,6 +190,8 @@ The strongest conclusions can be read before the chronological development:
 \item Theorem~\ref{thm:triedge} characterises all nine-dimensional snakes
 by paths in two eight-dimensional faces and gives an exact criterion
 for a 192-edge construction.
+\item Theorem~\ref{thm:repair-dimension297} bounds the dimension of the
+changes required to improve any of the 131 archived 191-edge paths.
 \item Section~\ref{sec:bound231} gives the completed contributor bound 230.
 The square census and local inequalities explain the upper-bound methods.
 The earlier completed 233 argument and the alternative conditional 234
@@ -12271,6 +12277,163 @@ its colouring.
 For a known lift with the parities fixed, this specialises to the
 component switches in Theorem~\ref{thm:history205}. The prescribed-walk
 criterion also detects when an altered walk has no induced lift.
+
+\subsection{Reconstructing a coordinate face from its boundary}
+\label{sec:boundary297}
+
+Let \(B\) be a coordinate \(k\)-face of \(Q_d\) and fix exactly the
+occupied set \(H\) outside \(B\). We seek the sets \(S\subseteq B\)
+for which \(H\cup S\) induces a nonempty path. The graph on \(H\) must
+be a disjoint union of paths, possibly including singletons. An outside
+vertex has at most one neighbour in \(B\). It has one precisely when
+one of the fixed coordinates disagrees with the defining values of
+\(B\), and correcting that coordinate gives the neighbour.
+
+Identify \(B\) with \(Q_k\) using its free coordinates. Let \(F\subseteq B\)
+contain the neighbours in \(B\) of the internal vertices of the paths
+in \(H\). For each component of \(H\), list the labels in \(B\setminus F\)
+of the neighbours of its endpoints, counting a singleton's sole vertex
+once. Retain the multiset of these lists, including empty lists and
+repeated labels. Call \(F\) and this multiset the \emph{boundary data}.
+
+\begin{theorem}[Boundary data for a mutable coordinate face]
+For \(S\subseteq B\), form a multigraph with one vertex per component
+of \(H\) and one per element of \(S\). Keep the cube edges induced by
+\(S\). For each occurrence of \(x\in S\) on a component's list, add
+an edge from that component to \(x\). Then \(H\cup S\) induces a
+nonempty path if and only if \(S\cap F=\varnothing\) and the multigraph
+is a nonempty path, allowing a single vertex.
+
+If an isometry \(\phi\) carries the boundary data for \((H,B)\) to
+those for \((H',B')\), then \(S\mapsto\phi(S)\) bijects their
+completions. The second path has \(|H'|-|H|\) more edges than the
+first.
+\end{theorem}
+\begin{proof}
+Selecting any site of \(F\) gives its internal neighbour in \(H\)
+degree at least three. Otherwise every edge between \(H\) and \(S\)
+is recorded on a component's list. Contracting the edges inside the
+components of \(H\) gives exactly the stated multigraph. Each
+contraction removes one edge and one vertex and preserves the number
+of connected components. Thus it preserves the cycle rank and
+connectivity. In particular two edges from one component to the
+same selected label remain parallel and give a cycle.
+
+Degrees at sites in \(S\) are unchanged. In \(H\) an internal vertex
+keeps its two neighbours, an endpoint can acquire at most one neighbour
+in \(S\), and a singleton has at most one neighbour in \(S\). Each
+contracted component has at most two incidences. Connectedness,
+acyclicity, nonemptiness and degree at most two therefore give the
+equivalence. A component with an empty list is retained as an isolated
+vertex. For \(S=\varnothing\) the criterion requires exactly one
+component of \(H\). For \(H=\varnothing\) it requires \(S\) itself
+to induce a nonempty path.
+
+The isometry and the matching of component lists preserve every
+incidence in the multigraph. Its inverse recovers \(S\), and the
+edge count is \(|H|+|S|-1\). To recover a transferred path explicitly,
+list the vertices of \(H'\cup\phi(S)\) starting at either endpoint.
+\end{proof}
+For a facet, contracting also the components on the mutable side
+gives the component multigraph of the TRiEDGE theorem
+(Theorem~\ref{thm:triedge}). The boundary data allow higher codimension
+and comparison of different prescribed outside sets.
+
+In \(Q_8\), fix the outside of a six-dimensional coordinate face of
+one of eleven archived 96-edge paths. Each donor has
+\(4\binom{8}{2}=112\) choices of face. Four donors can reach 98 edges
+with this operation. Donors 15, 16, 17 and 901 have respectively
+21, six, 21 and one such choices. The other seven have none.
+The first three donors have the shapes of the three consecutive
+96-edge subpaths of Carlson's 98-edge example. Donor 901 has a
+different shape from all three. Its successful face fixes coordinates
+4 and 5 to zero, numbering bits from zero. The construction keeps all
+72 outside vertices, removes vertex 131 inside the face, and adds
+\(0,1,78\). The resulting 98-edge path has Carlson's shape.
+
+\begin{theorem}[Smallest face for a 96-to-98 repair]
+For a fixed 96-edge donor \(P\) in \(Q_8\), minimise the dimension
+of a coordinate face containing \(V(P)\mathbin{\triangle}V(Q)\)
+over every 98-edge snake \(Q\). Among the eleven archived donors the
+minimum is one for 15 and 17, four for 16, six for 901, and eight for
+30, 49, 59, 69, 73, 99 and 114. The same minima hold for every
+cube-isometric image of each donor.
+\end{theorem}
+\begin{proof}
+A change contained in a \(k\)-face lies in \(8-k\) coordinate facets
+and \(\binom{8-k}{2}\) six-dimensional faces. Each of these placements
+admits the same repair. The seven donors listed last have no successful
+facet at 98 edges, while the whole cube always permits replacement by
+Carlson's path.
+
+The shapes of 15, 16 and 17 are respectively the initial, middle and
+final 97-vertex windows of that path. Restoring the two omitted
+vertices requires a face of dimension one for the two outer windows,
+since the omitted vertices are consecutive. Every repair adds at least
+two vertices, so a zero-dimensional face cannot suffice. For the
+middle window the omitted endpoints are \(0\) and \(78\), at Hamming
+distance four. A repair inside a face of dimension at most three
+would succeed in at least \(\binom{5}{2}=10\) six-dimensional
+placements. The census gives only six. Donor 901 has a successful
+six-dimensional face and no second such placement. A repair in
+dimension at most five would give at least \(\binom{3}{2}=3\).
+The four displayed repairs account for all \(21,6,21,1\) successful
+six-dimensional placements, respectively. Finally, a cube isometry
+sends faces to faces of the same dimension and preserves path length
+and the occupied symmetric difference.
+\end{proof}
+
+\begin{theorem}[Dimension of a repair of an archived 191-edge path]
+\label{thm:repair-dimension297}
+Let \(A\) be any cube-isometric image of any of the 131 archived
+191-edge paths in \(Q_9\), and let \(P\) be any snake of at least
+192 edges. Then \(V(A)\mathbin{\triangle}V(P)\) varies in at least
+eight coordinates. Equivalently, no seven-dimensional coordinate
+face contains all the changed vertices.
+\end{theorem}
+\begin{proof}
+For each archived donor and each seven-dimensional coordinate face,
+fix the occupied and unoccupied vertices outside that face to agree
+with the donor. The path order and the global endpoints are free.
+There are \(131\cdot4\binom{9}{2}=18{,}864\) labelled choices.
+The target is at least 193 occupied vertices.
+
+In 17,032 cases a finite computation excludes the target by branching
+on whether an undecided vertex is occupied. The recorded trees use
+necessary path conditions on degrees, endpoints, connectivity,
+cycles and the two parity classes. Their independent verification covers
+11,628,078 tree nodes. Ten further cases have LRAT
+certificates. The remaining 1,822 follow by transporting an exclusion
+between placements with matching boundary data. In each such transfer
+the excluded source has at least as many fixed outside vertices as the
+target. A target witness of 192 edges or more would therefore give a
+source witness of at least that length. The three counts exhaust
+the labelled placements.
+
+If the symmetric difference varied in at most seven coordinates,
+two of the nine coordinates would be constant on it. Fixing these
+two values gives an excluded seven-dimensional face. A cube isometry
+preserves lengths and sends coordinate faces to coordinate faces, so
+the conclusion holds for every placement of each archived donor.
+\end{proof}
+For comparison, at index 185 of donor 191-0 the consecutive vertices
+\(36,37,53\) can be replaced by \(36,52,53\). The resulting path has
+191 edges and the shape of donor 191-1. The two vertices in its
+symmetric difference vary only in coordinates 0 and 4.
+
+For the separate problem retaining the prescribed 81-vertex middle
+through 48, let \(L_{48}\) be the greatest number of edges after
+rebuilding both tails freely. A witness has 190 edges, and a
+certificate excludes every completion with at least 197 edges, giving
+\[
+190\le L_{48}\le196.
+\]
+The exchange at 305 gives an upper bound of 196 for that middle as
+well. The explicit example there has 185 edges. If the occupied set
+of any coordinate facet of the 190-, 181- or 182-edge example
+through 48 is fixed in addition to the middle, the 54 choices of
+example, coordinate and side all exclude 191 edges or more.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/297-bridge-48}{Face placements, reference paths and verification records}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 296, 1 December 2026}
+\date{Research state after round 297, 2 December 2026}
 \begin{document}
 \maketitle
 
@@ -1927,6 +1927,68 @@ for 191 edges. Three vertices on its left tail and seven on its right
 together rule out a 192-edge completion retaining those ten vertices.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/296-escaping-inherited-prefixes}{How far the tails must depart from the fixed donor}.
 
+\section{Changing the vertices inside one coordinate face}
+
+Fix exactly the occupied vertices outside a coordinate face. They
+form separate path segments. Mark the sites inside the face adjacent
+to an internal vertex of an outside segment. These sites must stay
+empty. For each segment, list the remaining inside sites adjacent to
+its endpoints. Keep an empty list for a segment with no such site,
+and retain both occurrences if two endpoints meet the same site.
+
+To check a proposed choice inside the face, draw all edges between
+its selected sites. Represent each outside segment by a vertex and
+join it to every selected site on its list, counting each occurrence.
+The choice completes a snake precisely when it avoids all marked
+sites and this graph is a single path. Two placements with the same
+marked sites and component lists up to a cube symmetry therefore
+admit corresponding choices. If one placement has more occupied
+vertices outside the face, the completed path gains that many edges.
+
+In eight dimensions this operation extends four of eleven archived
+96-edge snakes to 98 edges by changing the vertices inside one
+six-dimensional face. Three of the four are consecutive pieces of
+Carlson's 98-edge snake. The fourth, donor 901, has a different shape
+from all three pieces. Fixing coordinates 4 and 5 to zero selects its
+only successful face. The change removes vertex 131 and adds
+\(0,1,78\), preserving all 72 occupied vertices outside. The result
+has Carlson's 98-edge shape.
+
+For each of the eleven donors we can also determine the smallest face
+in which \emph{any} change to a 98-edge snake is possible. Donors 15
+and 17 need only a one-dimensional edge, since their missing vertices
+are consecutive. Donor 16 needs four dimensions. It lacks the two
+endpoints of Carlson's path, which differ in four bits. A
+three-dimensional repair would occur in at least ten six-dimensional
+faces, exceeding the six observed. Donor 901 needs six dimensions.
+A repair inside five dimensions would give at least three successful
+six-dimensional faces, exceeding the single recorded placement.
+For the seven remaining
+donors the minimum is eight. Every repair must change at least one
+vertex in each of the two halves for each of the eight coordinates.
+These minima hold in every cube-isometric placement of the donors.
+
+In nine dimensions, consider the 131 archived 191-edge snakes.
+For each one, choose two coordinates and fix their values to define
+a seven-dimensional face. Allow any change inside it while keeping
+all occupied and unoccupied vertices outside it fixed. All 18,864
+choices exclude 192 edges and every greater length. Hence if a
+longer snake exists, the vertices added or removed relative to
+\emph{each} archived donor must vary in at least eight coordinates.
+This holds in every placement of the donor and allows both endpoints
+and the path order to change. Smaller changes can preserve the
+191-edge length. Replacing vertex 37 by 52 in donor 191-0 gives
+the shape of donor 191-1, with the changed vertices differing in
+only two coordinates.
+
+For the specific 81-vertex middle through 48, the longest completion
+with two free tails has between 190 and 196 edges. The upper bound
+also holds for the middle through 305. Take one of the 190-, 181- or
+182-edge examples through 48 and fix its occupied set on one facet
+as well as the middle. All 54 choices prevent a completion of
+191 edges or more.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/297-bridge-48}{Face reconstructions and certificates}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -1948,7 +2010,7 @@ The written-source review through Round 293 covers both manuscripts.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 296.
+in the companion manuscript and milestones through round 297.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

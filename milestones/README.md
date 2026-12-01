@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| How many coordinates must change to improve a 191-edge snake? | [297. Coordinate-face reconstruction](297-bridge-48/README.md) |
 | Can both one-vertex bridges be covered by one search for a longer snake? | [296. Bridge reduction at 191 edges](296-escaping-inherited-prefixes/README.md) |
 | Which shortest connectors can still reach 192 with two unrestricted tails? | [295. Shortest connectors and free tails](295-short-connectors/README.md) |
 | Can a wider release preserve an archived connector and reach 192? | [294. Wider free-block reconstruction](294-wider-free-block/README.md) |
