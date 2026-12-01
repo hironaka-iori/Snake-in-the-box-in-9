@@ -1,0 +1,1 @@
+The first shorter-donor run encountered a formula with an empty input clause. The trace trimmer stopped on that case. The reachable-vertex and parity bound in middle_capacity.py now handles the case directly. The initial corner run encountered a Python import-name collision. The module now has a distinct name. Both searches resumed from their decision ledgers.

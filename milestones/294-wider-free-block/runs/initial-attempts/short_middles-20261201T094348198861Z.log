@@ -1,0 +1,18 @@
+images {28: 429, 40: 391, 52: 380, 64: 413, 76: 400, 88: 390} classes 293
+Traceback (most recent call last):
+  File "E:\Snake-in-a-box\milestones\294-wider-free-block\short_middles.py", line 135, in <module>
+    main()
+    ~~~~^^
+  File "E:\Snake-in-a-box\milestones\294-wider-free-block\short_middles.py", line 125, in main
+    result=closure.decision(job,args.seconds,work,tools,pack)
+  File "E:\Snake-in-a-box\milestones\292-rebuilding-a-free-block\compact.py", line 71, in decision
+    proof=cube.certificate(f,cnf,trace,work,tools,row["cnf_sha256"],work)
+  File "E:\Snake-in-a-box\milestones\291-simultaneous-projected-detours\full-cube\anchor_set.py", line 170, in certificate
+    subprocess.run([str(tools[1]), str(len(f.clauses)), str(original), str(spool), str(trimmed)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   capture_output=True, check=True, timeout=120)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hironakaiori\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\HIRONA~1\\AppData\\Local\\Temp\\tmp_fq7ekh0\\trim.exe', '130', 'C:\\Users\\HIRONA~1\\AppData\\Local\\Temp\\tmp_fq7ekh0\\original.gz', 'C:\\Users\\HIRONA~1\\AppData\\Local\\Temp\\tmp_fq7ekh0\\hints.bin', 'C:\\Users\\HIRONA~1\\AppData\\Local\\Temp\\tmp_fq7ekh0\\trimmed.lrat']' returned non-zero exit status 1.

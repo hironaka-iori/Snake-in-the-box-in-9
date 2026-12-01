@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 293, 1 December 2026}
+\date{Research state after round 294, 1 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -11912,6 +11912,86 @@ finite shortest-path distance between an ordered pair of shapes is
 five moves.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/293-iterated-free-block-reconstruction}{Remaining certificates, directed graph and reachability}.
 \end{proof}
+
+\subsection{Free tails around an archived connector}
+For the marked 191-edge example, release the first and last sixteen
+vertices and eighty consecutive vertices starting at
+\(s\in\{16,28,40,52,64,76,88,96\}\). This indexing uses the
+saved orientation. Eighty vertices remain mandatory. At the first
+and last starts they form one run. At each of the other six starts
+they form two runs.
+
+\begin{proposition}
+For a two-run placement, take any cube image of an archived 191-edge
+path containing both runs. Keep its entire interval from its first
+mandatory vertex to its last. The maximum length of an induced path
+containing this interval is 191 edges, with both tails free.
+\end{proposition}
+\begin{proof}
+Matching the longer run in both directions and completing its
+coordinate map gives \(85,81,79,95,83,83\) compatible images at the
+six successive starts. Their intervals have between 101 and 171
+vertices and fall into 64 classes under cube isometry and reversal.
+An induced path containing the vertices of such an interval must
+traverse it consecutively, since each of its internal vertices has
+both neighbours specified. For each class the degree formula with
+its interval mandatory excludes 193 or more vertices by a checked
+certificate. The original parent attains 191 edges in every case.
+\end{proof}
+
+The conclusion for 192 edges also survives one change of corner in
+any of the 64 intervals. Replace one interior vertex by the other
+common neighbour of its predecessor and successor, keeping the
+result an induced path. There are 137 eligible replacements, all of
+distinct shapes. With both tails free, 85 exclusions have direct
+certificates, 28 follow by symmetry from earlier exclusions, and
+24 follow from the size and parity counts of the component available
+to the path. A path in a bipartite graph with colour classes of
+sizes \(a,b\) has at most \(2\min(a,b)+1\) vertices. These upper
+bounds allow the changed corner to lie in either required run.
+
+Using the 1,042 archived 190-edge shapes as parents gives 2,403
+placement--image pairs and 293 interval shapes, ranging from 81 to
+185 vertices. Of these 293 interval shapes, 224 have direct
+certificates excluding at least 192 edges, 64 inherit an exclusion
+from a 191-edge parent and four are excluded by the component and
+parity bound. This leaves one interval at one placement. At \(s=88\), donor 190-153 joins the two required
+runs with a single additional vertex, giving an 81-vertex interval.
+Any archived 191-edge path containing this interval would contain
+both runs with just that vertex between them, contrary to the
+101-vertex minimum in the previous enumeration. A 191-edge
+completion of this particular interval would therefore have a shape
+outside the 191-edge archive.
+Keeping the four donor vertices immediately before this interval
+and the four immediately after it gives an exact maximum of 190
+edges with both tails free. The donor supplies the lower bound,
+and the degree formula excludes 191 edges. The 81-vertex interval
+alone still admits the known 190-edge donor; its 191-edge question
+remains open.
+
+A related construction takes two compatible archive images, cuts them
+at a common vertex and keeps one arm from each, running all the way
+to its respective parent endpoint. After removing the junction from
+each arm, their vertex sets must be disjoint with no cube edge
+between them. Their cardinalities then sum to the length of the
+joined path. At all eight starts, enumerating these pairs while
+requiring all mandatory vertices excludes length 192 or greater.
+At starts \(40,52,64,76\), one can also align each parent separately
+to its own required run and join the two arms with one new edge.
+Enumerating endpoint-to-tip arms with the joining edge as their sole
+contact again excludes length 192 or greater.
+
+The earlier 48-vertex exclusions also constrain the positions that
+a longer path must omit. In each archived ordering
+\(p_0,\ldots,p_{191}\), some two omitted vertices in positions
+\(8,\ldots,183\) have indices differing by at least 33. Otherwise
+all omissions in that range would fit into a single allowed
+48-vertex release, whose starting indices differ by 16, and the
+longer path would contain all its required vertices. The same
+argument using the nine 72-vertex releases on the marked path gives
+two omissions in positions \(12,\ldots,179\) with indices differing
+by at least 61.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/294-wider-free-block}{Wider placements, connector catalogue and certificates}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

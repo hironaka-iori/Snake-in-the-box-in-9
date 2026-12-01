@@ -6,11 +6,13 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
-## Latest results · Rounds 292–293
+## Latest result from Round 294
 
-Starting from any of 131 archived 191-edge snakes, release the first eight vertices, the last eight and a block of 48 at one of nine specified positions. Every reconstruction that reaches 191 edges has an archived shape and ends at 191. Repeating the operation any number of times, with at least 191 edges at each step, therefore stays within the archive. Starting from shape 191-9, exactly 117 of the 131 shapes are reachable. The eight-dimensional calculation shows that a corresponding release recovers a 98-edge snake from four of eleven 96-edge donors. [Round 292 and the eight-dimensional comparison](milestones/292-rebuilding-a-free-block/README.md) · [Round 293 and the graph of all possible moves](milestones/293-iterated-free-block-reconstruction/README.md)
+Release sixteen vertices at each end of the marked 191-edge snake and a block of 80 vertices. In six placements the retained vertices split into two runs. Every way of connecting those runs found in the 191-edge archive gives one of 64 middle shapes. Even with both tails free to change, each of the 64 has exact maximum 191. The 190-edge archive supplies those same 64 middle shapes and 229 more. The unrestricted 192-edge question remains open for all eight placements. [Round 294 and the reconstruction evidence](milestones/294-wider-free-block/README.md)
 
-Paused after Round 293. [Active route](further-research/routes/ACTIVE.md) · [Long-term goal](further-research/routes/RESEARCH_GOAL.md) · [Other routes](further-research/routes/README.md)
+The earlier reconstruction that keeps 128 prescribed vertices reaches exactly 117 archived shapes from the marked example. Every step preserving at least 191 edges stays within the archive. [Round 292 and the eight-dimensional comparison](milestones/292-rebuilding-a-free-block/README.md) and [Round 293 and the graph of moves](milestones/293-iterated-free-block-reconstruction/README.md)
+
+Paused after Round 294. [Active route](further-research/routes/ACTIVE.md) and [long-term goal](further-research/routes/RESEARCH_GOAL.md)
 
 ## Explore the repository
 

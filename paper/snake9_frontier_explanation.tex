@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 293, 1 December 2026}
+\date{Research state after round 294, 1 December 2026}
 \begin{document}
 \maketitle
 
@@ -1849,6 +1849,26 @@ The result leaves open sequences that pass through a shorter snake
 or release a different set of vertices.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/293-iterated-free-block-reconstruction}{All permitted changes and their repeated application}.
 
+For the marked 191-edge path, another search frees sixteen vertices
+at each end and a block of eighty. At six of the eight chosen
+positions the required vertices form two separate runs. What happens
+if a known 191-edge path supplies the connection between them? Across
+these six positions there are 64 different middle paths up to cube
+symmetry and reversal. For every one of them, the maximum remains
+191 even when both ends can be rebuilt freely. A longer path in one
+of these six positions must therefore connect the two runs differently
+from every compatible archived 191-edge path.
+Allowing the 190-edge archive to supply the middle gives 293 shapes.
+For 292 of them the two free tails still cannot reach 192 edges.
+The remaining shape occurs at a single placement.
+One archived 190-edge path joins the two runs at start 88 with
+just one additional vertex. A 191-edge path keeping that connection
+would have a shape outside the archive. If the four donor vertices
+on each side of the resulting middle are also kept, the maximum is
+190. With the connection alone, the existence of a 191-edge
+completion remains open.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/294-wider-free-block}{Wider placements and proofs for the middle paths}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -1870,7 +1890,7 @@ The written-source review through Round 293 covers both manuscripts.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 293.
+in the companion manuscript and milestones through round 294.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

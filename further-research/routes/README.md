@@ -4,7 +4,7 @@
 
 | Route | Working question | Status |
 |---|---|---|
-| [Rebuilding both ends and an interior block](ACTIVE.md) | Which choices of retained actual vertices permit a 192-edge reconstruction? | Marked route, paused after Round 293 |
+| [Rebuilding both ends and an interior block](ACTIVE.md) | Which choices of retained actual vertices permit a 192-edge reconstruction? | Marked route, paused after Round 294 |
 | [Single-crossing joins of eight-dimensional arms](ACTIVE.md#earlier-one-crossing-construction) | Which long parents leave space for a partner that reaches a total of 192 edges? | Earlier construction and exclusions |
 | [Other constructions](alternative-constructions.md) | Can multiple crossings, a changed middle, local rerouting, a coil or a different seed produce a longer snake? | Recorded alternatives |
 | [Parity, symmetry and neighbour counts](structural-routes.md) | Which changes to the two parity classes or to their neighbour counts are compatible with a path? | Recorded alternatives and supporting methods |

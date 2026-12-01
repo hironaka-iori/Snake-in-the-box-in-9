@@ -1,9 +1,10 @@
 # Research milestones
 
-Each numbered folder holds the mathematical argument and evidence for one round. Paused after Round 293. [Complete numeric index](CATALOG.md) · [Marked construction route](../further-research/routes/ACTIVE.md)
+Each numbered folder holds the mathematical argument and evidence for one round. Paused after Round 294. [Complete numeric index](CATALOG.md) · [Marked construction route](../further-research/routes/ACTIVE.md)
 
 | Question | Where to read |
 |---|---|
+| Can a wider release preserve an archived connector and reach 192? | [294. Wider free-block reconstruction](294-wider-free-block/README.md) |
 | Can repeated reconstruction reach a new record-length shape? | [293 · Iterated free-block reconstruction](293-iterated-free-block-reconstruction/README.md) |
 | What happens when both ends and one block are released? | [292 · Rebuilding a free block](292-rebuilding-a-free-block/README.md) |
 | How many old vertices must a longer path omit? | [291 · Simultaneous detours and unordered overlap](291-simultaneous-projected-detours/README.md) |

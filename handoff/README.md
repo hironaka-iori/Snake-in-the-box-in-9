@@ -1,6 +1,6 @@
 # Research handoffs
 
-The Round 293 handoff records the exact reconstruction moves between the 131 archived shapes and the wider placements that remain open. [Current handoff](CURRENT_STATUS.md) · [Marked route](../further-research/routes/ACTIVE.md)
+The Round 294 handoff records the tested connector families and the eight wider placements that remain open. [Current handoff](CURRENT_STATUS.md) and [marked route](../further-research/routes/ACTIVE.md)
 
 | Earlier transfer | Contents |
 |---|---|
