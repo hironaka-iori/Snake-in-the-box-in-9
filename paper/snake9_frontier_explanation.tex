@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 311, 3 December 2026}
+\date{Research state after round 312, 3 December 2026}
 \begin{document}
 \maketitle
 
@@ -2909,6 +2909,88 @@ has a Lean proof. Among the archived one-chord walks of length 192,
 this search closed 21,870,997 two-donor placements sharing a subwalk
 that uses at least five axes.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/switches}{Constructive criterion and placement census}.
+
+\section{Can an interval be lifted to gain two edges?}
+
+Choose an interval of a donor path. Flip one coordinate at every
+vertex of that interval, and retain the two original joining
+vertices. The resulting walk has two extra edges. It may repeat
+a vertex or contain a chord. A defect is a pair of nonconsecutive
+positions at which the two vertices are equal or adjacent. To repair
+all defects by changing at most two positions, the chosen positions
+must touch every defective pair.
+
+In \(Q_8\) this construction gives 98-edge snakes in 42 placements
+from eleven recorded 96-edge donors. Donors 15, 16, 17 and 901
+account for 11, 16, 11 and four placements respectively.
+All four successes from donor 901 require two changed positions.
+Applied to every coordinate and every interval of 1,042 archived
+190-edge snakes and 131 archived 191-edge snakes in \(Q_9\), the
+same operation gave no 192- or 193-edge snake respectively, even
+allowing two changes anywhere. The calculation covered 193,799,520
+placements. In each surviving placement it tried every admissible
+way to replace the chosen vertices, including adjacent positions
+and endpoints.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/lifts}{Construction, counts and eight-dimensional paths}.
+
+Flipping two coordinates along the interval instead adds four edges
+when both joining routes use two steps. Trying both orders of these
+steps at either end, followed by one change anywhere, recovers a
+98-edge snake in three placements from a 94-edge donor in \(Q_8\).
+In \(Q_9\), all 26,764,591,680 choices for 6,558 recorded 188-edge
+donors and 3,754 recorded 189-edge donors failed to reach 192 and
+193 edges respectively.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/312-lifting-a-donor-interval/lifts/plus4-coverage.json}{Four-edge lifts and coverage}.
+
+Two consecutive changed internal vertices lie on a three-step path
+between retained vertices. These cannot be adjacent, because that
+would give a chord. They are therefore three cube steps apart, so
+the replacement can only reorder the same three axes. An isolated
+internal change can likewise only swap two steps. Thus any number
+of separated blocks of one or two internal changes preserves the
+number of uses of each direction. Three neighbouring changes can
+already alter these counts.
+
+\section{Changing two coordinates throughout a lifted walk}
+
+If every position may independently choose either its original
+vertex or the one obtained by flipping a single fixed axis, cube
+parity forces every position to make the same choice. This remains
+true at all prescribed positions if one other position is entirely free.
+With two hidden axes, parity instead leaves two choices per position,
+differing by a flip of both axes. The distance between any two
+positions depends only on whether their choices agree. The resulting
+equations determine whether a path exists. To allow a free position,
+try each possible neighbour at that position and check which assignments
+remain consistent.
+
+This permits constructions missed by every one-axis lift and corner
+change. For example, an explicit eight-dimensional donor uses one
+direction six times and has 20 edges. Its 22-edge two-axis lift uses
+no direction more than four times. Even changing an endpoint of a
+one-axis lift could remove only one occurrence of the frequent
+direction.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/312-lifting-a-donor-interval/theory/strict-q8.json}{The two paths and their direction counts}.
+
+For the nine-dimensional donors, 47,823 interval placements had
+at most three defective pairs or had one index common to all defects.
+All 36 possible hidden coordinate pairs were tried in every placement.
+The 1,721,628 decisions excluded a longer path at the corresponding
+target length even with one free position. The proof extends to any
+fixed translation between the two copies on all 47,823 walks.
+The only additional type switches four coordinates across one free
+internal vertex. Only twenty ways to join the fixed parts survived;
+neither choice of the free vertex worked in any of them.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/theory}{Translation classification and complete decisions}.
+
+Finally, consider the six closest placements between the two groups
+of 191-edge records. Keep their 130 common sites and allow every
+other donor site to be kept or removed. Even allowing two vertices
+from outside both donors, the maximum is exactly 191. The 7,704
+candidate pairs were all excluded. Any longer
+snake keeping those 130 sites therefore needs at least three sites
+outside the union.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/cross-family}{All exterior choices and exact reconstruction}.
 
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent

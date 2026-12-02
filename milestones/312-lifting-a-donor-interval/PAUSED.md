@@ -1,0 +1,7 @@
+# Resumption after Round 312
+
+The work stops at the end of a published round at the user's request. The unrestricted nine-dimensional single-snake interval is $191\le a(9)\le230$. The lower endpoint has a verified construction. The upper endpoint is the contributor's theorem; independent rebuilding of the full upper-bound proof remains pending. The best verified construction containing the specified five-face has 187 edges.
+
+**Resume with one route.** Translate a contiguous donor interval by a vector of Hamming weight three. Each of the two ports can be joined by a three-step geodesic in six orders, giving 36 ordered pairs of choices. The gain before adding any further correction is six edges. Start with a shorter control, then prioritise 186-edge sources for 192, or verified 187- and 188-edge sources for 193 and 194. No weight-three or weight-four interval census has begun.
+
+The one- and two-coordinate interval calculations are complete in their stated catalogues. When retaining the full 130-site intersection of a closest cross-family pair, three exterior sites are the first unexamined number. Other possible directions include redrawings on three hidden coordinates or four-coordinate interval translations. Continue to distinguish the number of coordinates in the translated interval from the number used in a later repair. [Marked route](../../further-research/routes/ACTIVE.md) · [Round 311 record separation](../311-changing-a-parity-class/parity/separation/README.md) · [Round 312 evidence](README.md)

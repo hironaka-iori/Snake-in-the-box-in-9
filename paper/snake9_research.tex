@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 311, 3 December 2026}
+\date{Research state after round 312, 3 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -15779,6 +15779,189 @@ coordinates and coming from different 191-edge donors. For one
 specified walk, choosing between it and one isometric image failed
 over all \(2^9\,9!\) hypercube isometries.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/switches}{Directed graphs, reconstruction counts and Lean proof}.
+
+\subsection{Lifting one donor interval and replacing two vertices}
+
+For a donor \(P=(p_0,\ldots,p_L)\), a coordinate vector \(e\) and
+\(0\le i\le j\le L\), form the \emph{interval lift}
+\[
+ W=(p_0,\ldots,p_i,\ p_i\oplus e,\ldots,p_j\oplus e,\
+                  p_j,\ldots,p_L).
+\]
+It has \(L+2\) edges, including when \(i=j\). The donor may already
+use \(e\) within the interval. A defective pair comprises two
+nonconsecutive positions occupied by equal or adjacent vertices.
+
+\begin{theorem}[Two changes in an interval lift]\label{thm:two-lift312}
+Every induced path of 192 edges differs at three or more positions
+from every interval lift of any of the 1,042 archived 190-edge donors.
+The corresponding statement holds at 193 edges for all 131 archived
+191-edge donors. Both endpoints are available for replacement.
+\end{theorem}
+\begin{proof}
+Any set of changed positions must cover every defective pair.
+For a pair \(xy\), try \(x\) and \(y\) as the first change.
+If some defects survive, a second change must be common to them all.
+If none survives, any second position is possible.
+For separated changes, their neighbours along the walk are fixed.
+Enumerate the replacements adjacent to all required neighbours and
+check the distance between the two replacements. Two adjacent internal
+changes have bounding vertices three steps apart. Their distance in
+an induced output is exactly three, so all six orders of the three
+axes suffice. For a block reaching an endpoint, enumerate both steps
+from its remaining fixed neighbour. In each case enforce all distances
+to the fixed vertices as well.
+
+Of 171,955,008 placements on the 190-edge donors, 173,342 had a
+nonempty defect graph admitting a cover of size at most two.
+For the 191-edge donors the corresponding counts were 21,844,512 and
+20,593. No original lift was induced, and none of the allowed
+replacements produced the target length. Every placement was decided.
+\end{proof}
+In \(Q_4\), comparison with all 384 labelled oriented seven-edge
+snakes gave the same 58 successful placements among 168.
+In \(Q_8\), 42 placements on eleven 96-edge donors recovered a
+98-edge path. Donors 15, 16, 17 and 901 supplied respectively
+11, 16, 11 and four. All four successes on donor 901 required two
+changes. In \(Q_9\) lifting the subpath \(68,64,65\) by bit 8
+and changing an earlier 9 to 45 recovers a 189-edge donor from the
+corresponding 187-edge construction in Proposition~\ref{prop:marked-four311}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/lifts}{Interval lifts, complete decisions and positive constructions}.
+
+Translating an interval by two coordinate bits and using either
+shortest two-step connector at each end adds four edges. Allow
+one subsequent change at any position. For 6,558 archived 188-edge
+donors, 16,955,840,160 choices of interval, translation and connector
+orders gave 187 nonempty defect graphs with a common index, and
+no 192-edge path. For 3,754 archived 189-edge donors, 9,808,751,520
+such choices gave no common-index case or 193-edge path. No initial
+walk was induced in either bank. In \(Q_8\) the same construction
+reached 98 in three placements from one of the 25 recorded 94-edge
+windows. All three changed an endpoint.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/312-lifting-a-donor-interval/lifts/plus4-coverage.json}{Four-edge lifts and complete coverage}.
+
+\begin{proposition}[Direction counts of changed blocks]\label{prop:frequency312}
+If a cube walk becomes an induced path on changing blocks of at most
+two internal vertices, with both endpoints fixed, the number of uses
+of each axis is preserved. A block of three can already alter these
+counts in \(Q_4\).
+\end{proposition}
+\begin{proof}
+The ends of a replaced two-step segment have distance two. Those of a
+three-step segment have odd distance and are nonadjacent, hence
+distance three. Each old and new segment is a shortest path using the
+same axes. Distinct blocks use disjoint step positions. In \(Q_4\),
+the paths with vertex lists \(0,8,12,14,6\) and \(0,1,5,7,6\)
+both are induced and exchange two uses of one axis for two of another.
+For a block of \(t\) internal positions with endpoints at distance \(h\),
+one step on each differing axis is compulsory. At most
+\((t+1-h)/2\) remaining pairs of steps can move between axes.
+\end{proof}
+
+\subsection{Translation choices at each position}
+
+\begin{theorem}\label{thm:translations312}
+Let \(W=(w_t)\) be a cube walk and \(h\) any translation. At each
+position choose between \(w_t\) and \(w_t\oplus h\), with at most one
+free position at which any cube vertex is available.
+Up to translating the whole output, every induced result belongs
+to one of the following families.
+\begin{enumerate}
+\item All nonfree positions keep \(w_t\).
+\item The weight of \(h\) is two. The choices are obtained from
+equations specifying whether pairs of binary variables agree.
+\item The weight of \(h\) is four. An interior free position
+separates an unchanged prefix from a translated suffix.
+The original two steps there use two distinct axes of \(h\), and
+the replacement uses the other two in either order.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Both the initial and final walks alternate in cube parity, so their
+parity difference is constant. Odd weight fixes the choice globally
+at every nonfree index. For even weight at least four, switching
+across an ordinary step would give distance at least three.
+If an interior free vertex separates opposite choices, the endpoints
+of its two steps in the final path are at distance two. The triangle
+inequality bounds the weight of \(h\) by four. At equality the original
+and final two-step segments are shortest paths on disjoint pairs of
+axes covering the support of \(h\).
+
+For weight two write \(q_t=w_t\oplus x_t h\).
+Each index pair can allow both, neither, or just one of equal and
+unequal \(x\)-values, by comparing its two possible distances.
+A prescribed equality or inequality contributes an equation modulo
+two. To try a free position, omit its constraints, solve by colouring
+each connected component, and enumerate the at most \(2n\) sites
+adjacent to a possible copy of a fixed chronological neighbour.
+For each such site the remaining distances prescribe allowed flips
+of the components. Consistent prescriptions construct the path.
+\end{proof}
+Allowing all four copies along two hidden axes gives exactly the
+weight-two case, since parity restricts each nonfree position to one
+of two copies, up to a uniform translation. One hidden axis gives
+only the first case, even with arbitrary intermediate choices.
+
+The two-axis family is strictly larger already in \(Q_8\). In
+\(Q_6\), double each step of the three-cube Gray path with word
+\(ABACABA\) into the two flips of its own pair of coordinates.
+The resulting 14-edge path is induced: each intermediate vertex
+identifies a unique Gray edge and sees just its two endpoint codewords.
+To form a 20-edge donor, insert steps on axis 6 at the six internal
+even-indexed vertices. Insert axis 7 at the two ends. At the eight
+even base indices in order, take the final fibre steps
+\[
+                  7,6,6,7,6,7,6,7 .
+\]
+This is a two-axis lift. Consecutive base vertices never both carry
+a doubled fibre, so each consecutive fibre pair contributes just
+one edge. The result is induced and has 22 edges. The donor uses
+axis 6 six times, whereas the target uses every axis at most four
+times. A one-axis lift adds two equal steps. One internal replacement
+preserves all counts, and an endpoint change can remove only one
+occurrence. No one-axis interval and one replacement can produce the
+target, even up to cube isometry and reversal.
+
+In \(Q_9\), consider all ordinary lifts with at most three defective
+pairs, together with all lifts whose defects have a common index.
+For the 190-edge donors there were 839 placements with a common
+index, 3,404 further two-defect placements and 38,855 further
+three-defect placements. For the 191-edge donors the counts were
+four, 355 and 4,366. The 47,823 placements and all 36 hidden pairs
+give 1,721,628 signed-graph decisions. None produced a 192- or
+193-edge path respectively, even with one arbitrary free position.
+For weight four the fixed prefix and translated suffix admitted
+only 20 joining positions and translations: four from the common-index
+placements and sixteen further three-defect placements. Both
+orders of the two joining steps failed in all twenty. Therefore
+Theorem~\ref{thm:translations312} excludes every translation vector
+with one free position on all 47,823 specified walks.
+A weight-four splice does recover a 98-edge path from donor 901
+in \(Q_8\).
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/theory}{Signed-graph decisions, splices and explicit witnesses}.
+
+\begin{proposition}[Recombining the closest cross-group records]\label{prop:one-out312}
+For any of the six cross-group placements attaining the 130-site
+overlap in Theorem~\ref{thm:gap29-311}, the greatest length of an
+induced path containing all 130 common sites and at most two vertices
+outside the union of the two donors is 191.
+\end{proposition}
+\begin{proof}
+Each donor attains 191. Restrict first to the donor union; exhaustive
+reconstruction gives no longer path. A proposed exterior vertex
+can have at most two neighbours among the 130 common sites, each
+of degree at most one within those sites. These conditions leave
+53, 52, 51, 50, 51 and 50 choices in the six placements. For each
+choice require that vertex and the intersection, and allow every
+remaining vertex of the union independently. The 307 complete decisions
+closed in 556,139 branch states, without a path of length at least 192.
+For two exterior sites the six candidate lists give 7,704 pairs.
+The required sites alone exclude 289 pairs by degree and 365 by a
+cycle. The remaining 7,050 choices closed in 2,340,300 branch states,
+without a cutoff or a longer path. Thus any longer snake containing
+all 130 common sites needs at least three vertices outside the union.
+\end{proof}
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/cross-family}{Exterior candidates and reconstruction}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
