@@ -1,0 +1,5 @@
+# Rebuilding large coordinate regions
+
+Prescribe the sixteen marked vertices in the five-face and keep the donor occupancy outside the chosen region. The search allows any subset of the remaining regional vertices. It propagates degree and connectivity requirements and the possible counts on each cube parity. Completed exclusions are accompanied by a binary tree of selected and omitted vertices.
+
+For all sixteen 187-edge donors and all 144 seven-dimensional coordinate faces of each, there were 1,957 distinct prescribed occupancies after identifying literal repeats for the same region. At the threshold of 188 edges, 1,676 were excluded and the remaining 281 reached the search limit. A separate search on three donors varied the vertices whose coordinate sum on five chosen axes has a prescribed parity. Of its 644 distinct occupancies, 387 were excluded and 257 remain open. Every completed exclusion in the two searches was independently replayed, covering 238,233 tree nodes. [Seven-dimensional regions](face-2-target-188-nodes-500-seeds-0-16.json) · [Parity regions](parity-5-target-188-nodes-700-seeds-0-3.json) · [Independent replay](replay.json)

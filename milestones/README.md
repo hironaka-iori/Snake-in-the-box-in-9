@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| How many vertices must change on each parity of a 191-edge donor, and how balanced must a longer snake be? | [310. Parity reconstruction, facet occupancy and shortest marked paths](310-recombining-missing-face-snakes/README.md) |
 | How long can a snake containing the missing five-face be, and how far can a dense forest lie from a saturated forest? | [309. A 187-edge construction and sharp completion thresholds](309-rebuilding-the-missing-face/README.md) |
 | Which forests occupy half a cube, and how can two rebuilt arms reach a longer snake? | [308. Six extremal forests, unique completion and two-arm reconstruction](308-rebuilding-two-arms/README.md) |
 | How many axes must change to reach 192, and how much of an archived arm can survive a rebuild? | [307. Sharp escape lengths and four-coordinate reconstruction](307-escaping-the-projection-family/README.md) |

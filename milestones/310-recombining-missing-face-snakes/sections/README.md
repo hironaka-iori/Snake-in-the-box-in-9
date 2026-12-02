@@ -1,0 +1,5 @@
+# Looking for the prescribed face in higher-dimensional records
+
+Every coordinate five-face was inspected in each of the 12 archived 379-edge ten-dimensional snakes, 72 archived 746-edge eleven-dimensional snakes and 30 archived 2,924-edge thirteen-dimensional snakes. None contained the five-face of component orders 7, 7, 1 and 1. The first 256 entries of the twelve-dimensional catalogue also gave no occurrence. Thus taking a nine-dimensional coordinate section of one of these particular donors cannot supply the prescribed face.
+
+For each choice of five free axes, the computation groups the path vertices by their fixed bits. It projects each group onto its five free axes and compares the resulting 32-bit mask with all 960 labelled placements of the prescribed forest. The twelve-dimensional result is a sample of the 34,688 available donors. [Coordinate census](Sections.cs) · [Ten-dimensional donors](q10-0-12.json) · [Eleven-dimensional donors](q11-0-72.json) · [Twelve-dimensional sample](q12-0-256.json) · [Thirteen-dimensional donors](q13-0-30.json)

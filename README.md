@@ -6,6 +6,10 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+## How many vertices of a 191-edge snake must change?
+
+Every snake longer than 191 edges must omit at least three of the 96 vertices on each parity of every archived 191-edge donor, in every placement. A 192-edge candidate therefore needs at least seven vertices outside each donor. Independently, each of its eighteen eight-dimensional coordinate facets must contain between 72 and 121 of its 193 vertices. [Round 310 results and construction in eight dimensions](milestones/310-recombining-missing-face-snakes/README.md)
+
 ## How long can a snake with the missing five-face be?
 
 A verified 187-edge snake contains two seven-vertex paths and two isolated vertices in one five-dimensional face. None of the 4,927 archived paths of lengths 189 through 191 contains this face in any position. Every snake with this face and at least 179 edges can share at most 142 consecutive edges with any archived 191-edge path. A separate theorem classifies all induced linear forests on 247 through 256 vertices in the nine-cube and bounds the population of every eight-dimensional facet of a prospective 192-edge snake between 71 and 122. [Round 309 results](milestones/309-rebuilding-the-missing-face/README.md) · [187-edge witness](milestones/309-rebuilding-the-missing-face/transplant/snake-187.json)

@@ -1,0 +1,47 @@
+# Recombining snakes containing the prescribed five-face
+
+The starting paths are the fourteen inequivalent 187-edge constructions with a common labelled saturated five-face of component sizes $7,7,1,1$. The crossover places a prefix of one parent and a suffix of another in the same nine-cube. Each parent can be reversed. The right parent may use any of the 96 cube symmetries that preserve the labelled vertex set of the face. Its stabiliser on the five free coordinates has order four, and the four exterior coordinates may be permuted arbitrarily. [Fourteen starting paths in common coordinates](../../309-rebuilding-the-missing-face/transplant/high-seeds.json)
+
+After growing a proposed connector from the left piece, let $v$ be its tip. For a right donor $B$ write $h(x)$ for the greatest index of a vertex of $B$ equal or adjacent to $x$, with value $-1$ when none occurs. If the next step joins $v$ directly to the suffix starting at $B_j$, necessarily $j=h(v)$: any later contact with $v$ would be a repetition or a chord. This index works precisely when $v$ and $B_j$ are distinct neighbours and $h(x)<j$ for every earlier left-side vertex $x$. Keeping the largest earlier value checks all cross contacts. The connector itself is grown as an induced extension, so these conditions suffice. Both retained pieces and the connector are then checked for coverage of all sixteen required face vertices. [Stabiliser and witness recovery](cross.py) · [Exact connector traversal](Cross.cs)
+
+The broader transplant searches reuse the Round 309 face-placement and forced-component traversal on batches of archived 190- and 189-edge snakes. All mathematical kernels run from the published Round 309 sources. [Batch driver](batch.py) · [Original construction and proof](../../309-rebuilding-the-missing-face/transplant/README.md)
+
+## Restricted and unrestricted relative placements
+
+The complete four-edge-connector crossover of the fourteen parents returned exactly the same fourteen shapes at 187 edges, with no longer result. A second search, on all 88 parents of lengths 185–187 and all connectors through five edges, required each retained arm to have at least twenty edges. It examined 2,973,696 oriented relative placements and again returned the same fourteen shapes. [Four-edge crossover](cross14-depth4.json) · [Eighty-eight parents and five-edge connectors](cross88-depth5.json)
+
+Two further inequivalent 187-edge snakes appeared when only one inherited segment had to contain the whole prescribed face. The other segment could come from an arbitrary position and either orientation in any donor, using an unrestricted relative coordinate permutation. The two outer ends were freely extended. The 68+110 and 80+93 searches used the 1,173 archived 190- and 191-edge paths. The 61+99 and 52+102 searches used all 4,927 near-record paths, including the 3,754 at 189 edges. Both latter searches recovered exactly the same sixteen shapes at 187 edges and none at 188–192. The shorter 52+102 core generated 10,156 placements and 3,915,111 free extensions. [Two additional constructions](import68-110.json) · [All-donor 61+99 search](import61-99.json) · [All-donor 52+102 search](import52-102.json) · [Independent donor-placement method](imported.py)
+
+## The exact connected overlap is 148 edges
+
+Across the 131 archived 191-edge donors, the longest consecutive donor interval that can belong to an induced snake containing the prescribed face has **148 edges**. At 149 edges there are 32 legal placements as disconnected linear forests, giving 16 inequivalent source configurations. The complete two-ended search explored 243 states and found no way to connect all mandatory components. At 148 edges, 44 legal placements gave 22 configurations. All were resolved in 751 states. The maximum length with this overlap is exactly 172, and a literal 172-edge witness attains it. Thus disconnected linear-forest compatibility permits six more shared edges than an actual connected snake. Every longer shared interval contains a 149-edge window. [Binary search and certificates](overlap/connected-overlap.json) · [172-edge witness and complete 148-edge search](overlap/all-148.json) · [149-edge impossibility](overlap/all-149.json)
+
+## Seven dimensions are necessary and sufficient
+
+**No snake in the six-cube can contain the prescribed saturated five-face. The seven-cube contains a shortest possible example of 25 edges.** In the standard coordinates the singleton face vertices are 4 and 27. Each has only one possible neighbour outside the face in the six-cube. They must therefore be the two endpoints of the entire snake, and their copies in the opposite layer must both be used. The remaining two face components have endpoints $\{3,9\}$ and $\{22,28\}$. Since each component is traversed consecutively, a middle excursion in the opposite layer has to join one endpoint from each of these two pairs.
+
+The interior of that excursion must avoid all prescribed face columns and the closed neighbourhoods of the occupied opposite copies of 4 and 27. The only six remaining base sites are $\{1,7,8,18,29,30\}$, which are independent. The endpoints 3 and 9 have neighbours among the first three only, whereas 22 and 28 have neighbours among the last three only. The endpoint pairs have neither a direct edge nor a common admissible intermediate site. The required excursion is impossible.
+
+In $Q_7$ the following 25-edge example attains the general lower bound. Vertex labels use the standard binary coordinates.
+
+```text
+3 2 10 14 15 13 9 41 43 59 27 91 90 94 86 22 23 21 17 16 24 28 60 52 36 4
+```
+
+For a prescribed face in $Q_n$, write $m=n-5$. The exact number of **oriented** 25-edge containing paths is
+
+$$368m(m-1)+288m(m-1)(m-2).$$
+
+At the minimum, all twelve face edges are forced. Each of the three excursions uses precisely two exterior steps and therefore lies in a single exterior layer. Its steps parallel to the face must form a shortest route between the relevant endpoints. There are seven such face-parallel steps in total. Enumerating the orders and directions of the four components, the orders of the required coordinate steps, and all partitions of the three excursions by exterior direction gives 368 labelled possibilities using two directions and 288 using three, with the exterior directions named in order of first use. Assigning ambient directions gives the formula. For the fixed face in $Q_9$ this is 11,328 ordered paths. Up to isometry and reversal there are 46 marked minimum shapes in $Q_7$, and 82 in every $Q_n$ with $n\ge8$.
+
+If both endpoints are required to lie on the marked face, a 26-edge containing interval likewise uses three single-layer geodesic excursions. They have eight face-parallel steps in total. The corresponding count is $528m(m-1)+512m(m-1)(m-2)$, with 66 marked classes in $Q_7$ and 130 from $Q_8$ onwards. Extra exterior steps or a detour from a geodesic would cost at least two additional steps, given the lower bound of seven face-parallel steps. [Every class at both tight lengths, representative coordinates and counts](short-scaffolds.json) · [Enumeration including repeated use of an exterior layer](scaffolds.py)
+
+For all 26-edge paths containing the fixed face, also allow one exterior step at an endpoint of a minimum 25-edge core. Such a core is unique in the extended path: it runs from the first face visit to the last. For each minimum class, the endpoint step may use one of the already active exterior axes or a single new axis. Checking both ends and combining their counts with the tight 26-edge cases gives
+
+$$1328(m)_2+2464(m)_3+576(m)_4,$$
+
+where $(m)_j=m(m-1)\cdots(m-j+1)$. The total numbers of marked classes up to isometry and reversal are 166 in $Q_7$, 474 in $Q_8$, and 546 in $Q_n$ for every $n\ge9$. The corresponding numbers of oriented paths in the specified labelled face are 2,656, 22,752 and 88,896 for dimensions seven, eight and nine. [All 26-edge counts and one-tip representatives](all-26.json) · [Extension and orbit checks](short_extensions.py)
+
+The complete 25-edge catalogue supplied 164 directed arm shapes. Joining each against every 118-edge arm in the 4,927 donors and freely growing both ends attained exactly 180 edges, with 84 inequivalent shapes at the maximum. The 130 tight 26-edge classes supplied 260 directed arms. Joining these to 106-edge donor segments gave 12,155 placements. Complete tip extension, over 1,695,368,549 states, gave a sharp maximum of 184 edges and 36 inequivalent shapes attaining it. Their prescribed face runs span only 26 edges. [All 25+118 results](import25-118-complete.json) · [All 26+106 results and 36 new constructions](import26-106-complete.json)
+
+Recombining those 36 shapes with the sixteen 187-edge paths gave exactly the same sixteen shapes at 187 edges. One search tried five-edge connectors with both arms at least fourteen edges long. A second trimmed seven edges from each donor end, then tried connectors through four edges, retained arms at least thirty edges long and freely regrew all 138 resulting cores of at least 168 edges. The regrowth completed for every core. Importing an arbitrary 105-edge arm from the 4,927 donors into a marked 62-edge piece also returned exactly the sixteen known 187s. [Mixed crossover](mixed16-36-direct.json) · [Recombination with free exterior regrowth](mixed16-36-regrow.json) · [Unrestricted archive-arm import](mixed184-import62-105.json)

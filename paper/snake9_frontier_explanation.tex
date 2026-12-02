@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 309, 3 December 2026}
+\date{Research state after round 310, 3 December 2026}
 \begin{document}
 \maketitle
 
@@ -2740,6 +2740,70 @@ shared interval, and the length of such an interval has a proved
 limit. Joining facets from the new paths to the existing catalogue
 produced sixteen distinct 187-edge shapes.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/309-rebuilding-the-missing-face/transplant}{Construction and interval bounds}.
+
+\section{How much of a record can a longer snake keep?}
+
+Take any one of the 131 archived 191-edge snakes, in any position
+in the cube. Its 192 vertices divide into 96 of each parity.
+A longer snake must omit at least three of the original vertices
+on each side. A 192-edge candidate can therefore keep at most
+186 original vertices and needs at least seven new ones. There
+is no restriction on the order in which it revisits these sites.
+
+To prove this, prescribe any 94 of the 96 vertices of one
+parity and allow any number of additions of either parity.
+A cube vertex on the opposite side touching three prescribed
+vertices would create a branch. A vertex touching exactly two
+can only connect that pair. This gives a complete list of
+possible successive pairs, and ultimately every possible
+ordering of the retained and added sites. Across the archived
+records, the distinct supports required 661,200 two-omission
+decisions. None allowed a longer snake. For the sixteen
+187-edge constructions containing the prescribed five-face,
+fixing either complete 94-vertex parity class likewise forces
+the maximum length to be 187.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/parity}{Parity-class decisions and certificates}.
+
+The analogous comparison in eight dimensions separates different
+96-edge snakes. Three of eleven donors could keep either whole
+parity class in a 98-edge construction. A fourth could keep one
+class whole or delete one specified site from the other. For the
+remaining seven, retaining all but two sites of either class
+already prevented 98 edges.
+
+The earlier interval for facet occupancy can also be narrowed.
+For any chosen coordinate of a 192-edge snake, each side would
+contain between 72 and 121 vertices. If one side contained 122,
+the other would have just 71. At least three of these would be
+needed to travel between consecutive visits to the first side,
+so the 122 vertices could form at most 24 components. Only the
+two terminal visits could use fewer than three vertices. Two
+independent finite arguments proved that no such 122-vertex
+forest exists in $Q_8$. At the remaining endpoint of 121,
+at least five internal coordinates would each split these
+vertices into sets of 60 and 61.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/theory}{Facet proof and independent replay}.
+
+The $7,7,1,1$ five-face pattern itself needs seven ambient
+dimensions. In six, the two isolated vertices force the
+endpoints, and the two remaining face components cannot be
+joined through the opposite layer. In seven dimensions a
+25-edge construction attains the minimum. In nine dimensions
+there are exactly 11,328 oriented paths of length 25 containing
+the fixed labelled face. When a consecutive piece of an
+archived 191-edge snake is required as well, the longest
+shared piece that can occur in a connected snake has 148 edges.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/transplant}{Constructions and complete overlap counts}.
+
+The archived records also give 176 different 192-edge walks that
+miss being snakes by a single chord. For one proposed repair,
+choose a cube symmetry that undoes itself when applied twice.
+At each position independently, keep the original vertex or use
+its image. A complete calculation over all such symmetries
+found no repair of the 176 walks. The choices may change any
+number of separated pieces. A five-vertex example in $Q_3$
+does admit this repair.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/trade}{Repair criterion and complete decisions}.
 
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent

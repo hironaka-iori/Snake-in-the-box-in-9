@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 309, 3 December 2026}
+\date{Research state after round 310, 3 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -174,7 +174,9 @@ a unique half-occupied forest with at most $s-1$ original vertices
 outside it is $s(n-5)-\binom{s}{2}$ for $n\ge s+6$. In $Q_9$
 the resulting classification gives 76 exact component-count maxima.
 Every 192-edge snake would meet each eight-dimensional coordinate
-facet in between 71 and 122 vertices.
+facet in between 72 and 121 vertices. Relative to every archived
+191-edge snake, a longer snake must omit at least three old
+vertices of each parity, even when its length and order are free.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -15264,6 +15266,244 @@ facets and the extracted seed facets. Among outputs of at least
 185 edges there are 198 distinct shapes of length 185, 54 of
 length 186 and 16 of length 187. None reaches 188.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/309-rebuilding-the-missing-face/facets/seeds-185-target-185.json}{Facet choices, catalogue and resulting paths}.
+
+\subsection{Reconstructing a path that contains part of one parity class}
+
+\begin{theorem}[Vertices that a longer snake must omit]\label{thm:parity-distance310}
+Let $D$ be any of the 131 archived 191-edge snakes, in any cube
+placement. Every longer snake in $Q_9$ omits at least three of
+the 96 vertices of each parity of $D$. In particular, a 192-edge
+snake shares at most 186 vertices with $D$ and has at least seven
+vertices outside it. The order of all shared vertices is free.
+\end{theorem}
+\begin{proof}
+Fix a compulsory set $A$ of one parity. At any intermediate
+same-parity support $T\supseteq A$, an opposite vertex adjacent
+to more than two members of $T$ cannot occur. An opposite
+vertex meeting $T$ at exactly two vertices can join that pair,
+with at most one such connector for a fixed pair. A vertex
+meeting $T$ only at $v$ supplies at most one incidence at $v$.
+The number of singleton labels at $v$ plus the number of distinct
+available partners bounds the possible degree of $v$. Adding
+same-parity vertices can only decrease this bound: a singleton
+can become a pair contact, and an old pair contact can become
+unavailable. A zero bound or more than two forced endpoints
+therefore excludes the entire branch. A new same-parity vertex
+must have an opposite neighbour adjacent to at most one member
+of $A$ before the addition.
+
+Enumerate the resulting supports. For a proposed final support
+$T$, consecutive vertices of the projected order must form a
+Hamiltonian path using available pair contacts. An opposite
+singleton neighbour can extend either end. Conversely, choosing
+one connector for each successive pair and the permitted terminal
+labels gives an induced cube path: equal-parity vertices have
+no mutual edges and each chosen opposite vertex has exactly its
+stated contacts. Thus the Hamiltonian decision includes arbitrary
+lengths and all choices of added vertices on either parity.
+
+The archived records have 145 distinct 96-site support classes.
+Considering every pair of omissions gives
+$145\binom{96}{2}=661{,}200$ parent and omission-pair cases.
+The enumeration visited 160,927,794 subset branches, reached
+14,338 final decisions and examined 26,762 Hamiltonian states;
+all decisions completed. No compulsory 94-site set obtained
+this way admits a containing snake longer than 191. A second
+verifier replayed 12,893 distinct exclusion trees in 23,583
+nodes over all two-omission cases, and 1,958 trees in 4,046
+nodes over all one-omission cases.
+For an intact 96-site support the enumeration left 232 potential
+target-sized supports, and the 530 Hamiltonian decision states
+all closed. The same method on 16 marked 187-edge seeds gives
+exact maximum 187 whenever either entire 94-site parity class
+is compulsory. Each own seed attains this maximum.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/parity}{Support classes, decisions and reconstruction evidence}.
+\end{proof}
+
+The eight-dimensional controls illustrate the distinction between
+near-maximal paths. Among eleven 96-edge donors, either whole
+parity class of donor 15, 16 or 17 can be retained in a 98-edge
+snake. Donor 901 admits 98 edges when all odd positions are kept,
+or when the even positions other than vertex 131 are kept. For
+each of the seven other donors, neither parity class extends to
+98 edges after at most two omissions. These decisions use all
+extensions of the chosen compulsory sites.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/310-recombining-missing-face-snakes/parity/eight-through-2.json}{Eleven eight-dimensional controls}.
+
+\subsection{A sharper occupancy restriction on a coordinate facet}
+
+\begin{theorem}[Excluding a facet of order 122]\label{thm:facet122-310}
+No induced linear forest on 122 vertices in $Q_8$ has at most
+24 components and at most two components of orders one or two.
+Every 192-edge snake in $Q_9$ would therefore meet each coordinate
+facet in between 72 and 121 vertices.
+\end{theorem}
+\begin{proof}
+Suppose $S$ is a forest satisfying both conditions. The
+six-type argument of Corollary~\ref{cor:facet309} excludes every
+saturated eight-dimensional forest covering all but two vertices
+of $S$: its contradictions used only the stated component and
+short-component bounds. If no internal coordinate splits $S$
+as $61+61$, the denser facet in each direction has deficiency at
+most two and has a saturated completion by
+Theorem~\ref{thm:sharp-completion309}. These completions agree on
+intersections by the one-sided separation four in $Q_6$. By
+Lemma~\ref{lem:facet-gluing309} they extend to a saturated
+forest covering all but the sole unprescribed point, a
+contradiction. Thus a $61+61$ split exists.
+
+Each of its two layers has deficiency three. By
+Theorem~\ref{thm:outliers309}, each results from a saturated
+$Q_7$ template by three or four deletions and respectively zero
+or one addition. Fix one of six first templates and one of 9,424
+labelled second templates. A group of isometries fixing the
+first reduces the possible unions to 1,974 relative placements;
+seventeen are already saturated and were excluded above.
+Degree-three stars require a deletion at their centre or at a
+neighbour. The number of components that can be deleted entirely
+is bounded by their orders. Each vertex subsequently added can
+merge at most two components and can attach to at most two short
+components. Together these conditions leave 23 placements, all
+with components of order at most fourteen.
+
+Within each component enumerate all retained subsets giving a
+linear forest. Add across components the two layer deletion
+counts $d_0,d_1$, the total component count and the number of
+components of order at most two. At $d_0,d_1\in\{3,4\}$ there
+are $b=d_0+d_1-6$ vertices available to add. Every placement
+fails to give a deletion with at most $24+b$ components and at
+most $2+2b$ short components. An independent calculation used
+the full stabiliser of each template and obtained 908 relative
+placements. It branched on stars, squares and longer cycles,
+then counted further deletions by scanning each remaining path.
+It excluded all 891 nonsaturated placements.
+
+Finally, a 122-vertex facet of a 192-edge snake would leave
+71 vertices across the cut. Three are needed between successive
+visits, so there are at most 24 visits. Only the two terminal
+visits can use fewer than three vertices. The forest exclusion
+and Corollary~\ref{cor:facet309} give the claimed interval.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/theory}{Both enumerations and full proof}.
+\end{proof}
+
+\begin{proposition}[Necessary conditions on a 121-vertex facet]\label{prop:facet121-310}
+If one coordinate facet of a 192-edge snake contains 121
+vertices, at least five lie outside every saturated forest in it.
+At least five of the eight internal coordinates divide its
+vertices into sets of 60 and 61.
+\end{proposition}
+\begin{proof}
+Continue the six-type argument of Corollary~\ref{cor:facet309}
+with deficiency seven and at most four outside vertices $Y$.
+The four types with at least 48 components leave at least 33,
+and the 32 four-vertex paths leave at least 26. Either exceeds
+the 25 possible visits. In the remaining type write $I$ for the
+sixteen isolated vertices of the saturated forest $U$.
+At least fourteen must be removed or receive an edge. Of the
+$7+|Y|$ deletions and at most $2|Y|$ incidences at $Y$, at
+least $|N(Y)\cap(U\setminus I)|$ are used on non-isolates.
+Consequently this neighbourhood has at most $7+3|Y|-14\le5$
+vertices. Every outsider has at least four non-isolated
+neighbours: in the representative, its numbers of isolated and
+non-isolated neighbours are $(0,6),(1,5),(1,6)$ or $(4,4)$.
+Two outsiders have at most two common neighbours and hence at
+least six non-isolated neighbours together. Smaller $|Y|$ was
+already excluded by Corollary~\ref{cor:facet309}.
+
+Let $k$ denote the number of $60+61$ splits. Choose the denser
+facet in each direction. For an ordinary split it has deficiency
+at most two and completes; for a $60+61$ split it has deficiency
+three and its saturation omits at most one original site.
+These prescriptions agree on any pairwise intersection involving
+an ordinary split, by the separation four in $Q_6$. If $k\le4$,
+on the intersection of two other chosen facets the cubics
+can differ on at most $2^{k-2}\le4$ points outside all ordinary
+chosen facets. Their minimum nonzero support is eight in $Q_6$,
+so they agree there as well. Glue the prescriptions. Relative
+to the point opposite every chosen facet, the outsiders vary
+on pairwise disjoint subsets of the $k$ exceptional coordinates:
+each chosen exceptional facet has at most one outsider. Five
+outsiders for $k\le4$ force the point and its four neighbours,
+giving degree four there. This contradiction gives $k\ge5$.
+\end{proof}
+
+\subsection{The minimum dimension for the prescribed five-face}
+
+\begin{proposition}[Realising the four face components]\label{prop:dimension310}
+The least ambient dimension in which a snake can contain the
+prescribed saturated five-face of component orders $7,7,1,1$ is
+seven. In every $Q_n$ with $n\ge7$ the shortest such snake
+has 25 edges. Fix the particular labelled face and write
+$m=n-5$, with $(m)_j=m(m-1)\cdots(m-j+1)$. The numbers of
+oriented containing paths of lengths 25 and 26 are respectively
+\[
+368(m)_2+288(m)_3,\qquad
+1328(m)_2+2464(m)_3+576(m)_4 .
+\]
+\end{proposition}
+\begin{proof}
+In $Q_6$ the two face singletons, at sites 4 and 27 of the
+chosen representative, must be the two global endpoints, and
+their copies across the cut must be used. The middle excursion
+has to connect an endpoint from $\{3,9\}$ to one from
+$\{22,28\}$. Outside the prescribed face columns and the
+closed neighbourhoods of those two used copies, the possible
+intermediate sites in the opposite layer are $1,7,8,18,29,30$.
+They are independent. The first endpoint pair sees only the
+first three, and the second sees only the last three. The
+necessary excursion is impossible. In $Q_7$ the following
+25-edge path attains the existing lower bound:
+\[
+\begin{gathered}
+3,2,10,14,15,13,9,41,43,59,27,91,90,94,86,22,\\
+23,21,17,16,24,28,60,52,36,4 .
+\end{gathered}
+\]
+At length 25 there are twelve forced face edges, six exterior
+steps and seven face-parallel excursion steps. Enumerating the
+orders and orientations of the four components and the orders
+of the shortest intervening coordinate steps yields 368
+possibilities using two exterior axes and 288 using three,
+naming the axes by first use. At length 26 with both endpoints
+on the face, the corresponding counts are 528 and 512. All
+other cases extend a unique 25-edge core by one exterior tip;
+its axis is already in use or is new. Counting both ends yields
+the second polynomial. The marked 25-edge shape counts up to
+isometry and reversal are 46 in $Q_7$ and 82 from $Q_8$
+onwards. The corresponding 26-edge counts are 166 in $Q_7$,
+474 in $Q_8$ and 546 from $Q_9$ onwards.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/transplant}{Ordered representatives, orbit counts and positive constructions}.
+\end{proof}
+
+The longest archived 191-edge donor interval contained in a
+single snake with this face is exactly 148 edges. At 149 all
+sixteen admissible source configurations fail to connect. At
+148 the 22 configurations have exact maximum 172 edges, with an
+attaining path. Using the shortest face intervals as inherited
+arms, the complete $25+118$ and $26+106$ searches attained
+180 and 184 edges: the latter has 36 inequivalent maximisers.
+A separate search permitted arbitrary selection of compatible
+complete donor runs between common components of sixteen 187-edge
+seeds. All 13,056 relative placements were exhausted and the
+maximum is exactly 187.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/trade}{Donor-run reconstructions}.
+
+Appending or prepending a fresh neighbour to an archived 191-edge
+snake gives 176 inequivalent 192-edge walks with exactly one
+chord. Fix an involutive cube isometry $g$. At every position
+$i$, choose $q_i$ or $g(q_i)$ independently. For each index
+pair other than the chord, a forbidden mixed choice forces the
+two binary choices to agree, since applying $g$ interchanges
+the mixed assignments. Record these forced equalities in a
+graph. Repair requires the chord endpoints to lie in different
+components and their mixed assignment to avoid both coincidence
+and adjacency. These conditions also suffice. For example,
+$(0,2,3,7,6)$ in $Q_3$ becomes induced when translation by 3
+in binary exclusive-or notation is applied only to the second
+vertex. In $Q_9$, parity and translation reductions leave
+84,276 candidate isometries. All $14{,}832{,}576$ remaining
+walk--isometry pairs fail the criterion.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/trade}{Equality graph, positive control and four complete ledgers}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
