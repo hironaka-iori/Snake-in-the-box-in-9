@@ -345,3 +345,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 306 | [Reconstructing a snake from six coordinates](306-joining-interior-segments/README.md) |
 | 307 | [Sharp escape lengths and four-coordinate reconstruction](307-escaping-the-projection-family/README.md) |
 | 308 | [Six extremal forests, unique completion and two-arm reconstruction](308-rebuilding-two-arms/README.md) |
+| 309 | [Rebuilding arms around a saturated five-dimensional face](309-rebuilding-the-missing-face/README.md) |

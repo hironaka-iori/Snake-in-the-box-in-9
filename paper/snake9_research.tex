@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 308, 3 December 2026}
+\date{Research state after round 309, 3 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -58,6 +58,10 @@ at least six, every forest one vertex below half occupancy has a
 unique completion. Together these results determine the exact
 maximum edge count at eighteen component counts in every dimension
 at least seven.
+More generally, for $n\ge6$ every forest at most $n-5$ vertices
+below half occupancy has a unique completion, and $n-5$ is sharp.
+We also give the sharp deficiency thresholds when a prescribed
+number of vertices may lie outside a saturated forest.
 
 The upper-bound analysis combines an exact coordinate-square census,
 local count and empty-square share inequalities, and finite potentials.
@@ -165,6 +169,12 @@ labelled realisation is unique up to a parity-preserving cube isometry.
 Relative to every archived 191-edge transition word, deleting any one
 transition of a prospective 192-edge snake still leaves disagreements
 involving at least five distinct coordinates and at least four positions.
+For induced linear forests, the largest guaranteed deficiency admitting
+a unique half-occupied forest with at most $s-1$ original vertices
+outside it is $s(n-5)-\binom{s}{2}$ for $n\ge s+6$. In $Q_9$
+the resulting classification gives 76 exact component-count maxima.
+Every 192-edge snake would meet each eight-dimensional coordinate
+facet in between 71 and 122 vertices.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -14919,6 +14929,341 @@ at arbitrary positions. The finite enumeration grows both arms;
 the lemma decides the final one-substitution continuation without
 enumerating every later cut repeatedly.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/edits}{Transition substitutions, controls and complete donor coverage}.
+
+\subsection{Sharp stability near half occupancy}
+
+The \emph{deficiency} of an induced linear forest $S$ in $Q_n$
+is $t=2^{n-1}-|S|$. A forest with zero deficiency is called
+\emph{saturated}. A completion is a saturated forest containing
+$S$. Throughout this subsection the dimensions of the subcubes
+on which deficiencies are used are at least four.
+
+\begin{lemma}[Separation of saturated forests]\label{lem:saturation-distance309}
+If $A$ and $B$ are distinct saturated forests in $Q_n$, then
+$|A\setminus B|=|B\setminus A|\ge2^{n-4}$. For $n\ge5$
+equality is attained.
+\end{lemma}
+\begin{proof}
+Write $\chi(x)=(-1)^{|x|}$ and $g_A=\chi(2\mathbf1_A-1)$.
+The sum of $2\mathbf1_A-1$ is zero on every four-face, so the
+fourth mixed differences of $g_A$ vanish and its real multilinear
+degree is at most three. A nonzero multilinear polynomial of
+degree $k$ has at least $2^{n-k}$ nonzero values: each assignment
+outside a highest-degree monomial leaves its nonzero coefficient
+intact, so at least one assignment of the remaining bits gives
+a nonzero value. Apply this to $g_A-g_B$, supported precisely on
+$A\mathbin{\triangle}B$, and use equal cardinalities.
+
+In $Q_5$, the representatives with masks 434365980 and 434562585
+differ by replacing $\{2,16\}$ with $\{0,18\}$.
+Their alternating lifts of Theorem~\ref{thm:saturation308} double
+the two differences at each further dimension.
+\end{proof}
+
+\begin{lemma}[Extending prescribed facets]\label{lem:facet-gluing309}
+Let $n\ge7$. Choose one facet normal to each coordinate of $Q_n$
+and prescribe a saturated forest on each. If all prescriptions agree
+on their pairwise intersections, there is exactly one saturated
+forest on $Q_n$ with these restrictions.
+\end{lemma}
+\begin{proof}
+Use variables $t_j$ vanishing on the chosen facets. Multiply
+$2\mathbf1_A-1$ on each facet by the restriction of the global
+parity sign. Each resulting polynomial has degree at most three
+by Lemma~\ref{lem:saturation-distance309}. For a monomial on
+at most three coordinates, take its coefficient from a prescribed
+facet with normal outside these coordinates. Any two choices
+give the same coefficient on their intersection. The assembled
+polynomial $H$ agrees with every prescription. The multilinear
+reduction of $H^2-1$ has degree at most six and is supported on
+at most the one uncovered vertex. Since $n\ge7$, it vanishes.
+Each prescribed facet uses at most four variables of $H$ by
+Theorem~\ref{thm:saturation308}. The finite-difference argument
+in the proof of Theorem~\ref{thm:completion308} therefore gives
+an inessential coordinate of $H$: for an essential coordinate
+$i$, its nonzero difference can be divisible by at most two
+other coordinate variables. Counting forces $n(n-5)\le2n$ if
+all are essential, with equality at seven excluded by the cubic
+monomial partition. Along an inessential coordinate membership
+alternates. The chosen facet and its translated complement give
+a saturated forest. All but one vertex were prescribed, so its
+cardinality gives uniqueness.
+\end{proof}
+
+\begin{theorem}[Guaranteed and unique completion]\label{thm:sharp-completion309}
+For $n\ge6$ every forest of deficiency at most $n-5$ has a unique
+completion. Some forest of deficiency $n-4$ has none. For every
+$n\ge5$, a forest of deficiency below $2^{n-4}$ has at most one
+completion, and some forest at exactly $2^{n-4}$ has two.
+\end{theorem}
+\begin{proof}
+The assertion about at most one completion and its sharpness follow
+from the distance bound and the intersection of an attaining pair.
+For existence induct on $n$. The case $n=6$ and all cases of
+deficiency one are Theorem~\ref{thm:completion308}. For
+$2\le t\le n-5$ call a split mixed when both facets have positive
+deficiency. If no split were mixed, choose in each coordinate the
+side containing all the deficit, obtaining a point $z$. Every
+four-face avoiding $z$ lies in a full facet. Among parallel
+four-faces only the one containing $z$ is deficient, by $t$.
+Add integer mass $t$ at $z$, giving all four-faces mass eight.
+The parity twist of twice this mass function minus one is cubic.
+Its square minus one is nonzero exactly at $z$, impossible for
+a polynomial of degree at most six in dimension $n\ge7$.
+
+Choose a mixed split $j$. Each of its facets has deficiency at
+most $t-1\le(n-1)-5$, so complete both by induction. For every
+other mixed direction do the same. On an intersection of facets
+from two mixed directions, both local prescriptions are saturated
+and contain the original forest, whose deficiency there is at
+most $t-1\le n-6<2^{n-6}$. Lemma~\ref{lem:saturation-distance309}
+in dimension $n-2$ forces agreement. For each unmixed direction
+prescribe its existing full facet, which also agrees everywhere
+because its intersections already have full occupancy.
+Choose one full prescription per direction and apply
+Lemma~\ref{lem:facet-gluing309}. It agrees with the prescription
+on the opposite $j$-facet too: the other chosen facets cover
+all but one point there, and the cardinalities agree. Thus the
+global forest contains $S$.
+
+For sharpness choose the saturated matching $A$ on vertices of
+even parity in coordinates $2,\ldots,n$. Add $y=e_2$, and
+keep two of its $n-1$ neighbours in $A$, deleting the other
+$n-3$. The two kept neighbours belong to different matching
+edges, so $y$ joins them without a cycle or chord. The deficiency
+is $n-4$. A completion would omit at most $n-3<2^{n-4}$ points
+of $A$ and hence equal $A$, which omits $y$.
+\end{proof}
+
+\begin{theorem}[Allowing vertices outside a saturated forest]\label{thm:outliers309}
+For $s\ge1$ and $n\ge s+6$ put
+\[
+R_s(n)=s(n-5)-\binom{s}{2}.
+\]
+For every forest $S$ of deficiency $t\le R_s(n)$ there is exactly
+one saturated forest $U$ with $|S\setminus U|\le s-1$. At
+$t=R_s(n)+1$ there is a forest with no such $U$. The statement for
+$s=2$ also holds in dimension seven.
+\end{theorem}
+\begin{proof}
+The base $s=1$ is Theorem~\ref{thm:sharp-completion309}. For
+$s\ge2$ choose a facet of smaller deficiency in each coordinate.
+By induction on $s$ its forest has a saturated set omitting at
+most $s-2$ of its original vertices. Indeed its deficiency is
+at most $\lfloor R_s(n)/2\rfloor\le R_{s-1}(n-1)$. The
+intersection of any two chosen facets has deficiency at most
+$\lfloor R_s(n)/2\rfloor$. Their saturations can therefore differ
+there on one side by at most $\lfloor R_s(n)/2\rfloor+2(s-2)$,
+less than $2^{n-6}$. By Lemma~\ref{lem:saturation-distance309}
+they agree, and Lemma~\ref{lem:facet-gluing309} gives $U$.
+
+For \emph{any} facet of deficiency at most $R_r(n-1)$ with
+$1\le r<s$, its guaranteed local saturation agrees with $U$.
+Intersect it with each chosen facet in another direction. The
+original deficiency on each intersection is bounded by the
+smaller-facet bound, and at most $(r-1)+(s-2)\le2(s-2)$ original
+vertices are missed by the two sets together. The same distance
+bound forces equality. These intersections cover all but one
+point of the facet, whose occupancy follows from its cardinality.
+
+If there were $s$ vertices outside $U$, choose a coordinate
+separating them into nonempty parts of sizes $r$ and $s-r$.
+The two facets must have deficiencies at least $R_r(n-1)+1$
+and $R_{s-r}(n-1)+1$. Their sum equals
+\[
+R_s(n)+1+(r-1)(s-r-1)>t,
+\]
+a contradiction. Any two proposed $U$ would have one-sided
+difference at most $t+2(s-1)<2^{n-4}$, giving uniqueness.
+
+For the numerical bounds, $2R_{s-1}(n-1)-R_s(n)
+=(s-2)(n-(s+11)/2)-1\ge-1$. At $n=s+6$ the real upper bound
+$R_s(n)/2+2(s-2)$ is $(s^2+11s-16)/4<2^s$ (check $s=2,3$;
+thereafter the polynomial grows by less than a factor of two).
+Increasing $n$ adds $s/2$ to this bound and doubles $2^{n-6}$.
+Similarly $R_s(n)+2s<2^{n-4}$, starting from
+$s(s+7)/2<4\cdot2^s$ at $n=s+6$. At $(s,n)=(2,7)$ the
+intersection error is one, below the one-sided distance two in
+$Q_5$, and $R_2(7)+4=7<8$.
+
+For sharpness start with the same matching as in
+Theorem~\ref{thm:sharp-completion309}. Add $s$ distinct unit
+vectors $y_i$ from coordinates other than the matching direction.
+For two further coordinate directions $a,b$, keep the neighbours
+$y_i+e_a,y_i+e_b$ and remove all other matching neighbours of
+each $y_i$. The zero vertex lies in every deletion list and
+each pair shares one further deletion $y_i+y_j$. The total
+number of deleted vertices is $s(n-3)-(s-1)-\binom{s}{2}$.
+The $2s$ kept neighbours belong to distinct matching edges and
+the $s$ added vertices are pairwise non-adjacent. The resulting
+forest has deficiency $R_s(n)+1$. A saturated forest omitting at
+most $s-1$ of its vertices would differ from the starting matching
+on one side by at most $R_s(n)+2s<2^{n-4}$, hence would equal
+that matching, which omits all $s$ added vertices.
+\end{proof}
+
+\subsection{Dense forests and the distribution of a snake across a facet}
+
+\begin{corollary}[Component-count maxima in every dimension]\label{cor:dense-bands309}
+Let $n\ge7$, $m=2^{n-3}$ and $s\in\{m,3m/2,2m\}$.
+For $0\le t\le n-4$,
+\[
+L(n,s-t)=2^{n-1}-s,\qquad
+L(n,s+t)=2^{n-1}-s-2t,\qquad
+L(n,2^{n-1}-t)=0 .
+\]
+These formulas specify $7n-24$ distinct component-count maxima.
+\end{corollary}
+\begin{proof}
+The three saturated forests used in
+Corollary~\ref{cor:five-values308} each have at least $n-4$
+isolates and at least $n-4$ distinct components with an internal
+vertex. Delete $t$ isolates, or an internal vertex of each of
+$t$ such components. The parity class supplies the last formula.
+A better value requires fewer than $t$ deletions from half
+occupancy, hence a saturated completion by
+Theorem~\ref{thm:sharp-completion309}. Each deletion changes
+the component count by at most one, and the four possible
+initial counts differ pairwise by more than $2(n-4)$.
+\end{proof}
+
+\begin{theorem}[Dense component counts in dimension nine]\label{thm:dense309}
+Table~\ref{tab:dense309} determines $L(9,k)$ for 76 values of $k$.
+If $k$ first appears in the row of deficiency $t$, its maximum
+edge count is $256-t-k$.
+\end{theorem}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rll}
+\toprule
+$t$ & Component counts $k$ first attained & Forests with two outside vertices\\
+\midrule
+0 & $64,96,128,256$ & 0\\
+1 & $63,65,95,97,127,129,255$ & 0\\
+2 & $62,66,94,98,126,130,254$ & 0\\
+3 & $61,67,93,99,125,131,253$ & 0\\
+4 & $60,68,92,100,124,132,252$ & 0\\
+5 & $59,69,70,91,101,102,123,133,251$ & 0\\
+6 & $58,71,90,103,121,122,134,136,248,250$ & 0\\
+7 & $57,72,89,104,120,135,137,247,249$ & 0\\
+8 & $56,73,74,88,105,106,119,138,246$ & $6\,117\,672\,960$\\
+9 & $55,75,87,107,118,139,245$ & $1\,519\,035\,033\,600$\\
+\bottomrule
+\end{tabular}
+\caption{First occurrence of each component count as the vertex
+count decreases from 256. The final column counts labelled forests
+with exactly two vertices outside their unique saturated forest.}
+\label{tab:dense309}
+\end{table}
+\begin{proof}
+By Theorem~\ref{thm:outliers309}, each forest in these ten rows
+differs from a unique saturated forest $U$ by removing $t+b$
+vertices and adding $b$ outside vertices, $0\le b\le2$. For each
+of the six types of $U$, fix the outside vertices. On each component
+of $U$, list its at most $2^7$ possible subsets of retained
+vertices, recording the number of resulting runs and which outside
+vertices touch each run. Discard a choice giving degree above two
+or touching the same run twice from one outside vertex. With two
+outside vertices, at most one run may join the pair, and no such
+run is allowed when they are adjacent. These conditions are
+necessary and sufficient: after contracting the retained runs,
+any cycle would use either a repeated attachment to one run or
+two routes between the outside vertices. Multiply the counts of
+component choices, collecting like totals of deletions, degrees,
+runs and connections. Reversing an original component preserves
+the count. Weight by the number of labelled placements of the
+outside vertices and by the number of labelled saturated forests
+of each type. Uniqueness precludes double counting. The complete
+counts and attaining configurations are recorded for every listed
+$k$. Since a forest on $v$ vertices with $k$ components has
+$v-k$ edges, its greatest edge count occurs at its first row.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/309-rebuilding-the-missing-face/dense/q9-complete.json}{All ten rows and witnesses}.
+\end{proof}
+
+\begin{corollary}[Facet occupancy of a 192-edge snake]\label{cor:facet309}
+Every 192-edge snake in $Q_9$ would meet every eight-dimensional
+coordinate facet in at least 71 and at most 122 vertices. If one
+such facet contains 121 or 122 vertices, at least three of them
+lie outside every saturated forest in that facet.
+\end{corollary}
+\begin{proof}
+Let $H$ be a facet containing $128-t$ vertices of the snake and
+let $c$ count the components of its restriction to $H$. These
+are precisely its consecutive visits to $H$. Between successive
+visits at least three vertices lie across the cut: one would
+force a return to the same vertex, and two would create a square
+chord. Hence $65+t\ge3(c-1)$. If $t\le5$, the restriction lies
+within one outside vertex of a saturated $Q_8$ forest, by
+Theorem~\ref{thm:outliers309}. Every such saturated forest has
+at least 32 components. Deleting $t+b$ vertices and adding $b$
+outside vertices loses at most $t+2b$ components, since inserted
+vertices have degree at most two. Thus $c\ge30-t$, implying
+$65+t\ge87-3t$ and $t\ge6$. The opposite facet gives the other
+bound.
+
+Now suppose $t=6$ or 7 and at most $b\le2$ vertices lie outside
+a saturated $U$. Four of the six types of $U$ have at least 48
+components and give $c\ge48-t-2b\ge37$. A fifth type consists
+of 32 four-vertex paths. At most $\lfloor(t+b)/4\rfloor$ can be
+deleted completely, so $c\ge32-\lfloor(t+b)/4\rfloor-b\ge28$.
+Both bounds contradict $65+t\ge3(c-1)$. The sixth type consists
+of sixteen seven-vertex paths and sixteen isolated vertices.
+At least $16-(t+b)-2b\ge3$ isolated vertices remain.
+Only the two terminal visits to $H$ can have order one, since a
+singleton interior visit forces an immediate return across the
+same edge. This excludes the sixth type as well.
+\end{proof}
+
+\subsection{A 187-edge construction containing the prescribed five-face}
+
+One of the six saturated five-dimensional forests has component
+orders $7,7,1,1$. It is absent from all 131 archived 191-edge
+snakes. There exists a 187-edge snake containing this forest and
+retaining the first 132 edges of archived donor 25. In the
+coordinates of the witness its visits to the face have vertex
+indices $127$--$133$, $138$, $160$--$166$ and $171$. Of the
+$\binom{188}{2}=17{,}578$ unordered vertex pairs, exactly the
+187 consecutive pairs are adjacent.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/309-rebuilding-the-missing-face/transplant/snake-187.json}{Ordered path, face and coordinate alignment}.
+
+Allow the prescribed face vertices and any contiguous interval
+of an archived record to have a possibly disconnected union.
+Require that this union be an induced linear forest, meeting the
+face in exactly the sixteen prescribed vertices. The maximum
+compatible interval has 154 edges, attained by four of the 131
+donors. For each donor the calculation considered all 2,016
+coordinate five-faces and all 960 placements within each face.
+At an interior donor vertex, every prescribed neighbour must
+already occur on an incident donor edge. After filtering by this
+condition, each surviving interval was checked for degree, cycles
+and the exact intersection with the face. The analogous maximum
+for Carlson's 98-edge snake in $Q_8$ is 68.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/309-rebuilding-the-missing-face/transplant}{Census, attaining intervals and construction}.
+
+\begin{proposition}[A record interval with the prescribed face]\label{prop:interval143-309}
+A snake of at least 179 edges containing the prescribed five-face
+can share at most 142 consecutive edges with any of the 131
+archived 191-edge snakes, up to cube isometry and reversal.
+\end{proposition}
+\begin{proof}
+At interval length 143 the compatibility calculation left 164
+valid unions, or 82 cases after symmetry reduction. Grow the
+two free ends, requiring any contact with an unused prescribed
+component to enter at an endpoint and traverse it completely.
+The exhaustive search visited 150,469 states. Its maximum is
+178 edges; four cases attain it. A longer shared interval contains
+a shared 143-edge interval.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/309-rebuilding-the-missing-face/transplant/all-143.json}{All cases and attaining configurations}.
+\end{proof}
+
+A separate construction joined coordinate facets across a cut.
+From 149 paths, 195 distinct chosen sides retained the prescribed
+five-face. Their candidate partners comprised 22,526 catalogue
+facets and the extracted seed facets. Among outputs of at least
+185 edges there are 198 distinct shapes of length 185, 54 of
+length 186 and 16 of length 187. None reaches 188.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/309-rebuilding-the-missing-face/facets/seeds-185-target-185.json}{Facet choices, catalogue and resulting paths}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

@@ -6,6 +6,10 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+## How long can a snake with the missing five-face be?
+
+A verified 187-edge snake contains two seven-vertex paths and two isolated vertices in one five-dimensional face. None of the 4,927 archived paths of lengths 189 through 191 contains this face in any position. Every snake with this face and at least 179 edges can share at most 142 consecutive edges with any archived 191-edge path. A separate theorem classifies all induced linear forests on 247 through 256 vertices in the nine-cube and bounds the population of every eight-dimensional facet of a prospective 192-edge snake between 71 and 122. [Round 309 results](milestones/309-rebuilding-the-missing-face/README.md) · [187-edge witness](milestones/309-rebuilding-the-missing-face/transplant/snake-187.json)
+
 ## What can occupy half of a hypercube?
 
 In every dimension $n\ge5$ there are exactly **six shapes**, up to cube symmetry, of induced linear forests occupying half the vertices. In the nine-cube the sharp maximum at 256 vertices is 192 edges in 64 components. Every induced linear forest on 255 vertices extends to a unique one on 256. This gives exact optima for specified component counts and a separate restriction on single paths: a 192-edge snake cannot share any 150-edge interval with any of the 131 archived 191-edge snakes after projection onto five coordinates. [Round 308 proofs and constructions](milestones/308-rebuilding-two-arms/README.md)

@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 308, 3 December 2026}
+\date{Research state after round 309, 3 December 2026}
 \begin{document}
 \maketitle
 
@@ -2674,6 +2674,73 @@ search ruled out agreement after changing at most three entries,
 wherever they occur and whichever coordinates they use.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/edits}{Insertion positions and substitutions}.
 
+\section{How far a forest may fall below half occupancy}
+Call the number of missing vertices relative to half occupancy the
+\emph{deficiency}. Thus 252 vertices in $Q_9$ give deficiency
+four. Every forest on 252 through 256 vertices is contained in a
+unique one of the 30,548 labelled half-occupied forests. At 251
+vertices, some forests already fail to extend. Nevertheless a
+251-vertex forest can occur in at most one of the saturated
+forests. The first size at which two distinct completions can
+occur is 224 vertices, or deficiency 32.
+
+Allowing a small number of original vertices to lie outside the
+saturated forest gives larger sharp ranges:
+\[
+\begin{array}{c|rrr}
+\text{outside vertices allowed}&0&1&2\\ \hline
+\text{largest guaranteed deficiency in }Q_9&4&7&9\\
+\text{first deficiency admitting failure}&5&8&10
+\end{array}
+\]
+For example, every 247-vertex forest has a unique saturated
+forest that contains all but at most two of its vertices. At
+246 vertices some forests need at least three outside vertices.
+
+The proof reconstructs the saturated forest from the denser facet
+in each coordinate. Two distinct saturated forests in $Q_9$ lose
+at least 32 vertices on each side, with equality attained. The
+same separation principle in lower dimensions forces the local
+reconstructions to agree where the facets overlap. To see why
+the bounds are sharp, begin with 128 separated parallel edges
+in $Q_9$. Introduce vertices outside this matching and delete
+suitable neighbours to retain the path components. The resulting
+examples first fail the three guarantees at the sizes shown.
+For $n\ge s+6$ the largest guaranteed deficiency with at most
+$s-1$ vertices outside is $s(n-5)-\binom s2$.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/309-rebuilding-the-missing-face/theory}{Proofs, minimum distance and sharp examples}.
+
+The ten possible sizes from 247 to 256 can now be counted
+exactly. Choose one of the 30,548 saturated forests, remove
+vertices from its short paths and add up to two outside vertices.
+For each choice record the number of remaining components. This
+gives the maximum edge count for 76 different component counts.
+For example, a forest with 55 components has at most 192 edges:
+247 vertices and 55 components are attainable, and a larger
+forest cannot have exactly 55 components.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/309-rebuilding-the-missing-face/dense/q9-complete.json}{Complete counts and constructions}.
+
+The same theory restricts a possible 192-edge snake directly.
+Choose any coordinate and count the snake vertices on each side.
+Both counts must lie between 71 and 122. On a side with 121 or
+122 vertices, at least three of them must lie outside every
+half-occupied forest in that eight-dimensional cube. To see the
+first restriction, observe that between two successive visits
+to the same side, a snake must use at least three vertices on
+the other side. A more densely occupied side would have too
+many separate visits for the other side to join.
+
+A 187-edge construction contains the $7,7,1,1$ five-face pattern
+missing from all 131 archived 191-edge snakes. It retains the
+first 132 edges of donor 25. An exhaustive calculation shows
+that any snake of at least 179 edges with this pattern can share
+at most 142 consecutive edges with an archived 191-edge snake.
+Thus recovering the missing pattern is compatible with a long
+shared interval, and the length of such an interval has a proved
+limit. Joining facets from the new paths to the existing catalogue
+produced sixteen distinct 187-edge shapes.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/309-rebuilding-the-missing-face/transplant}{Construction and interval bounds}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -2696,7 +2763,7 @@ The written-source review of both manuscripts includes
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 308.
+in the companion manuscript and milestones through round 309.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in
