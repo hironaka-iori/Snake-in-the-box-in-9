@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 304, 2 December 2026}
+\date{Research state after round 305, 2 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -13483,6 +13483,264 @@ supplies an \(18+79+1\) construction, in which the 79-edge
 piece occurs inside the target and the final edge is the third
 donor segment.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/304-missing-windows/three/q8-terminal-matches.json}{Exact terminal matches and the 46-edge bridge}.
+
+\subsection{The interval between two independently inherited ends}
+\label{sec:interior305}
+
+Fix a donor catalogue closed under taking consecutive segments,
+cube isometries and reversal. Suppose it contains a single edge.
+A decomposition of a path into donor pieces cuts its transition
+sequence into nonempty consecutive words. Each word may use its
+own donor and its own isometry. For a path $P$ write $c(P)$ for
+the least number of pieces.
+
+\begin{proposition}[The interval left by two maximal terminal runs]
+\label{prop:peeling305}
+Suppose a path $P$ of length $L$ cannot be written as one or two
+donor pieces. Let $p$ and $s$ be the maximum lengths of its
+initial and final donor segments. Let $G$ be the subpath from
+position $p$ to position $L-s$. Then
+\[
+ c(P)=2+c(G).
+\]
+In particular, exactly three pieces suffice if and only if
+$G$ itself occurs in a donor.
+\end{proposition}
+\begin{proof}
+The terminal runs are nonempty. If $p+s\ge L$, a cut within
+their overlap gives at most two pieces. Hence $G$ has positive
+length. Removing the two maximal terminal runs from any minimum
+decomposition removes at least its first and last pieces.
+The surviving parts of pieces are still donor segments. This
+gives $c(G)\le c(P)-2$. Conversely, append the two terminal
+runs to a minimum decomposition of $G$.
+\end{proof}
+
+The two boundary edges of $G$ each determine a missing segment
+independently. A segment is minimally missing if it is absent
+and both its one-edge truncations are present. The prefix of
+length $p+1$ is missing. Its shortest missing suffix ends at the
+first edge of $G$. Truncation at the left gives a present word by
+minimality, and truncation at the right gives a subword of the
+present prefix of length $p$. By reversal, another minimally
+missing segment starts at the last edge of $G$. When $G$ has
+$g\ge2$ edges these segments are disjoint, and exactly $g-2$
+edges lie strictly between them.
+
+For the published eight-dimensional 98-edge snake and the eight
+outside donors, the maximal terminal runs have 35 and 17 edges.
+The intervening 46 edges are positions 35 to 81 in the vertex
+sequence. In the $18+79+1$ construction this entire interval
+falls inside the 79-edge piece from donor 901 and corresponds
+to donor vertex positions 34 through 80. Thus the three maximal-run
+piece lengths are $35,46,17$.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/304-missing-windows/three/q8-98-construction.json}{Three explicit isometries and the 98-edge reconstruction}.
+
+\begin{proposition}[Induced bridges two steps longer than a geodesic]
+\label{prop:near-geodesic305}
+Fix an ordered pair of vertices at Hamming distance $d\ge2$ in
+$Q_n$. The number of induced paths of $d+2$ edges from the first
+vertex to the second is
+\[
+ d!\left((n-d)\binom d2+\binom{d-2}3\right),
+\]
+where a binomial coefficient is zero if its upper argument is
+smaller than its lower argument.
+\end{proposition}
+\begin{proof}
+Each of the $d$ coordinates in which the tips differ must occur
+an odd number of times. The others must occur an even number.
+There are two spare steps. Either one outside coordinate occurs
+twice, or one differing coordinate occurs three times. Every
+other used coordinate occurs once. Successive occurrences of
+the repeated label must differ in position by at least three.
+Consecutive repetitions revisit a vertex, and a gap of one
+intervening label gives a chord. Conversely, a contiguous
+subword containing two or more occurrences of the repeated label
+then contains at least two singleton labels. Its endpoints
+differ in at least two coordinates. All subwords with no
+repetition have Hamming distance equal to their length. This
+proves sufficiency.
+
+In the first case choose the outside coordinate and its two
+positions, then order the $d$ singleton labels. Of the $d+2$
+positions, exactly $\binom d2$ pairs have the required spacing.
+In the second case choose the repeated coordinate among the $d$
+differing coordinates, choose three positions with spacing at
+least three, and order the remaining $d-1$ labels. Subtracting
+$0,2,4$ respectively from the three increasing position indices
+leaves a three-element subset of $d-2$ positions. Summing the
+two counts gives the formula.
+\end{proof}
+
+There are $d!$ shortest bridges, corresponding to the orders
+of the differing axes. In particular, an induced three-edge
+bridge must be a shortest bridge between tips at distance three.
+A four-edge bridge either uses four differing axes once each,
+or has the word $a,b,c,a$ at distance two. In the latter case
+$b,c$ are the differing axes in either order, and $a$ is an
+outside axis. Extra contacts with either retained arm must be
+checked when placing any of these paths in a longer snake.
+
+\begin{theorem}[A wider necessary gap between archived ends]
+\label{thm:free-bridge305}
+For a 192-edge snake in $Q_9$, take the 131 archived 191-edge
+snakes as donors. Its longest inherited initial and final runs
+have lengths satisfying $p+s\le187$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:free-bridge304} excludes gaps of at most two
+edges. For a gap of $w$ edges let $b$ be the shorter arm length.
+The longer arm has length $192-w-b$ and, by the 150-edge middle
+theorem, cannot exceed 149. The permitted cuts are therefore
+$40\le b\le94$ for $w=3$ and $39\le b\le94$ for $w=4$.
+For each possible longer donor arm grow every induced bridge of
+length $w$. Place the shorter donor arm at the other bridge tip
+under every relative coordinate permutation, checking that it
+introduces neither a repeated vertex nor an extra adjacency.
+The assigned tip fixes the translation. Both directions of each
+donor segment occur in the catalogue. The three-edge census
+exhausted 6,793,207,196 pairs of rooted shapes, and the four-edge
+census exhausted 18,339,138,436 pairs. Neither admits a placement.
+Thus $192-p-s\ge5$.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/305-rebuilding-the-middle/bridges}{Cut-by-cut bridge enumerations and coordinate placements}.
+\end{proof}
+
+It follows that the two minimally missing segments at the
+ends of $G$ have at least three intervening edges. Their lengths
+and their donor occurrences after truncation may differ.
+
+Another construction takes an initial run and a final run of the
+same donor. Keep the initial run fixed, translate the final run,
+and optionally transpose two coordinate axes of this run.
+Join the two inner tips by an otherwise free induced path.
+For the 131 nine-dimensional record donors, all translations
+and all single transpositions give no 192-edge path with a
+bridge of length 3 through 26. For all 1,042 archived 190-edge
+donors, translations with the coordinate directions held fixed
+also exclude 192 throughout this range. The latter calculation
+visits 130,815,837 partial paths. The respective arm-length caps
+of 149 and 159 follow from the previous single-segment exclusions.
+In eight dimensions, with the
+eleven 96-edge donors and bridge lengths 2 through 12, translating
+and optionally transposing the final run gives 18 shapes of
+length 96 and one of length 98. The latter keeps the first 95
+edges of donor 15 and moves its last edge by swapping axes 0 and
+3 and translating by the binary vector represented by 10. A
+two-edge bridge completes Carlson's shape.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/305-rebuilding-the-middle/translated}{Translated terminal runs, complete search ranges and explicit paths}.
+
+\begin{proposition}[Length counts through the blocks of a fixed exterior]
+\label{prop:blocks305}
+Fix two disjoint induced terminal arms with no adjacency between
+the arms except a possible edge between their inner tips $u,v$.
+Delete the closed neighbourhood of every retained vertex other
+than $u,v$, then restore both tips. Write $H$ for the induced
+graph on these available vertices. If $u,v$ are disconnected in
+$H$, there is no bridge. Otherwise let $B_1,\ldots,B_t$ be the
+ordered blocks between them in the block--cut tree of their
+component, treating a cut edge as a block. In each block take
+its two ports to be the entry and exit vertices on this route.
+For the first and last blocks these include $u$ and $v$,
+respectively. Define $F_i(z)$ to count induced paths between the
+two ports within $B_i$, with weight $z^r$ for an $r$-edge path.
+Then the corresponding polynomial for bridges between the two
+fixed arms is
+\[
+ F(z)=\prod_{i=1}^{t}F_i(z).
+\]
+The coefficients count paths between the given labelled vertices.
+\end{proposition}
+\begin{proof}
+Every induced $u$--$v$ path in $H$ extends the terminal arms,
+since only their tips can meet a new edge. Conversely every
+bridge must be such a path. A simple path from $u$ to $v$
+cannot enter an off-route block and return without repeating
+its attachment vertex. It therefore passes through the route
+blocks in order. Consecutive blocks share only their separating
+vertex, and an edge connecting distinct block interiors would
+prevent this separation. Joining a choice of induced paths in
+the route blocks consequently creates neither a chord nor a
+repeated vertex. The choices are independent and their edge
+lengths add.
+\end{proof}
+
+If a block has $E$ even vertices and $O$ odd vertices,
+opposite-colour ports give an upper bound $2\min(E,O)-1$ on
+the local length. Two even ports give $2\min(E-1,O)$, and two
+odd ports give $2\min(E,O-1)$. These bounds follow by alternating
+the colours and may be added along the route. The fixed-exterior
+maximum itself is the sum of the actual block maxima.
+If the shortest local lengths are $d_i$, the shortest bridge has
+length $d=\sum_i d_i$. Its count is the product of the local
+shortest-path counts. A bridge of length $d+2$ uses two extra
+edges in exactly one block, since all local lengths have the
+parity of the distance between its ports. Writing $a_i$ and
+$b_i$ for the counts at lengths $d_i$ and $d_i+2$, respectively,
+the total number of such bridges is
+\[
+ \sum_{i=1}^{t} b_i\prod_{j\ne i}a_j.
+\]
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/305-rebuilding-the-middle/translated/Blocks.cs}{Block decomposition and parity bounds}.
+
+With a single 190-edge donor fixed in its original coordinates,
+one can remove $h$ consecutive edges and seek a bridge of $h+2$
+edges between the same tips. For $1\le h\le32$, all 5,818,528
+cuts across the 1,042 donors were exhausted without reaching 192.
+For the eleven eight-dimensional donors, none of the 22,308 cuts
+with $1\le h\le24$ reaches 98. As positive controls, shortening
+a four-edge interval to two edges in a known 98-edge and a known
+191-edge snake allows each original length to be recovered at the
+same cut. Independent enumeration in $Q_8$ and $Q_9$ agrees with
+Proposition~\ref{prop:near-geodesic305} at distances 2 through 5.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/305-rebuilding-the-middle/fixed}{Fixed-exterior replacements and positive controls}.
+
+\begin{theorem}[Two donor pieces in a 182-edge middle]
+\label{thm:core182305}
+Take the 1,042 archived 190-edge snakes and the 131 archived
+191-edge snakes in $Q_9$. A 192-edge snake cannot contain a
+182-edge interval made of two nonempty consecutive donor pieces
+if at least one piece contains an endpoint of its source donor.
+Either endpoint of that piece may be the join. Each piece may
+come from a different donor in an independent cube isometry.
+\end{theorem}
+\begin{proof}
+Orient the interval with the piece containing a donor endpoint
+first. Its length ranges from 1 to 181. At each cut, root both
+pieces at the join and enumerate the relative coordinate
+permutations. Translation is fixed by the common root. Reject
+intersections away from the root and every extra adjacency.
+For each induced 182-edge interval, grow arbitrary terminal
+extensions towards 192, in all distributions of the ten further
+edges. Growing the left extension first and then the right
+covers all choices, since removing either extension from a snake
+leaves an induced path.
+
+Over the 181 cuts, there are 5,348,875,388 pairs of rooted
+shapes, 1,407,153 induced placements and 15,923,150 visits in
+the terminal-extension search. No placement reaches 192.
+At every cut, the only 190- and 191-edge extensions up to
+isometry and reversal are exactly the 1,042 and 131 input shapes.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/305-rebuilding-the-middle/construct}{Splits, placements and terminal-extension records}.
+\end{proof}
+
+Consequently the largest possible length of any such two-piece
+interval inside a 192-edge snake is at most 181. Indeed, the
+piece containing a donor endpoint has at most 159 edges by the
+single-segment bound. If the combined length exceeds 182, shorten
+only the far end of the other piece until the length is 182.
+Both pieces are still nonempty and the donor endpoint is retained,
+contradicting Theorem~\ref{thm:core182305}.
+In particular, in a three-piece construction of a 192-edge snake,
+if the middle piece contains a donor endpoint, both outer pieces
+have at least 11 edges. Omitting either outer piece leaves an
+interval of the type just bounded, of length at most 181.
+
+The condition on the source endpoint still allows a construction
+in $Q_8$. Among the eight 96-edge donors outside Carlson's
+98-edge snake, a 79-edge terminal piece and an 18-edge arbitrary
+piece admit one induced placement in 13,216 rooted pairs. One
+free endpoint step recovers the 98-edge snake.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

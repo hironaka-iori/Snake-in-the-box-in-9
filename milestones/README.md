@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| Can two archived ends be joined by three or four freely chosen edges? | [305. Rebuilding the middle](305-rebuilding-the-middle/README.md) |
 | How many windows must be missing, and how much must change between independently inherited ends? | [304. Missing windows and free interior bridges](304-missing-windows/README.md) |
 | What must change even in a 150-edge middle with both tails free? | [303. Unrestricted regrowth at both ends](303-regrowing-local-arms/README.md) |
 | How do suboptimal eight-dimensional donors recover 98, and which 14-edge segment must change in nine dimensions? | [302. Local transition words](302-local-arm-words/README.md) |

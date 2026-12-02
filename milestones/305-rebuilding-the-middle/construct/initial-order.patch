@@ -1,0 +1,22 @@
+--- Regrow.cs
++++ Regrow.cs
+@@ -73,7 +73,6 @@
+         // Forget old work when the cache fills. A repeated examination has
+         // no effect on membership or on the distinct high-path counts.
+         if(doneCores.Count>=48000){doneCores.Clear();++resets;}
+-        if(leftLength<rightLength)Array.Reverse(q);
+         coreLo=limit-target;coreHi=coreLo+target;
+         Array.Copy(q,0,sites,coreLo,q.Length);
+         foreach(int v in q)Occupy(v,true);
+@@ -97,10 +96,7 @@
+             using(words=new StreamWriter(dest+".paths")) {
+                 foreach(string s in right){
+                     Arm b=new Arm(s);
+-                    foreach(Arm a in left){
+-                        if(leftLength<rightLength)Join(b,a);else Join(a,b);
+-                        if(winner)break;
+-                    }
++                    foreach(Arm a in left){Join(a,b);if(winner)break;}
+                     if(winner)break;
+                 }
+             }

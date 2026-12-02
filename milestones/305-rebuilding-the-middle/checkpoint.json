@@ -1,0 +1,51 @@
+{
+  "round": 305,
+  "date": "2026-12-02",
+  "start_utc": "2026-12-02T06:53:19Z",
+  "goal": "construct an induced path of at least 192 edges in Q9",
+  "bounds": {
+    "witness": 191,
+    "contributor_upper": 230,
+    "independent_full_rebuild": "pending",
+    "upper_revision": "3f1316a16c2950387cfbe82376d0d29cfe14cafb"
+  },
+  "q9_192_witness": null,
+  "finite_results": {
+    "longest_191_donor_terminal_runs": {
+      "sum_upper_bound": 187,
+      "minimum_free_gap": 5,
+      "exact_widths_this_round": [
+        3,
+        4
+      ],
+      "evidence": [
+        "bridges/width-3.json",
+        "bridges/width-4.json"
+      ]
+    },
+    "all_donors_two_piece_interval_with_either_source_terminal": {
+      "maximum_needed_exclusion": 182,
+      "proved_interval_upper_bound_in_192": 181,
+      "complete_positive_cuts": 181,
+      "rooted_pairs": 5348875388,
+      "induced_placements": 1407153,
+      "free_growth_visits": 15923150,
+      "evidence": "construct/conclusions.json"
+    },
+    "original_tip_single_gain_of_two_from_190": {
+      "excluded_removed_widths": [
+        1,
+        32
+      ],
+      "donors": 1042,
+      "cuts": 5818528,
+      "unresolved": 0,
+      "evidence": [
+        "fixed/q9-all-1-16-100000.json",
+        "fixed/q9-all-17-32-100000.json"
+      ]
+    }
+  },
+  "eight_dimensional_construction": "construct/outside8-terminal-97.json",
+  "next": "rebuild the middle from interior segments of the full 190/191 archive and regrow both ends"
+}

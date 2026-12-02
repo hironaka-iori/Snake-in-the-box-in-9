@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 304, 2 December 2026}
+\date{Research state after round 305, 2 December 2026}
 \begin{document}
 \maketitle
 
@@ -2335,6 +2335,55 @@ are 35 and 17 edges. Retaining only two such terminal segments
 therefore leaves a minimum interior gap of 46 edges.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/304-missing-windows/three}{Bridge constructions and donor matches}.
 
+\section{What a third piece must supply}
+
+Take the longest initial and final segments of a proposed path that
+occur in the donor archive. If two donor pieces cannot cover the
+path, these terminal runs leave an interval of positive length.
+Exactly three pieces suffice if and only if this interval occurs
+in a donor. Indeed, any three-piece construction loses its first
+and last pieces when the maximal terminal runs are removed.
+What remains belongs to the middle piece. Conversely, either
+maximal terminal run can be attached to the matching middle in
+the target's actual coordinates.
+
+For Carlson's 98-edge snake in eight dimensions, the longest
+terminal runs from the eight outside donors cover 35 and 17 edges.
+The remaining 46 edges are donor 901's segment between vertex
+positions 34 and 80. The same 98-edge snake therefore has both
+the $18+79+1$ construction above and a $35+46+17$ decomposition.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/304-missing-windows/three/q8-98-construction.json}{Vertex sequence and donor placements}.
+
+In nine dimensions, let $p$ and $s$ be the longest inherited
+initial and final runs of a hypothetical 192-edge snake. The
+complete searches with three and four unrestricted bridge edges
+exclude every cut, even if the two terminal runs use different
+191-edge donors. Thus $p+s\le187$. At least five intervening
+edges remain to be rebuilt. There is a missing segment ending
+at the first of these edges and another beginning at the last.
+Each can be chosen so that deleting a single edge from either
+end makes it occur in a donor. At least three edges separate
+these two missing segments.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/305-rebuilding-the-middle/bridges}{All placements for bridges of three and four edges}.
+
+One can also place the borrowed pieces together and build both
+outer ends afresh. Suppose a 192-edge snake contains a 182-edge
+interval formed from two pieces of archived 190- or 191-edge
+donors. If either piece contains an endpoint of its donor, this
+construction is impossible. The complete search covered all 181
+splits and allowed the ten remaining edges to be divided between
+the two ends in every way. At every split it recovered all 1,173
+archived 190- and 191-edge shapes. This also rules out every
+longer interval of the same kind. The piece containing a donor
+endpoint has at most 159 edges, so the far end of the other piece
+can be cut back to leave exactly 182. If a proposed construction
+uses three pieces and its middle one contains a donor endpoint,
+the two outer pieces must therefore have at least 11 edges each.
+In eight dimensions the same
+method joins 79 and 18 edges from two of the eight outside
+96-edge donors, then adds one edge to reach Carlson's 98.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/305-rebuilding-the-middle/construct}{Two-piece middle constructions and endpoint extensions}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -2357,7 +2406,7 @@ The written-source review of both manuscripts includes
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 304.
+in the companion manuscript and milestones through round 305.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in
