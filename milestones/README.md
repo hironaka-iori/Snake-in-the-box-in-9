@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| What must change even in a 150-edge middle with both tails free? | [303. Unrestricted regrowth at both ends](303-regrowing-local-arms/README.md) |
 | How do suboptimal eight-dimensional donors recover 98, and which 14-edge segment must change in nine dimensions? | [302. Local transition words](302-local-arm-words/README.md) |
 | What can two independently positioned archived arms achieve at an arbitrary cut? | [301. Arbitrary-cut joins](301-arbitrary-cut-arms/README.md) |
 | Which 188-edge segments force a coil or exclude a longer snake, even after reordering one parity class? | [300. Reconstruction from 188 edges](300-recutting-188/README.md) |
