@@ -1,4 +1,5 @@
 """Compare both manuscripts with the last reviewed copies and resolve their evidence links."""
+from argparse import ArgumentParser
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 import json
@@ -36,7 +37,10 @@ def read_sources():
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser()
+    parser.add_argument("--output", type=Path, default=HERE / "source-coverage.json")
+    destination = parser.parse_args().output
     records = read_sources()
-    (HERE / "source-coverage.json").write_text(json.dumps(records, indent=2) + "\n", encoding="utf8", newline="\n")
+    destination.write_text(json.dumps(records, indent=2) + "\n", encoding="utf8", newline="\n")
     for name, row in records.items():
         print(name, row["unchanged_lines"], row["added_or_replaced_lines"], row["reviewed_lines"])

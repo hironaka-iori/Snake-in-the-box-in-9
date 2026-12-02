@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 300, 2 December 2026}
+\date{Research state after round 304, 2 December 2026}
 \begin{document}
 \maketitle
 
@@ -2240,6 +2240,101 @@ must be one of just 33 shapes. Each has an archived 14-edge prefix
 and suffix. The list gives both donor locations for every shape.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/300-recutting-188/arms/departures-15.json}{The 33 possible local departures}.
 
+\section{Joining two archived pieces at any position}
+\label{sec:all-cuts301-short}
+\textbf{Joining two segments of archived 191-edge snakes end to end
+in \(Q_9\) gives at most 191 edges, wherever the joining vertex
+is placed.} Each piece may come from a different donor. Each may
+be moved, reversed and have its coordinates permuted independently.
+
+A 192-edge path can share at most 153 consecutive edges with any
+archived 191-edge snake, so its shorter piece would need at least
+39 edges. For every split from \(39+153\) through \(96+96\),
+the calculation placed the two pieces at a common vertex and
+checked whether their remaining vertices could avoid coincidences
+and extra adjacencies. All 746,872,317 pairs of rooted shapes
+were excluded. At 191 edges the construction yields precisely the
+131 archived shapes. In particular, if the longest initial and final
+pieces of a 192-edge snake that match any archived donor have
+lengths \(p\) and \(s\), then \(p+s\leq191\). By comparison, the eleven 96-edge donors in \(Q_8\)
+supply a 98-edge construction for each split from \(2+96\) to
+\(49+49\). Removing donors 15, 16 and 17 eliminates every such
+construction. The eight remaining donors still give two distinct
+97-edge snakes, and a free extension of one endpoint recovers
+Carlson's optimum. Since the added edge is itself a donor segment,
+exactly three pieces from the eight donors suffice. One construction
+takes all three from donor 901, with respective lengths 18, 79 and 1.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/301-arbitrary-cut-arms}{Nine-dimensional census and eight-dimensional witnesses}.
+
+\section{Recognition from 14 edges and a comparison with eight dimensions}
+\textbf{Every 192-edge snake in \(Q_9\) must have a 14-edge segment
+absent from every archived 191-edge snake.} Allowing different
+donors and coordinate permutations at each position gives exactly
+351 known shapes at 190 edges and all 131 archived shapes at 191.
+None reaches 192. If the shorter 13-edge segments still occur,
+there are just 84 possibilities for a missing 14-edge segment.
+Of these, 22 already occur in archived 190-edge snakes.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/302-local-arm-words/q9-k14.json}{Complete local enumeration}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/302-local-arm-words/departures-14.json}{The 84 segments}.
+
+The eight-dimensional comparison shows how several shorter donors
+can supply an optimum. Remove the three 96-edge windows of
+Carlson's 98-edge snake from the eleven donors. Two of the other
+eight, donors 99 and 901, together supply every 17-edge segment
+of the optimum. Just one of its 18-edge segments is missing from
+all eight. Exhaustively rebuilding paths from the eight donors'
+17-edge segments reaches 98, whereas using their 18-edge segments
+reaches exactly 97.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/302-local-arm-words/q8-comparison-outside.json}{Eight-dimensional comparison}.
+
+\section{Rebuilding both ends of a shorter interval}
+A 150-edge segment can come from several donors. Require only that
+each of its consecutive 15-edge segments occur in an archived
+191-edge snake. There are 376,094 possible middle shapes.
+Extending both ends in the full cube, with no donor condition
+on either end, gives exactly the 131 archived shapes at 191
+edges and none at 192. Thus \emph{every} 150-edge interval
+of a longer snake has to include a new 15-edge segment. In the
+central 150-edge interval of a 192-edge snake, this forces 22
+consecutive missing 36-edge windows.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/303-regrowing-local-arms/k15-middle150-left192-budget1300000000.json}{Complete middle and endpoint enumeration}.
+
+Consequently a 192-edge snake can share at most 149 consecutive
+edges with any of the 131 archived 191-edge snakes, even after
+translation, coordinate permutation and reversal.
+
+\section{How often a longer snake must depart from the archive}
+A 192-edge snake has 169 windows of length 24. At least 15 of
+these windows must be absent from every archived 191-edge snake.
+Of its 163 windows of length 30, at least 23 must be absent.
+At least 35 of the 153 windows of length 40 must also be absent.
+The calculation allowed the missing windows to overlap and
+counted their starting positions. It placed the first archived
+window, enumerated both ends, and followed how the remaining
+allowance changed. The only 191-edge shapes within any of these
+allowances were the 131 archived shapes, and none reached 192.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/304-missing-windows}{Enumeration by number of missing positions}.
+
+These counts also restrict longer segments. Every 150-edge
+interval already contains a missing 40-edge window.
+Combining those interval restrictions with the count of 35 shows
+that at least 43 of the 145 windows of length 48 must be absent.
+At least 43 positions are missing at each length from 48 through
+150.
+Several positions may have the same shape. In the eight-cube,
+permitting just one missing 18-edge window relative to the eight
+shorter donors outside the Carlson windows recovers the 98-edge
+optimum.
+
+Allowing one or two free edges between two archived ends still excludes 192
+in \(Q_9\). Thus at least three edges must lie between the
+longest archived initial and final segments of a 192-edge path.
+For Carlson's identified 98-edge path, the longest
+initial and final segments supplied by the eight outside donors
+are 35 and 17 edges. Retaining only two such terminal segments
+therefore leaves a minimum interior gap of 46 edges.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/304-missing-windows/three}{Bridge constructions and donor matches}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -2257,11 +2352,12 @@ a universal 197-edge exclusion. Constructions can change several
 separated pieces of the coil, permitting both parity classes and the
 path order to change. The unrestricted 192-edge question remains open.
 The universal seven-erasure proof still awaits Lean verification.
-The written-source review through Round 293 covers both manuscripts.
+The written-source review of both manuscripts includes
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/302-local-arm-words/review}{line coverage and links to the finite decisions}.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 300.
+in the companion manuscript and milestones through round 304.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

@@ -8,6 +8,8 @@ The short explanation compares 96- and 98-edge parents. The full paper gives the
 
 ## Which short segment must change to reach 192?
 
+Every 150-edge interval in a hypothetical 192-edge snake must contain a 15-edge segment absent from all 131 archived 191-edge donors. At least **43 of its 145 consecutive 48-edge segments** must also be absent. Its longest initial and final runs from those donors leave at least three intervening edges. Each terminal run can come from a different donor, in any orientation or placement. In eight dimensions, a single suboptimal 96-edge donor supplies pieces of lengths 18, 79 and 1 that reconstruct a 98-edge snake. [Verified 98-edge construction](milestones/304-missing-windows/three/q8-98-construction.json) · [150-edge middle theorem](milestones/303-regrowing-local-arms/README.md) · [Round 304 counts and bridges](milestones/304-missing-windows/README.md)
+
 Any 192-edge snake must contain a 15-edge segment absent from all 131 archived 191-edge snakes, even up to reversal and cube symmetry. If every 14-edge segment still occurs, at least one 15-edge segment must be one of 33 explicitly listed shapes. [Round 300 result and reconstruction proof](milestones/300-recutting-188/README.md) · [The 33 shapes](milestones/300-recutting-188/arms/departures-15.json)
 
 ## Recognising the archive by a single coordinate split

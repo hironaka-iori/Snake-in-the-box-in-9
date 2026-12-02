@@ -340,3 +340,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 301 | [Joining two archived segments at an arbitrary vertex](301-arbitrary-cut-arms/README.md) |
 | 302 | [Reconstructing long snakes from short local transition words](302-local-arm-words/README.md) |
 | 303 | [Rebuilding both ends around a locally reconstructed 150-edge middle](303-regrowing-local-arms/README.md) |
+| 304 | [Counting missing transition windows and rebuilding the intervening edges](304-missing-windows/README.md) |

@@ -98,6 +98,7 @@ def main():
     p.add_argument("--seed-edges",type=int)
     p.add_argument("--seed-file",type=Path)
     p.add_argument("--order-seed",type=int,default=0)
+    p.add_argument("--output",type=Path,default=HERE)
     a=p.parse_args()
     assert 2<=a.k<=191 and a.k<=a.record<=a.target<=192 and a.nodes>=0 and a.per_root>=0
     raw=BANK.read_bytes();donors=[r["vertex_sequence"] for r in json.loads(raw)]
@@ -211,11 +212,12 @@ def main():
         label=str(a.seed_edges) if a.seed_edges is not None else 'custom'
         suffix+=f'-seed{label}-{a.order_seed}'
         if a.seed_file:suffix+='-'+result['seed_file_sha256'][:10]
-    out=HERE/f"stitched-{a.k}-{a.start}-{stop}-{a.target}-{a.record}-{a.nodes}-{a.per_root}{suffix}.json"
+    out=a.output/f"stitched-{a.k}-{a.start}-{stop}-{a.target}-{a.record}-{a.nodes}-{a.per_root}{suffix}.json"
     atomic(out,result)
     for r in paths.values():
         if r["edges"]>=192:
-            atomic(ROUND/"longer-snake.json",dict(method="overlapping donor windows",source=out.name,**r))
+            dest=ROUND if a.output==HERE else a.output
+            atomic(dest/"longer-snake.json",dict(method="overlapping donor windows",source=out.name,**r))
     print(out.name,"roots",complete,"/",len(starts),"visits",visits,"max",max(hist),
           "shapes",result["shapes_by_length"],"archived 191 recovered",result["archived_191_recovered"],flush=True)
 
