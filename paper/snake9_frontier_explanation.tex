@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 307, 2 December 2026}
+\date{Research state after round 308, 3 December 2026}
 \begin{document}
 \maketitle
 
@@ -2571,6 +2571,109 @@ Rebuilding every 158-edge interval of these donors with four
 coordinates free and both ends free has maximum 191.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/four}{Paths and comparisons}.
 
+\section{What happens when a forest occupies half the cube?}
+Allow several disjoint paths, with no extra edges between or within
+them. This is called an induced linear forest, or snakepit. For
+every $n\ge5$, such a forest can occupy at most half of $Q_n$.
+At exactly half occupancy there are just six shapes, up to cube
+symmetry, in every dimension $n\ge5$.
+
+In the five-cube, the six shapes occupy sixteen vertices. They have
+respectively $4,6,4,8,8,16$ components. Each leaves some coordinate
+unused by every edge. In that direction every selected vertex
+is paired with an unselected one. To pass to higher dimensions,
+place copies of the chosen shape and its complement alternately
+in the five-dimensional faces. The two never touch across faces,
+and their component lengths agree.
+
+Why must every maximum-order forest arise this way? Each of its
+four-dimensional faces must contain exactly eight vertices, since
+eight is the local capacity. Hence every five-dimensional face
+contains sixteen. Reverse the signs marking selected and unselected
+vertices at every odd vertex of the whole cube. An edge-free
+coordinate now leaves this sign unchanged. If five coordinates
+were essential anywhere in this sign function, some five-face
+would have five essential coordinates: start with a one-coordinate
+table that changes, then free one more coordinate at the first
+place where the current table changes. The six five-dimensional
+shapes all have an unused direction, which rules this out.
+
+The most edges possible at half occupancy are consequently
+$3\cdot2^{n-3}$, in at least $2^{n-3}$ components. In $Q_9$ the
+sharp value is 192 edges on 256 vertices in 64 disjoint paths.
+The question of a \emph{single} 192-edge path requires connecting
+193 vertices. The paper gives explicit representatives of all six
+forests and the exact counts in every dimension.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/theory}{Six representatives and independent enumerations}.
+
+At one vertex below half occupancy there is still rigidity. In
+dimensions $n\ge6$, every such forest has exactly one missing
+vertex whose addition produces a half-occupied forest. In each
+coordinate, exactly one of the two facets is one vertex short.
+These choices give the missing vertex; the full proof shows that
+it is vacant and its addition preserves the paths.
+The threshold is sharp. In dimension five, 24,480 of the
+52,832 forests of order fifteen admit no completion.
+
+For $Q_9$ this determines the exact maximum edge counts at five
+successive component counts:
+\[
+\begin{array}{c|rrrrr}
+\text{components}&62&63&64&65&66\\ \hline
+\text{maximum edges}&192&192&192&190&188
+\end{array}
+\]
+The longest connected piece of any half-occupied forest has only
+seven vertices. A single path of 193 vertices must use at least
+24 vertices outside any one of these forests, since $t$ outside
+vertices leave at most $t+1$ inside runs of at most seven vertices.
+One five-dimensional pattern consists of two seven-vertex paths
+and two isolated vertices. It occurs in none of the 131 archived
+records, but a checked 165-edge snake contains it. Fixing this
+pattern therefore supplies a starting point outside the record
+family.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/theory/profiles/missing}{165-edge construction}.
+The shortest snake visiting this entire face pattern has exactly
+25 edges in $Q_9$. The four components supply twelve edges. The
+other thirteen edges connect them outside the face; the minimum
+follows by comparing all 96 orders and orientations with the
+exact connector costs.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/face-route}{A shortest realisation}.
+
+\section{Extending two rebuilt arms}
+In eight dimensions, two 96-edge donors yield a 98-edge snake
+after one change in each arm. Take 18 steps from one donor and 79
+from another, with their inner endpoints meeting. Replace the first
+step of the short arm and the last step of the long arm. One further
+step at the outer end completes the 98-edge snake. Neither rebuilt
+arm occurs unchanged in the original eight donors, even after
+renaming the coordinates or reversing the paths.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/splice}{Both changed arms and the complete path}.
+
+For 133 nine-dimensional donors, the analogous construction has a
+sharp limitation. Take terminal portions of any two of these donors,
+from the same donor if desired. On each portion separately, translate
+a consecutive block of vertices or interchange two coordinates beyond
+a pivot. Across every split of 192 between the two arms, there is no
+chordless join of that length. The covered searches recovered all
+131 archived 191-edge records.
+
+In nine dimensions a projected interval of 150 edges already
+restricts what a 191-edge donor can produce. Keep only five
+coordinates of such an interval and rebuild the other four and
+both outer arms freely. Every resulting path with at least
+190 edges is one of the 1,173 archived paths. The exhaustive
+search covers every starting position, every choice of four
+omitted coordinates and all 131 archived record shapes.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/arms}{Enumeration of the 150-edge projections}.
+
+The minimum number of positional disagreements also rises to four.
+Delete any one transition of a 192-edge snake and align the
+remaining 191 entries with any archived record. An exhaustive
+search ruled out agreement after changing at most three entries,
+wherever they occur and whichever coordinates they use.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/edits}{Insertion positions and substitutions}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -2593,7 +2696,7 @@ The written-source review of both manuscripts includes
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 307.
+in the companion manuscript and milestones through round 308.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

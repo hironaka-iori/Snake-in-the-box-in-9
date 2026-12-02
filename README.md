@@ -6,6 +6,10 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+## What can occupy half of a hypercube?
+
+In every dimension $n\ge5$ there are exactly **six shapes**, up to cube symmetry, of induced linear forests occupying half the vertices. In the nine-cube the sharp maximum at 256 vertices is 192 edges in 64 components. Every induced linear forest on 255 vertices extends to a unique one on 256. This gives exact optima for specified component counts and a separate restriction on single paths: a 192-edge snake cannot share any 150-edge interval with any of the 131 archived 191-edge snakes after projection onto five coordinates. [Round 308 proofs and constructions](milestones/308-rebuilding-two-arms/README.md)
+
 ## How different must a 192-edge snake be?
 
 Delete any single step from a hypothetical 192-edge snake and compare the remaining 191 steps with any of the 131 archived 191-edge snakes, allowing reversal and renaming of axes. **At least three aligned steps must differ, and their unequal pairs must involve at least five distinct axes.** All 19,014,912 projected insertion cases were resolved. A separate theorem characterises exactly which prescribed adjacencies can be realised inside a four-dimensional coordinate fibre. [Round 307 theorems, proof and constructions](milestones/307-escaping-the-projection-family/README.md)

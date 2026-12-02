@@ -1,0 +1,32 @@
+# Reconstructing long arms of the 131 archived records
+
+Each donor is a 191-edge induced path in the nine-cube. Fix the *projected* transition sequence of either a terminal or an interior donor interval: any four coordinates may be omitted. Enumerate every induced four-coordinate lift up to cube isometry. Grow both tips freely, using any of the nine coordinates. Each output of 190 edges or more is compared with the established catalogue of 1,173 shapes of lengths 190 and 191. Every saved new shape is verified from the literal vertices, as is its claimed retained projection. [Enumerator](arms.py)
+
+## An upper bound for exterior growth
+
+Fix a current path $P$ of at least one edge and put $Z=\{v\notin P:N(v)\cap P=\varnothing\}$. If an extension from tip $t$ begins with $w$, then $N(w)\cap P=\{t\}$. Each vertex from the second step onwards belongs to one component of $Q_n[Z]$ adjacent to $w$. In that component let $a$ be the number of vertices with the parity of $t$ and $b$ the number with opposite parity. The second new vertex has the parity of $t$, and the colours alternate. Therefore the extension uses at most $1+\min(2a,2b+1)$ edges. Take the maximum over admissible first steps and their adjacent components, allowing a single edge when no component is available. With no first step the maximum is zero. For a two-ended extension the sum of the two one-ended bounds remains an upper bound, since erasing one tail leaves the other tail admissible. The search applies this bound at regular depths and prunes only when the requested reporting length cannot be reached. [Exterior bound](Exterior.cs)
+
+## Terminal 150-edge arms
+
+Across 131 donors, both terminal arms and all $\binom{9}{4}=126$ choices of private axes, the search covers $131 \times 2 \times 126=33,012$ charts. The maximum is exactly 191, since every donor itself is an admissible completion. Neither end has a bound on its share of the free growth, except the target total of 192 edges. The initial six non-overlapping batches used 100,000 constraint states per chart. One chart in the first donor hit this limit. A separate exhaustive repeat of both arms and all 126 masks for that donor closed it at 3,000,000 states per chart. Across all completed cases, all constructed 190- and 191-edge shapes belong to the existing archive. [First batch](records-150-0-24-step41-cap100000.json) · [Completion of donor zero](records-150-0-1-step41-cap3000000.json)
+
+In eight dimensions, the same procedure reconstructs Carlson's 98-edge snake from 96-edge donor 15, retaining only 65 projected edges. There were 83 successful applications of the bound in the run. [Eight-dimensional control](q8-65-0-1-step31-cap50000.json)
+
+## Interior intervals
+
+Retain 145 edges at source offsets divisible by six. Every interval of 150 edges in a donor contains such a 145-edge interval, since its first six starting positions include a multiple of six. The 131-donor grid contains 132,048 charts. Across the nine batches it produced 70,780 distinct charts after local caching, 236,206 lifts, and 443,039,945 exterior states. Its 21 initially capped charts reduce to 12 distinct projected words up to renaming and reversal. [Representatives of the capped charts](capped-grid.json) · [Extraction and normalisation](residual.py)
+
+
+All 12 remaining projections are exhausted. The replay yields 56 lifts, 8,481,298 constraint states and 231,394 exterior states, with zero capped cases. No shape of length 190 or 191 outside the existing archive was found, and there was no 192-edge path. Combining this replay with the grid census proves the following result.
+
+**Projected interval theorem for the nine-dimensional archive.** Suppose an induced path has a 150-edge interval whose projection onto five coordinates agrees, up to cube isometry and reversal, with a 150-edge interval in any of the 131 archived 191-edge snakes. Then the path has at most 191 edges. If it has 190 or 191 edges, its shape belongs to the existing archive. The length bound is attained by each donor itself.
+
+The grid covers all 42 starting positions of an interval of 150 edges in each donor. Thus the statement includes 693,252 donor, start and coordinate-mask choices at the stated length. The two tails are unrestricted. Any longer path containing one of these traces would have a 192-edge subpath containing it as well, which the census excludes. The replay sharpens the original binary constraints by intersecting each allowed Hamming-distance relation with the composition of the relations through every third label variable until stable. Each genuine labelling obeys every such intersection. [Replay of all twelve exceptional charts](records-145-0-12-step1-cap10000000-capped-grid-mask15-closed.json) · [Distance-relation closure](Closure.cs)
+
+## Substituting a transition before redrawing the arm
+
+Changing the transition at position $k$ translates all later vertices by the sum of the old and new unit directions. Within the prefix and the suffix, distances are preserved. The new arm is induced precisely when the only contact of distance zero or one across the cut is the prescribed joining edge. The search checks that condition and removes shapes already present as a literal interval of an archived record. Redrawing four coordinates on any resulting arm allows the two coordinates of the substitution to lie outside the four subsequently redrawn.
+
+For 150-edge terminal arms, imposing 15 unchanged steps on both sides of the changed transition yields zero new induced shapes beyond the 1,674 literal 150-edge interval shapes of the 131 archived donors. Requiring one unchanged step on each side yields 118 new shapes. At length 140 with four unchanged steps on each side, the corresponding count is 37. At length 125 with eight unchanged steps on each side it is 53. The 125-edge bank was generated without a subsequent regrowth search.
+
+Redrawing each 150- and 140-edge new shape and regrowing both tips covered 19,530 charts. The searches reached, respectively, 107 and 60 distinct archived 191-edge shapes. There was no new 190- or 191-edge shape and no 192-edge path in the explored branches. Three 150-edge charts and one 140-edge chart hit their constraint limit. [Substitution enumeration](mutate.py) · [150-edge regrowth](records-150-0-118-step1-cap75000-mutated-150-flank1.json) · [140-edge regrowth](records-140-0-37-step1-cap75000-mutated-140-flank4.json)

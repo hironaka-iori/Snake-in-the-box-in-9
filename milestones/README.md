@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| Which forests occupy half a cube, and how can two rebuilt arms reach a longer snake? | [308. Six extremal forests, unique completion and two-arm reconstruction](308-rebuilding-two-arms/README.md) |
 | How many axes must change to reach 192, and how much of an archived arm can survive a rebuild? | [307. Sharp escape lengths and four-coordinate reconstruction](307-escaping-the-projection-family/README.md) |
 | Can six coordinates of one interval recognise a long snake, and can any two archived pieces beat 191? | [306. Reconstructing a snake from six coordinates](306-joining-interior-segments/README.md) |
 | Can two archived ends be joined by three or four freely chosen edges? | [305. Rebuilding the middle](305-rebuilding-the-middle/README.md) |

@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 307, 2 December 2026}
+\date{Research state after round 308, 3 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -48,6 +48,16 @@ a completed contributor theorem give $191\le a(9)\le230$. The upper
 bound uses certified local exclusions and seven-centre share bounds.
 The saved final assembly passed its standard-axiom audit. A complete
 independent rebuild remains pending~\cite{bound230archive}.
+
+For every $n\ge5$ we classify the induced linear forests occupying
+exactly half of $Q_n$. There are six isometry classes, all alternating
+products of five-dimensional examples. Their sharp maximum edge count
+is $3\cdot2^{n-3}$, attained with $2^{n-3}$ components. This determines
+all equality cases of the half-cube bound for snakepits. In dimensions
+at least six, every forest one vertex below half occupancy has a
+unique completion. Together these results determine the exact
+maximum edge count at eighteen component counts in every dimension
+at least seven.
 
 The upper-bound analysis combines an exact coordinate-square census,
 local count and empty-square share inequalities, and finite potentials.
@@ -154,7 +164,7 @@ visits over a single projected vertex can be realised. At rank two, its
 labelled realisation is unique up to a parity-preserving cube isometry.
 Relative to every archived 191-edge transition word, deleting any one
 transition of a prospective 192-edge snake still leaves disagreements
-involving at least five distinct coordinates and at least three positions.
+involving at least five distinct coordinates and at least four positions.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -14458,6 +14468,457 @@ Two further 189-edge paths have corresponding maxima of 137 and
 set of constructible paths at every retained length from 138
 through 151.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/four}{Constructions and direct interval comparisons}.
+
+\subsection{Six classes of maximum-order induced linear forests}
+
+An induced linear forest, or \emph{snakepit}, is an induced disjoint
+union of paths, allowing isolated vertices. Write $L(n,k)$ for the
+maximum number of its edges when it has exactly $k$ components.
+Orland et al.\ define this quantity and the alternating product
+construction, and deduce $L(n,k)+k\le2^{n-1}$ for $n\ge5$ from
+Huang's sensitivity theorem.
+\href{https://arxiv.org/html/2607.15270v3#S3}{Product construction}.
+\href{https://arxiv.org/html/2607.15270v3#A4.SS1}{Half-cube bound and small values}.
+\href{https://arxiv.org/abs/1907.00847}{Huang's theorem}.
+We determine every equality case. The four-face capacity in
+Proposition~\ref{prop:capacity307} also gives the vertex bound
+directly, by partitioning the cube into four-dimensional faces.
+
+\begin{lemma}[The saturated five-cube]\label{lem:saturated-five308}
+The 16-vertex induced linear forests of $Q_5$ have the following six
+isometry classes. The last column gives their edge counts in the
+five coordinate directions, in increasing order.
+\[
+\begin{array}{rrl}
+\text{labelled sets}&\text{components}&\text{edge counts}\\ \hline
+960&4&(0,2,2,4,4)\\
+480&6&(0,0,2,2,6)\\
+240&4&(0,0,4,4,4)\\
+80&8&(0,0,0,4,4)\\
+10&8&(0,0,0,0,8)\\
+2&16&(0,0,0,0,0)
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Split the cube into two four-dimensional facets. The first calculation
+fixes one of the 102 isometry classes of induced linear forests in
+the first facet and tries all 14,911 labelled possibilities in the
+second. The shared four-bit labels are precisely the crossing edges.
+They must avoid existing degree-two vertices. After contracting
+each local component, the crossing edges must form a forest,
+including the exclusion of parallel pairs. These two conditions
+are sufficient. Weighting the first facet by its orbit size gives
+64,233,113 labelled forests of all orders including zero.
+
+The second calculation examines the induced graph directly with all
+32 vertices in fixed coordinates. For 15 or 16 vertices the two
+facets must have sizes seven or eight by
+Proposition~\ref{prop:capacity307}. It examines every ordered pair
+of such local forests with the required total size, checks degrees
+and checks each component for a cycle. There are 52,832 labelled
+forests of order 15 and 1,772 of order 16. Every count agrees with
+the first calculation, including counts by crossings and components.
+Taking the orbits of the 1,772 explicit sets under coordinate
+permutations and translations gives the table. Distinct rows have
+distinct direction counts.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/theory}{Representatives, enumerations and receipts}.
+\end{proof}
+
+\begin{theorem}[Classification at half occupancy]\label{thm:saturation308}
+For $n\ge5$ there are exactly six cube-isometry classes of induced
+linear forests on $2^{n-1}$ vertices of $Q_n$. Each is obtained from
+one row of Lemma~\ref{lem:saturated-five308} by placing its
+representative over each even vertex of $Q_{n-5}$ and its complement
+over each odd vertex. Every edge is parallel to one of at most four
+coordinates. The number of labelled vertex sets is
+\[
+2+2n+8\binom n2+72\binom n3+192\binom n4.
+\]
+\end{theorem}
+\begin{proof}
+For any choice of four free coordinates, the parallel four-faces
+partition $Q_n$ and each holds at most eight selected vertices.
+Equality in the total forces equality in every four-face. Every
+five-face therefore contains sixteen selected vertices.
+
+For the selected set $S$ define
+$g(x)=(-1)^{|x|}(2\mathbf1_S(x)-1)$, where $|x|$ counts one-bits.
+A variable is essential if changing only that bit sometimes changes
+$g$. If a coordinate is inessential for $g$, membership of $S$
+alternates across every edge in that direction. Conversely, in a half-occupied cube,
+an edge-free direction pairs each selected vertex with an unselected
+one: its $2^{n-1}$ disjoint pairs can contain at most one selected
+vertex apiece. Thus the essential variables of $g$ are exactly the
+edge directions used by $S$. On a face the parity twist changes
+only by the fixed sign of the other coordinates.
+
+If a Boolean function has at least five essential variables, it
+has a five-dimensional restriction retaining five essential
+variables. Indeed, start from a nonconstant one-variable restriction.
+For a restriction already using all $k<5$ of its free bits,
+regard its truth table as a function of the fixed-bit setting.
+Some setting changes that table, or the full function would use
+only the original $k$ bits. On a walk to such a setting, take the
+first edge where the table changes and free its coordinate. One
+slice is the previous table and retains its $k$ dependencies. The
+other table differs, making the added variable essential. This
+restriction argument is due to
+\href{https://www.acadsci.fi/mathematica/1964/no339pp01-11.pdf#page=3}{Salomaa, Theorem~1}.
+Lemma~\ref{lem:saturated-five308} gives an edge-free direction in
+every five-face. Hence $g$ has at most four essential variables.
+
+Choose five coordinates containing every essential variable and
+fix all others to zero. The selected five-face belongs to one of
+the six rows. Flipping any outside coordinate complements membership
+at every position. This forces the stated alternating product.
+Conversely, each representative has an unused direction in $Q_5$.
+Translation in that direction maps it onto its complement, so both
+fibre choices induce isomorphic forests and there are no edges
+between fibres. The six constructions remain distinct since their
+nonzero directional edge counts are those in the table multiplied
+by $2^{n-5}$.
+
+For a fixed set of $d$ essential coordinates the function $g$ is
+completely specified on those coordinates. Its admissible truth
+tables are independent of $n\ge5$: extend to five coordinates,
+then to $n$ by the same alternating construction. Coordinate
+symmetry gives equally many choices for each $d$-set. Dividing
+the five-dimensional counts grouped by $d=0,1,2,3,4$ by
+$\binom5d$ gives $2,2,8,72,192$ respectively. Choosing the
+$d$ directions in $Q_n$ gives the formula. Additional native
+enumerations recover the six classes and all 4,454 and 9,424
+labelled forests in dimensions six and seven.
+\end{proof}
+
+\begin{corollary}[Equality in the snakepit bound]\label{cor:snakepit308}
+For $n\ge5$, equality $L(n,k)+k=2^{n-1}$ holds precisely for
+\[
+ k\in 2^{n-5}\{4,6,8,16\}.
+\]
+At half occupancy the maximum edge count is $3\cdot2^{n-3}$.
+In $Q_9$ the exact values at $k=64,96,128,256$ are respectively
+$192,160,128,0$.
+\end{corollary}
+\begin{proof}
+Each class consists of $2^{n-5}$ disjoint copies of its
+five-dimensional forest, up to translation. The component counts
+therefore scale by this factor. In a forest the edge count is the
+vertex count minus the component count.
+\end{proof}
+For comparison, Orland et al.\ construct a 224-vertex snakepit in
+$Q_9$ with 208 edges in sixteen components. The 192-edge figure in
+Corollary~\ref{cor:snakepit308} concerns exactly 256 occupied vertices.
+It gives a structural interpretation of the term $3\cdot2^{n-3}$
+in Section~\ref{sec:hypothesis}; the conjectured single-path
+length requires a separate construction.
+
+\begin{theorem}[Completion from one missing vertex]\label{thm:completion308}
+For $n\ge6$, every induced linear forest $S$ on $2^{n-1}-1$
+vertices of $Q_n$ has exactly one extension by a vertex to a
+half-occupied induced linear forest.
+\end{theorem}
+\begin{proof}
+In dimension six a complete native comparison split the five-dimensional
+facets into one full and one deficient facet. All 142,528 labelled
+forests on 31 vertices are single deletions from the 4,454 full
+forests, with unique completion. In dimension five, only 28,352
+of 52,832 forests on 15 vertices admit such a completion. The
+dimension threshold is sharp.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/308-rebuilding-two-arms/defect/exceptional.json}{Finite counts and a five-dimensional counterexample}.
+
+Now assume $n\ge7$. For each coordinate $j$, the two opposite facets contain at most
+$2^{n-2}$ vertices apiece. One facet meets this capacity and the
+other falls short by exactly one. Let $z_j$ select the deficient
+facet in direction $j$. The point $z$ is the only possible
+addition. Every four-face avoiding $z$ lies in a full facet and
+contains eight selected vertices. In each partition into parallel
+four-faces the unique remaining face contains $z$ and has seven
+selected vertices. Hence the integer-valued function
+$w=\mathbf1_S+\mathbf1_{\{z\}}$ has sum eight on every four-face.
+
+Set $H(x)=(-1)^{|x|}(2w(x)-1)$. Its real multilinear polynomial
+has degree at most three. Indeed, the alternating sum of $H$ on
+each four-face vanishes by the sum rule for $w$. This is the mixed
+fourth difference on those directions; taken over every fixed
+setting, it excludes every monomial containing those four variables.
+Consequently $H^2-1$, reduced using $x_i^2=x_i$, has degree at
+most six. It vanishes off $z$. A function nonzero at a single
+point has degree $n$, since its polynomial is a nonzero multiple
+of the product of all $n$ indicators for matching that point.
+For $n\ge7$ this proves $H^2=1$ everywhere, so $z\notin S$.
+Write $U=S\cup\{z\}$.
+
+We next show that $H$ has an inessential coordinate. Use variables
+$t_j=\mathbf1_{\{x_j=z_j\}}$. On each facet $t_j=0$ the set $U$
+is a half-occupied forest. Theorem~\ref{thm:saturation308} shows
+that $H$ there uses at most four coordinates. Suppose all $n$
+coordinates were essential on the full cube. On $t_j=0$ at least
+$n-5$ of the other coordinates $i$ become inessential. For each
+such pair $(j,i)$, the nonzero multilinear difference
+$\partial_i H=H|_{t_i=1}-H|_{t_i=0}$ is divisible by $t_j$.
+Its degree is at most two, so a fixed $i$ occurs in at most two
+pairs. Thus $n(n-5)\le2n$, impossible for $n\ge8$. At $n=7$
+equality forces each difference $\partial_i H$ to be a nonzero
+multiple of $t_jt_k$ for distinct $j,k$. Each of the seven
+variables would then belong to precisely one cubic monomial of
+$H$. The triples would partition seven variables, which is
+impossible.
+
+Choose an inessential coordinate $j$. Membership of $U$ alternates
+in direction $j$. Hence one facet is the full forest on $t_j=0$
+and the other is its complement. By Theorem~\ref{thm:saturation308}
+the full facet has an unused edge direction within itself, so its
+complement is a translate of the same forest. There are no edges
+between the two facets of $U$. This proves existence and the facet
+choice already proves uniqueness.
+\end{proof}
+In particular $Q_9$ has 30,548 labelled half-occupied forests
+and $256\cdot30{,}548=7{,}820{,}288$ labelled forests of order
+255. Every deletion from a half-occupied forest is allowed, and
+uniqueness prevents double counting.
+
+\begin{corollary}[Exact values near the equality cases]\label{cor:five-values308}
+For $n\ge7$ put $m=2^{n-3}$. For each $s\in\{m,3m/2,2m\}$,
+let $B=2^{n-1}-s$. The respective values of $L(n,k)$ at
+$k=s-2,s-1,s,s+1,s+2$ are
+\[
+B,\quad B,\quad B,\quad B-2,\quad B-4.
+\]
+In particular $L(9,k)$ for $k=62,63,64,65,66$ is respectively
+$192,192,192,190,188$.
+Also $L(n,k)=0$ for $k=2^{n-1}-2,2^{n-1}-1,2^{n-1}$.
+\end{corollary}
+\begin{proof}
+For $s=m,3m/2,2m$, take the rows with orbit sizes 960, 480 and
+80 in Lemma~\ref{lem:saturated-five308}, respectively. Their
+component orders are $(1,1,7,7)$, $(1,1,2,2,5,5)$ and
+$(1,1,1,1,3,3,3,3)$. Each lift has $s$ components.
+Deleting zero, one or two isolated vertices
+gives the first three values as lower bounds. Deleting one internal
+vertex from each of one or two distinct long components gives the
+last two. A forest with $2^{n-1}$ vertices can have component count
+$m,3m/2,2m$ or $4m$ only. At $2^{n-1}-1$ vertices,
+Theorem~\ref{thm:completion308} shows that its component count is
+within one of these four values, since deletion of a single
+vertex changes the number of components by at most one. These
+occupancy bounds give the matching upper bounds in all five cases.
+At the largest component counts, only a parity class or its
+one-vertex deletion can have the two highest orders. Removing
+two isolated vertices attains the remaining value.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/308-rebuilding-two-arms/defect/q9-constructions.json}{All eighteen explicit nine-dimensional forests}.
+\end{proof}
+
+The longest component orders of the six prototypes, in the order
+of Lemma~\ref{lem:saturated-five308}, are $7,5,4,3,2,1$.
+Consequently a hypothetical 192-edge snake must contain at least
+$24,32,38,48,64,96$ vertices outside any fixed half-occupied
+forest of the respective class. If $t$ vertices lie outside a
+forest whose longest component has order $m$, the remaining
+$193-t$ vertices split into at most $t+1$ runs of at most $m$
+vertices. Thus $193-t\le m(t+1)$.
+
+The 960-member five-dimensional class, with component orders
+$7,7,1,1$, occurs in none of the 131 archived 191-edge snakes.
+It does occur in an explicit 165-edge snake in $Q_9$. Thus fixing
+this five-face gives a construction family disjoint from the
+record archive and attaining at least 165 edges. Its maximum is open.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/theory/profiles/missing}{Witness and reconstruction}.
+
+\begin{proposition}[Shortest snake realising a face pattern]\label{prop:face-route308}
+Fix an induced linear forest $F\subset Q_d$ with $r\ge2$
+components. Embed this face in $Q_{d+k}$ with $k\ge r$.
+For endpoints $u,v$ from different components put
+\[
+c(u,v)=\min\left\{2+d_{Q_d\setminus(F\setminus\{u,v\})}(u,v),
+                   4+d_{\mathrm H}(u,v)\right\},
+\]
+where the first distance is infinite if the two vertices are
+disconnected. The minimum length of a snake whose intersection
+with the face is exactly $F$ equals its internal edge count plus
+the least sum of these costs over all orders and orientations
+of the components, using the exit and entry endpoints of
+successive components.
+\end{proposition}
+\begin{proof}
+Trim the snake to its first and last visits to $F$. Each component
+appears consecutively because all its edges are induced. If an
+excursion has only one exterior bit set at each intermediate
+vertex, that bit is constant. Its projection must avoid every
+other vertex of $F$ to avoid an extra edge into the face, giving
+the first lower bound for such an excursion. If two exterior bits
+are ever set, at least four exterior steps are needed, in addition
+to the Hamming distance between $u$ and $v$.
+
+For attainment, reserve a distinct exterior coordinate for each
+of the $r-1$ excursions and one additional shared coordinate.
+For the first option, follow a shortest path in the permitted
+base graph at height one. For the second, set the private bit
+and then the shared bit, follow a base geodesic at height two,
+then clear the shared and private bits. The only height-one
+contacts with $F$ occur at the prescribed endpoints. Each
+excursion is induced: the shortest base path has no chord,
+and distinct components have endpoints at distance at least two.
+Exterior vertices from different excursions differ on both
+private coordinates, which rules out any extra adjacency.
+\end{proof}
+For the five-dimensional $7,7,1,1$ pattern in $Q_9$, the exact
+minimum is 25 edges. The 96 orders and orientations are finite;
+one attaining order visits the two seven-vertex components in
+first and third position.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/face-route}{Minimum, orientations and attaining path}.
+
+\subsection{Constraints on neighbouring four-dimensional fibres}
+
+At a visited base vertex $x$ of the projection onto $Q_{n-4}$,
+let $v_x$ count the selected vertices and $c_x$ the consecutive
+runs there. Each run is a component in the fibre. The five-cube
+census gives at most 14 vertices with one or two components,
+and at most 15 with three. Suppose adjacent fibres $x,y$ are
+both full, meaning $v_x=v_y=8$, and let $h$ count their crossing
+edges. Lemma~\ref{lem:saturated-five308} shows that $h$ is even
+and $c_x+c_y-h$ is even and at least four. Thus $c_x$ and $c_y$
+have the same parity. At size eight the four-cube census permits
+only $c=1,2,3,4,8$. If $c_x=1$, a full neighbour necessarily
+has $c_y=3$ and $h=0$. Every crossing from a full single-run
+site leads to a site below capacity.
+
+\begin{proposition}[A projection of minimum size]\label{prop:minimum-sites308}
+If a 192-edge snake in $Q_9$ visits exactly 25 vertices on
+projection onto five coordinates, at least 36 of its transitions
+use those coordinates.
+\end{proposition}
+\begin{proof}
+Put $R=\sum c_x$. The total deficits $\sum(8-v_x)=7$ and
+$\sum(c_x-1)=R-25$ are summed over the visited sites. Let $I$
+be the set of full single-run sites. The preceding paragraph shows
+that $I$ is independent. At any visited neighbour $y$,
+$(8-v_y)+(c_y-1)\ge2$. For $v_y=8$ one has $c_y\ge3$.
+For $v_y=7$ the union has 15 vertices and at least three
+components, forcing $c_y\ge2$. At other visited sites outside
+$I$ the cost is at least one. Since seven base sites are unvisited,
+\[
+R-18\ \ge\ 25-|I|+|N(I)\cap\mathrm{visited}|
+\ \ge\ 18+|N(I)|-|I|.
+\]
+For empty $I$ the first bound already gives $R\ge43$. Otherwise,
+regularity of $Q_5$ gives $|N(I)|\ge|I|$. Equality would force
+every edge from $N(I)$ back to $I$, so connectedness makes $I$
+an entire parity side. Its sixteen sites then give just sixteen
+runs of that parity. Alternating between parities yields $R\le33$,
+contrary to $R\ge36$. Thus $R\ge37$; the number of visible
+transitions is $R-1$.
+\end{proof}
+
+\subsection{Rebuilding two arms and forbidding a shared projected interval}
+
+\begin{theorem}[A 150-edge projection of a record]\label{thm:projection150-308}
+Suppose a snake in $Q_9$ has at least 190 edges and shares the
+ordered projection of a 150-edge interval on five coordinates
+with one of the 131 archived 191-edge snakes, after cube alignment
+and possible reversal. It belongs to the archive of 1,173 shapes
+of lengths 190 and 191. In particular its length is at most 191.
+\end{theorem}
+\begin{proof}
+For each donor and choice of four omitted coordinates, enumerate
+the lifts of each 145-edge interval starting at positions
+$0,6,\ldots,42$. These $131\cdot126\cdot8=132{,}048$ cases cover
+every 150-edge interval: choose the next multiple of six after or
+at its starting offset, removing at most five edges at the start.
+Both remaining ends are grown freely, so every extension of the
+longer interval occurs in the enumeration. This covers the
+$131\cdot126\cdot42=693{,}252$ donor, offset and coordinate
+choices at length 150. The 21 cases reaching the initial limit
+were reduced to twelve equivalent representatives and exhausted
+with the higher limit. All recovered 190- and 191-edge shapes
+belong to the archive and no 192-edge path occurred. Any longer
+path could be shortened to length 192 while keeping the interval.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/arms}{Exhaustive exterior growth and coverage}.
+\end{proof}
+
+In a constructive eight-dimensional comparison, take an 18-edge
+arm from one of eight 96-edge donors and a 79-edge arm from
+another. Orient both away from the common root 205. Change the
+first step of the short arm from coordinate 3 to 6 and the final
+step of the long arm from coordinate 6 to 0 in the recorded
+placements. Joining the arms and appending one edge on coordinate
+4 gives a 98-edge snake. Neither rebuilt arm occurs unchanged as
+an interval in any of the eight donors under cube isometry or
+reversal. In nine dimensions all pairs of 92-edge terminal arms
+from the 131 records and the two 167-projection exits were
+examined, allowing an independent single substitution or suffix
+coordinate interchange. None of the $9{,}814^2=96{,}314{,}596$
+ordered pairs can be joined into an induced 184-edge core.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/splice}{Constructive eight-dimensional control and nine-dimensional restrictions}.
+
+\begin{theorem}[Independent changes on two terminal arms]\label{thm:two-arms308}
+Take any two terminal intervals of total length 192 from the 131
+archived 191-edge donors and the two new 189-edge donors of
+Corollary~\ref{cor:escape307}. On each arm separately allow either
+a translation of any consecutive block of vertices or an interchange
+of two coordinate directions beyond a pivot. The two donors,
+orientations, placements and changes are independent. The two
+rebuilt arms cannot join at a common tip to form a 192-edge snake.
+\end{theorem}
+\begin{proof}
+At a boundary of the translated block, the old and new steps must
+both have unit weight. Their difference therefore uses just two
+coordinates unless the translation is trivial. Forgetting these
+two coordinates preserves the donor projection throughout the arm.
+The same holds for a suffix interchange. When the shorter length
+is at most 25, the longer arm keeps a 167-edge interval after two
+coordinates are omitted. Its projection onto any six of the
+remaining coordinates falls within the closed family of
+Corollary~\ref{cor:escape307}. All 189-edge donor windows were
+checked for membership, and that closure contains no 192-edge path.
+
+For shorter length $s$ from 26 to 96, choose
+$t\in\{26,35,44,53,62,71,80,88\}$ with $t\le s\le t+8$.
+Trim the arms at their outer ends to $t$ and $184-t$ edges. Their
+cuts are within eight edges of a donor endpoint. Restriction
+preserves each allowed change, up to a global alignment. Exact
+placement and free exterior growth over these eight core families
+covered 97,268,261,750 ordered arm pairs and 35,398 valid placements.
+The resulting paths at lengths 190 and 191 were respectively
+501 and 131 archived shapes. None reached 192.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/308-rebuilding-two-arms/splice/coverage.json}{All splits and their finite coverage}.
+\end{proof}
+
+\begin{lemma}[Latest feasible single substitution]\label{lem:last-edit308}
+Fix a translated donor suffix and a fixed forbidden set for its
+new vertices. If the unchanged suffix meets this set, write $b$
+for its first forbidden vertex index. Fix the unordered pair of
+different axes involved in a single substitution. Among substitution
+positions ending at or before index $b$, retain the latest one
+for which the resulting full suffix is internally induced, including
+its starting tip. Some substitution with that pair avoids the
+forbidden set and gives a valid suffix if and only if this retained
+one does.
+\end{lemma}
+\begin{proof}
+A substitution after the first forbidden vertex cannot remove it.
+Each substitution of the given pair translates all vertices from
+its changed transition onwards by the same two-bit mask. Moving
+the substitution later through index $b$ only restores original
+vertices preceding $b$, which are outside the forbidden set.
+All translated vertices left after the later cut belong to the
+previously translated suffix, so retain their admissibility.
+The separate internal inducedness requirement covers all contacts
+across the new cut. If the unchanged suffix already avoids the
+forbidden set, no substitution is needed for existence.
+\end{proof}
+
+Exhausting up to three substitutions over the two arms around
+the insertion sharpens the positional conclusion of
+Theorem~\ref{thm:insertion307}. After any one deletion from the
+transition sequence of any 192-edge snake, at least four entries
+of the remaining sequence disagree with every aligned archived
+191-edge donor, permitting reversal and arbitrary coordinate
+permutations. The substitutions may involve arbitrary coordinates
+at arbitrary positions. The finite enumeration grows both arms;
+the lemma decides the final one-substitution continuation without
+enumerating every later cut repeatedly.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/edits}{Transition substitutions, controls and complete donor coverage}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

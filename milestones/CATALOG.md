@@ -344,3 +344,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 305 | [Rebuilding the middle between two inherited arms](305-rebuilding-the-middle/README.md) |
 | 306 | [Reconstructing a snake from six coordinates](306-joining-interior-segments/README.md) |
 | 307 | [Sharp escape lengths and four-coordinate reconstruction](307-escaping-the-projection-family/README.md) |
+| 308 | [Six extremal forests, unique completion and two-arm reconstruction](308-rebuilding-two-arms/README.md) |
