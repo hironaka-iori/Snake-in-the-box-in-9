@@ -1,0 +1,17 @@
+# Enumerating paths from local coordinate transitions
+
+Each edge of a cube path flips exactly one coordinate. Translate its first vertex to zero and number the coordinates in order of first use. The resulting word uniquely determines a directed path up to translation and coordinate permutation. To identify reversal as well, take the lexicographically smaller of the normalised forward and reverse words.
+
+For a specified donor family, a candidate passes the local condition at length $k$ if each of its $k$-edge words occurs in some donor, in either orientation. Each occurrence may use its own translation and coordinate permutation.
+
+## Complete enumeration
+
+Start from each directed $(k-1)$-edge donor word exactly once. Its state records, at each position, the distance to the last occurrence of that coordinate within the state, or zero if the coordinate is new there. These distances are a complete invariant for equality of the local coordinate labels. Append a coordinate if its recurrence distance matches that of a permitted donor continuation. If the donor continuation uses a coordinate absent from the local state, try every previously used global coordinate absent from this state, and the next unused global coordinate when available. For fixed initial vertex and first-use labelling, these are all inequivalent choices.
+
+The forbidden set before the next move is the union of the closed neighbourhoods of all path vertices except the tip. Reject the move precisely when it reaches this set. Otherwise it appends a distinct vertex adjacent only to the current tip. The enumeration therefore accepts precisely the induced paths satisfying the local condition, by induction on the length. Counting once for each directed start gives oriented path counts. The stored high-length words additionally identify reversal. Any longer path with the same local condition has a prefix at the target length.
+
+The nine-dimensional calculation records every class at lengths 190 and 191. It writes and verifies an explicit 192-edge survivor immediately on discovery. The eight-dimensional calculation records all classes from 96 to the known global maximum of 98. Results are partitioned by sorted first-use words of length $k-1$. Each partition includes its end words, half-open range, histogram and complete set of high-length words. Reported vertices are checked for uniqueness, unit-step adjacency, absence of any additional adjacency, and membership of every local word. [Search](Words.cs) · [Partitions and geometric verification](enumerate.py) · [Earlier independent enumeration](../300-recutting-188/arms/independent_words.cs)
+
+## Lower-dimensional comparison
+
+For each published eight-cube example of length 98, compare every consecutive word against the union of the directed words of eleven specified 96-edge snakes. For each matching occurrence, retain its donor index, starting position and orientation. The local condition becomes weaker as the word length decreases, since every shorter window lies inside a longer one. The longest length that passes and the first length that fails therefore give an exact threshold. Enumerating all subsets of the eleven donors gives the minimum number of donors required at the threshold. A separate comparison removes donors occurring as entire 96-edge windows of Carlson's optimum. [Donor comparison](q8.py) · [Published eight-cube representatives](../276-partners-of-optimal-arms/input-arms.json) · [Record archive](../../work/bank9.json)

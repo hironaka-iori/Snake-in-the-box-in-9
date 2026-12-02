@@ -337,3 +337,5 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 298 | [Recognising the archived snakes from one coordinate split](298-facet-reconstruction/README.md) |
 | 299 | [Recognising all archived 191-edge snakes from a 189-edge segment](299-generated-facets/README.md) |
 | 300 | [Reconstructing a snake or a coil from 188 edges](300-recutting-188/README.md) |
+| 301 | [Joining two archived segments at an arbitrary vertex](301-arbitrary-cut-arms/README.md) |
+| 302 | [Reconstructing long snakes from short local transition words](302-local-arm-words/README.md) |

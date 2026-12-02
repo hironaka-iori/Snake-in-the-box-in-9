@@ -4,6 +4,8 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| How do suboptimal eight-dimensional donors recover 98, and which 14-edge segment must change in nine dimensions? | [302. Local transition words](302-local-arm-words/README.md) |
+| What can two independently positioned archived arms achieve at an arbitrary cut? | [301. Arbitrary-cut joins](301-arbitrary-cut-arms/README.md) |
 | Which 188-edge segments force a coil or exclude a longer snake, even after reordering one parity class? | [300. Reconstruction from 188 edges](300-recutting-188/README.md) |
 | Which 189-edge segments exclude a longer snake, and how far must a facet construction descend? | [299. Recognition from a shorter segment](299-generated-facets/README.md) |
 | How far must a facet join descend before it can introduce a new shape? | [298. Exact census of pairs of facet forests](298-facet-reconstruction/README.md) |
