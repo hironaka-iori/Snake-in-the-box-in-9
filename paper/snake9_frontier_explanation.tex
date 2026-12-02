@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 312, 3 December 2026}
+\date{Research state after round 313, 3 December 2026}
 \begin{document}
 \maketitle
 
@@ -2991,6 +2991,86 @@ candidate pairs were all excluded. Any longer
 snake keeping those 130 sites therefore needs at least three sites
 outside the union.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/cross-family}{All exterior choices and exact reconstruction}.
+
+\section{How many patterns must a 191-edge snake use?}
+
+Take any 191-edge or longer snake in \(Q_9\) and record just three
+chosen coordinates. At least seven of the eight possible patterns
+must occur. Any two chosen coordinates show all four patterns, and
+any four show at least thirteen.
+
+The 131 recorded 191-edge snakes do better than these minimum
+requirements. All sixteen patterns occur on every four axes.
+The eleven recorded 96-edge snakes and Carlson's 98-edge snake in
+eight dimensions share this property.
+
+The path inside a parallel \(k\)-dimensional face is a collection of
+disjoint paths. It contains at most half the face when \(k\ge5\).
+If every visited face were exactly half full, the classification
+of half-full forests would force an even number of steps along every
+internal coordinate. The same is true across two adjacent occupied
+faces, because together they form a half-full forest one dimension
+higher. All step counts being even would return the path to its
+starting vertex. Hence at least one visit falls short of half
+occupancy. Applying this bound to the 192 or more path vertices
+gives the stated pattern counts.
+
+The seven-pattern conclusion already holds at 188 edges. First,
+a prefix of 190 vertices would lie just two below the combined
+half-capacity of six six-dimensional faces. Every neighbouring pair
+has a unique completion, and the filled faces agree on their overlaps.
+Checking all ways these six
+completed faces can meet, their largest possible connected component
+has at most 186 vertices. It could not contain the prefix.
+For a 189-vertex prefix, one more site is missing. The only remaining
+case would require five consecutive half-full layers around six
+labels forming a hexagon. The degree conditions leave just one chain
+of five layers. Completing any of its columns creates a cycle, while
+leaving a column open disconnects it. Thus at most 187 edges are
+possible on six labels. If the two omitted labels agree in at least
+one coordinate, the stronger bound is 184.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/fibres}{Six-face proof and component counts}.
+
+\section{Why a third hidden coordinate changes reconstruction}
+
+Suppose the order of the visible vertices is prescribed, and only
+the omitted coordinates may change. With two hidden coordinates
+the choice at each position is binary after fixing its parity. Pair
+constraints say whether choices must agree or differ, so these can
+be decided in polynomial time. Three hidden coordinates permit four
+colours. Every long \(Q_9\) snake uses all four in this description,
+since three colours give at most six hidden patterns.
+
+In variable visible dimension, any graph can be encoded in a
+prescribed trace. Give each graph vertex a visible path that meets
+the path of a neighbouring vertex at a shared marker. Hidden cube
+labels can be made constant on each such path. The two labels at a
+shared marker must be distinct. The exact minimum number of hidden
+axes is \(1+\lceil\log_2\chi(G)\rceil\), where \(\chi(G)\) is the
+least number of colours needed for the graph. The construction can
+be embedded in a visible cube whose number of vertices is polynomial
+in the size of the construction.
+
+For three or more hidden coordinates, deciding whether a lift exists
+is therefore NP-complete in variable dimension. The result holds
+even when the input walk has only one chord and was made by lifting
+an interval of an induced donor. If one chronological vertex may
+also move freely, two disjoint chords suffice for this decision hardness.
+The nine-dimensional cases can still be decided individually.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/313-three-coordinate-intervals/theory/graph-lifts.md}{Construction and proofs, including the exact counting result}.
+
+All 131 known 191-edge shapes can be constructed from shorter donors
+by moving an interval and allowing both connecting paths to exceed
+their shortest possible lengths. Searching all 743 recovered donor
+shapes gave maximum 187 with two shortest connectors and 191 when
+one or both connectors could be longer. The 3,958 shorter donors
+recovered from 190-edge paths gave maximum 190 with arbitrary
+connectors. In eight dimensions there is exactly
+one 92-edge donor shape that produces Carlson's 98-edge snake by a
+three-coordinate interval translation with shortest connectors and
+at most one further changed position.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/ports}{Nine-dimensional reconstructions}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/lifts}{Eight-dimensional reconstruction}.
 
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent

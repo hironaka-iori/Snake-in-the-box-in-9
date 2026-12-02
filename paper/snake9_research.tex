@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 312, 3 December 2026}
+\date{Research state after round 313, 3 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -15962,6 +15962,289 @@ without a cutoff or a longer path. Thus any longer snake containing
 all 130 common sites needs at least three vertices outside the union.
 \end{proof}
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/cross-family}{Exterior candidates and reconstruction}.
+
+\subsection{The number of visible patterns in a long snake}
+
+\begin{theorem}[Occupied parallel faces]\label{thm:fibre-parity313}
+If a nontrivial snake visits \(m\) parallel coordinate \(Q_k\) faces,
+with \(k\ge5\), it contains at most \(m2^{k-1}-1\) vertices.
+Every \(Q_9\) snake of at least 191 edges therefore uses all four
+patterns on any two chosen coordinates, at least seven patterns on
+any three, and at least thirteen patterns on any four.
+\end{theorem}
+\begin{proof}
+A restriction to one face is an induced linear forest and contains
+at most half of that face. Equality in their sum would saturate
+every occupied face. By the six types in Theorem~\ref{thm:saturation308},
+every direction in a saturated forest of dimension at least five
+has even edge count. Thus the internal coordinates of the path occur
+evenly. For any other coordinate, pair the faces adjacent across it.
+If both are occupied, their combined restriction is a saturated
+forest in \(Q_{k+1}\), so the number of crossing edges is even.
+A pair with an empty face contributes zero. All path transition counts
+would therefore be even, forcing the two endpoints to coincide.
+For \(Q_9\), substitute \(k=7,6,5\) and use at least 192 vertices.
+\end{proof}
+It follows that the graph of Theorem~\ref{thm:four-colours306} for
+any such snake and any three hidden coordinates has chromatic number
+exactly four. A three-colouring would construct a snake of the same
+length occupying at most six hidden coordinate patterns, since each
+colour represents an antipodal pair. In fact the seven-pattern
+conclusion and the chromatic number four already hold at 188 edges.
+Indeed, if a path of at least 190 vertices used at most six parallel
+\(Q_6\) fibres, a prefix on exactly 190 vertices would occupy six,
+with total deficiency two from their combined capacity of 192.
+Every adjacent occupied pair is a \(Q_7\) forest of deficiency at
+most two, so it has a unique saturated completion. The restrictions
+of two such completions to a common \(Q_6\) fibre contain its
+original vertices and hence differ on at most two sites on either
+side. Distinct saturated \(Q_6\) forests differ on at least four
+sites on either side, so these restrictions agree. Connectedness
+of the occupied labels ensures that every fibre is incident with
+an occupied pair. For the three six-label subsets
+of \(Q_3\) up to isometry, the two missing labels have distance
+one, two or three. Among compatible stacks in which the occupied
+crossings connect the six labels, the greatest order of a single
+connected component is respectively 186, 182 and 184. The finite enumeration
+covers respectively 15,107,214, 23,911,158 and 30,807,474 placements
+after fixing a root representative. A 190-vertex connected path
+cannot be contained in any such component. A snake using at most
+six patterns consequently has at most 188 edges at this stage.
+
+To exclude 188 edges as well, take a prefix on 189 vertices. If the
+two omitted labels agree in any coordinate, the two corresponding
+\(Q_8\) facets contribute at most 121 and \(2\cdot32\) vertices.
+This gives at most 184 edges. Otherwise the six labels form a
+hexagon. Its total deficiency from half occupancy is three. Where
+every adjacent pair has deficiency at most two, the compatible-stack
+argument still applies. For neighbouring deficiencies two and one,
+the 61-site \(Q_7\) stability theorem gives a saturated forest with
+at most one outsider. On each side, the saturated mask fixed by
+its full neighbour differs from the new mask on at most three sites
+in one direction. The separation four identifies the masks, so the
+stack is again compatible. If all three missing sites lie in one
+layer, five consecutive layers are full. At a middle full layer with
+\(c\) internal components, the number of global endpoints there is
+\(2c\) minus the numbers of occupied crossings to its two neighbours.
+For the saturated six- and seven-dimensional types this number is
+divisible by eight, hence is zero. The degree-two conditions on
+the three middle layers leave thirteen candidate chains after
+fixing a first-mask representative. Only one meets the endpoint
+budget at the two outer layers. Its five masks are the same parity
+class. Closing a five-vertex column through the sixth layer creates
+a six-cycle, and leaving that closing vertex absent disconnects the
+column from the others. Thus every snake using only six patterns
+has at most 187 edges. This bound is independent of the donor archive.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/fibres}{Completed masks, component maxima and enumeration}.
+
+All 131 archived 191-edge snakes actually use all sixteen patterns
+on every four-coordinate choice, and hence all eight on every triple.
+The same full coverage holds for the eleven recorded 96-edge paths
+and Carlson's 98-edge snake in \(Q_8\).
+
+\subsection{Complexity of reconstruction from a prescribed projection}
+
+A visible trace lists the values of the retained coordinates in
+chronological order. Each step stays at the same visible site or moves
+to a neighbour. A lift with \(k\) hidden axes assigns hidden vertices
+so that the combined sequence is an induced path.
+
+\begin{theorem}[Chromatic number and hidden dimension]\label{thm:chromatic313}
+For every finite simple graph \(G\) with \(N\ge2\) vertices there
+is a polynomially constructible visible trace whose least possible
+hidden dimension is \(1+\lceil\log_2\chi(G)\rceil\).
+Its visible dimension can be taken logarithmic in the size of the
+construction. For fixed \(k\), deciding liftability and counting
+ordered labelled lifts are polynomial-time at \(k\le2\).
+At each fixed \(k\ge3\), the decision is NP-complete and exact
+counting is \(\#\mathrm P\)-complete under polynomial-time counting
+reductions.
+\end{theorem}
+\begin{proof}
+Order the graph vertices. For each vertex make a visible path of
+markers between private endpoints, visiting one marker per incident
+edge. Its only intersection with another such path is the marker of
+their common edge, if present. Between successive vertex paths insert
+a sequence of \(\ell-1\) private connecting edges, each considered
+as one block, with a single visible pause between every two consecutive
+blocks. Here \(\ell\) is even and at least \(1+\lceil\log_2 N\rceil\).
+There are exactly \(\ell\) hidden steps between successive vertex
+paths. Embed the marker network by sending marker \(u\) to unit vector
+\(e_u\) and subdividing its edge \(uv\) at \(e_u+e_v\).
+All adjacencies in this embedding are precisely incidences of markers
+with their subdivided edges.
+
+After a uniform translation, all vertex paths carry constant even
+hidden labels. A common marker forces different labels, giving a
+proper colouring of \(G\) by at most \(2^{k-1}\) colours. Conversely
+assign even hidden labels to a proper colouring in the claimed
+dimension. Each consecutive pair can be joined by exactly \(\ell\)
+hidden steps, by padding a shortest path with pairs of opposite
+steps. Consecutive blocks share precisely their joining marker.
+Between nonconsecutive blocks, every visible coincidence or adjacency
+occurs at paths meeting at a graph-edge marker, where the different
+even labels have distance at least two. This proves attainment.
+
+For the smaller visible dimension, write \(M\) for the number of
+marker edges, \(D\) for the number of markers and \(\Delta\le4\)
+for their maximum degree. Use three registers. Vertex addresses
+repeat each of \(\lceil\log_2 D\rceil\) bits twice. Edge addresses
+encode the bits of an edge index by \(1100\) or \(0011\).
+A final register supplies one bit per colour of a greedy proper
+edge colouring with \(2\Delta-1\) colours. To route \(uv\),
+activate the edge colour at \(u\), set its edge address, move
+between vertex addresses by a shortest path, erase the edge address
+and deactivate the colour at \(v\). Distinct colours separate route
+interiors by two bits. Same-colour edges have disjoint endpoints:
+two partial edge addresses then lie at different vertex addresses,
+and a full edge address has at least two bits outside any other
+edge address. Each route has no internal chord by monotonicity of
+its successive portions and separation of its endpoint addresses.
+This gives an induced subdivision in
+\(2\lceil\log_2D\rceil+4\max(1,\lceil\log_2M\rceil)+2\Delta-1\)
+visible axes. It preserves the marker argument, even if the input
+explicitly lists the entire visible cube.
+
+The dimension identity reduces fixed \(2^{k-1}\)-colourability to
+liftability. The ordered hidden vertices form a polynomial certificate.
+At \(k=2\) the equations from Theorem~\ref{thm:translations312}
+allow two flips per connected component if consistent. At \(k=1\)
+the first hidden bit determines the rest, and at \(k=0\) the trace
+can be checked directly.
+
+For the counting argument, at \(k=3\) the matrix of two-step
+hidden walks on even labels is \(I+2J\), with \(J\) all ones.
+Using \(2h\) steps gives the matrix \(I+tJ\), \(t=(9^h-1)/4\).
+The number of parity-fixed lifts equals
+\[
+ \sum_{\phi\ {\rm proper}}\prod_{i=1}^{N-1}
+       \bigl(t+\mathbf1_{\phi(i)=\phi(i+1)}\bigr).
+\]
+Its leading coefficient counts proper four-colourings. Taking
+\(h=2N\), the sum of all coefficients is less than \(8^N<t\),
+so integer division by \(t^{N-1}\) recovers this coefficient.
+For general fixed \(k\) use \(q=2^{k-1}\) even labels and any even
+\(b\ge k\). Every entry of the uniform \(b\)-step walk matrix
+is at least \(k^{-b}\). Write this doubly stochastic matrix as
+\(\alpha J/q+(1-\alpha)S\), with \(\alpha=qk^{-b}\) and \(S\)
+doubly stochastic. After \(h\) blocks, every walk count differs
+from \(\mu=k^{bh}/q\) by relative error at most
+\(q(1-\alpha)^h\). Choose \(h=O_k(N+\log N)\) to make this at most
+\(1/(8Nq^N)\). Each colouring contributes \(N-1\) independent
+separator factors. Dividing the parity-fixed count by \(\mu^{N-1}\)
+and rounding recovers the number of labelled \(q\)-colourings with
+error before rounding less than \(1/2\). Both starting parities give
+twice the parity-fixed count. Membership in \(\#\mathrm P\) follows
+by guessing the hidden sequence.
+\end{proof}
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/theory}{Detailed construction, counting reductions and references}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/compression}{Induced subdivision and its dimension}.
+
+\begin{theorem}[A single defective donor interval]\label{thm:one-chord313}
+For each fixed \(k\ge3\), the decision and counting hardness in
+Theorem~\ref{thm:chromatic313} persist when the supplied walk has
+exactly one chord. It can be given as an induced cycle cut at one
+edge, or as the ordinary two-edge interval lift of an explicitly
+supplied induced donor, with its insertion coordinate visible.
+\end{theorem}
+\begin{proof}
+Use a graph with a distinguished edge \(uv\) and a supplied colouring
+of \(G-uv\) with \(u,v\) equal. Hardness with this promise follows
+by gating a 3-SAT instance with a variable \(z\).
+Each clause \(a\lor b\lor c\) is replaced by the requirement that
+\(a,b,c,z,\mathrm F\) are not all equal. This has an explicit
+solution at \(z=\mathrm T\). Using the standard truth, falsehood
+and base colour triangle, a distinguished edge from \(z\) to the
+truth anchor forces \(z=\mathrm F\). The full graph then represents
+the original satisfiability question. An explicit triple construction,
+including the multiplicities needed for the counting reduction, is
+given in the linked proof.
+
+Order \(u\) first and \(v\) last, applying the marker construction
+to \(G-uv\). Write \(s,t\) for their private start and finish
+markers. Append the visible half-edge \(e_t\to e_t+e_s\); its far
+end is adjacent only to the two unique marker sites \(e_t,e_s\).
+Thus the full induced path enforces precisely the omitted edge.
+With the supplied colouring, only the initial and final vertices
+are adjacent out of order, giving an induced cycle when closed.
+In the compressed construction follow the subdivided auxiliary edge
+\(ts\) up to its last vertex before \(s\).
+
+For the interval version extend the path once in a fresh visible
+axis to a private site \(C\). Put two nonadjacent private sites
+\(A,B\) before all edge markers on the initial vertex path.
+In another fresh visible axis \(e\), insert a transition at \(B\).
+This separates the two ends of the sole chord and makes an induced
+donor. Its ordinary \(e\)-interval lift from \(A\) to \(C\) has
+\(e\)-steps at \(A,B,C\), restoring the single chord. All marked
+contacts keep their original visible layer. Since the added sites
+are private and the doubled sites are nonadjacent, no other contacts
+arise. The same colourings and separator walks determine the lifts.
+\end{proof}
+Here visible dimension and input length vary. This hardness theorem
+does not decide any specific trace in \(Q_9\).
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/313-three-coordinate-intervals/theory/graph-lifts.md}{Single-chord construction and counting proof}.
+
+\begin{corollary}[Free chronological positions]\label{cor:free313}
+For fixed \(r\ge0\) and \(k\ge3\), deciding liftability with up to
+\(r\) positions completely free remains NP-complete on ordinary
+two-edge donor interval lifts with \(r+1\) vertex-disjoint chords.
+In particular two disjoint chords suffice when one free vertex is allowed.
+\end{corollary}
+\begin{proof}
+Use \(r+1\) disjoint copies of the distinguished-edge graph. Put all
+first distinguished blocks before a common cut, and all second ones
+after it. In each first block reserve an internal singleton marker
+\(s\). In its partner block replace a private link \(t\to y\) by
+\[
+ t,\ st,\ stx,\ stxy,\ txy,\ xy,\ y ,
+\]
+where juxtaposition denotes active coordinates and \(x\) is fresh.
+The listed path is induced. Its only new contact outside its own
+block is the pair \(st,s\). In particular the possible neighbouring
+pairs \(sx,tx,ty\) are absent. Distinct detours have disjoint
+coordinates. As above one visible \(e\)-step at the common cut
+separates every distinguished pair in the donor, and an interval
+lift restores all \(r+1\) chords. If the graph is colourable,
+all copies lift without any free position. With at most \(r\)
+changes, the vertex blocks of one copy are untouched. The total
+parity at each index still alternates, so every intact vertex block
+lies in the same hidden parity class. Its marked pairs enforce a
+proper colouring of that copy. This proof uses the direct marker
+embedding.
+\end{proof}
+
+\subsection{Nongeodesic connections to the known records}
+
+Every one of the 131 archived 191-edge snakes admits a construction
+from a shorter induced donor by translating a single interval
+and joining both ports by paths strictly longer than their respective
+Hamming distances. At least one donor edge is retained in each outer
+arm. Inverting gains up to twenty gave 1,054 reconstructions, including
+722 in which both connectors were longer than shortest paths, and
+743 inequivalent donor shapes across the full enumeration.
+For example, the 181-edge donor for record 2 has the consecutive
+vertices \(76,78,94\). Translating them by mask 7 gives \(75,73,89\).
+The two connectors
+\[
+ (76,68,70,66,74,75),\qquad(89,81,85,87,95,94)
+\]
+each have five edges at endpoint distance three and recover the
+191-edge record. In the forward enumeration on all 743 donors,
+5,706,872,042 choices of interval and translation gave 332,943
+induced three-piece arrangements. In 2,009 of them both ports
+could be connected separately. Joint reconstruction gave 4,735
+paths. The exact maxima are 187 if both connectors are shortest,
+191 if just one is longer, and 191 if both are longer. A separate
+forward enumeration on 3,958 shorter donors of even length recovered
+from 190-edge paths gave maximum 190 with arbitrary port lengths.
+For the six-edge lift using shortest connectors in three translation
+coordinates followed by at most one changed position, Carlson's
+98-edge path has exactly one 92-edge donor shape. This donor occurs
+as the window starting at index three of the recorded 96-edge donor 15.
+Both conclusions concern explicit constructions of known paths.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/ports}{Nongeodesic connectors and reconstructed donors}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/lifts}{All inverse placements in Carlson's path}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

@@ -1,0 +1,17 @@
+# How many coordinate patterns must a long snake visit?
+
+Choose some coordinates to display. Vertices with the same displayed bit pattern form a parallel copy of a smaller cube, called a fibre. Suppose a nontrivial snake has $L$ edges, occupies $m$ fibres and each fibre is a $Q_k$ with $k\ge5$. Then
+
+$$
+L\le m2^{k-1}-2.
+$$
+
+The restriction of the snake to each fibre is an induced linear forest, and therefore occupies at most $2^{k-1}$ sites. Suppose every occupied fibre attains this capacity. In a half-full induced linear forest of dimension at least five, the edge count in each coordinate direction is even. This follows from the six five-dimensional types and their extension by alternating layers in higher dimensions. Each of the $k$ internal directions therefore occurs an even number of times in the whole snake. For each displayed direction, group crossings by the adjacent pair of fibres they join. If both fibres are occupied, their union is a half-full induced linear forest in $Q_{k+1}$, so its count in the joining direction is even too. Summing over the pairs shows that every direction occurs an even number of times. Traversing the snake would return to its starting vertex. Its endpoints are distinct, proving the bound. [Six types and their edge counts](../../308-rebuilding-two-arms/theory/README.md)
+
+In particular, every nine-dimensional snake of at least 191 edges visits all four bit patterns on every pair of coordinates, at least seven of eight on every triple, and at least thirteen of sixteen on every quadruple. In eight dimensions the same argument already forces both the 96- and 98-edge snakes to visit all four patterns on every pair and at least seven on every triple. A pattern restriction of this kind applies regardless of the construction used to obtain the snake.
+
+There is a stronger direct bound on two of the displayed coordinates in $Q_9$. If their projection omits a pattern, one of the two parallel eight-dimensional facets contains sites in just one $Q_7$ fibre (at most 64). Its opposite facet contains at most 121. Such a path has at most 185 vertices and 184 edges. Hence **every snake of at least 185 edges visits all four patterns on every pair**. For a triple, if two distinct omitted patterns agree at any bit, the facet with that bit value meets at most two $Q_6$ fibres (at most 64 sites in total). The same bound of 184 edges follows. Consequently, from 185 edges onwards any two missing triple patterns must be antipodal. [Universal 121-site facet bound](../../311-changing-a-parity-class/theory/arbitrary122.md)
+
+When three coordinates can be redrawn freely, the four colours are the four antipodal pairs of the hidden $Q_3$. A completed trace using at most three colours would occupy at most six hidden patterns. Thus whenever seven-pattern coverage is compulsory, the graph of every valid projected trace has chromatic number exactly four. [Equivalence of colouring and induced reconstruction](../../306-joining-interior-segments/colour/README.md)
+
+All 131 archived 191-edge nine-cube snakes visit **all sixteen** patterns on every choice of four coordinates. So do all eleven 96-edge eight-cube donors and Carlson's 98-edge snake. Thus full four-coordinate coverage alone does not distinguish these shorter donors from the optimum in eight dimensions. The universal guarantee for a possible new nine-cube record is thirteen. [Coordinate-by-coordinate census](archive.json) · [Enumeration](archive.py)

@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| Can two rebuilt connections recover all the 191-edge records, and which coordinate patterns must a longer snake visit? | [313. Two connections, coordinate coverage and hidden-coordinate reconstruction](313-three-coordinate-intervals/README.md) |
 | How many vertices must change on each parity of a 191-edge donor, and how balanced must a longer snake be? | [310. Parity reconstruction, facet occupancy and shortest marked paths](310-recombining-missing-face-snakes/README.md) |
 | How far can the parity sites of a shorter donor lie from an optimum? | [311. Four omissions in nine dimensions and the exact comparison in eight](311-changing-a-parity-class/README.md) |
 | Which interval lifts recover the eight-cube optimum, and can they reach 192 edges in the nine-cube? | [312. Exact one- and two-coordinate interval lifts](312-lifting-a-donor-interval/README.md) |
