@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 305, 2 December 2026}
+\date{Research state after round 306, 2 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -142,6 +142,11 @@ Among snakes of at least 191 edges, the 131 archived shapes are
 exactly those whose every 14-edge segment occurs, up to isometry
 and reversal, in one of those shapes. Every 150-edge interval of a
 192-edge target must contain a missing 15-edge segment.
+
+Joining two arbitrary segments of the 1,173 archived paths has exact maximum 191.
+At 190 edges and above, membership in this archive can be recognised from
+one 168-edge interval projected onto six coordinates. An explicit graph
+on the projected positions reconstructs all lifts by four-colouring.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -13741,6 +13746,410 @@ in $Q_8$. Among the eight 96-edge donors outside Carlson's
 98-edge snake, a 79-edge terminal piece and an 18-edge arbitrary
 piece admit one induced placement in 13,216 rooted pairs. One
 free endpoint step recovers the 98-edge snake.
+
+\subsection{The maximum for two inherited pieces}
+\label{sec:two-pieces306}
+
+\begin{theorem}[Two arbitrary pieces of the full donor archive]
+\label{thm:two-pieces306}
+The maximum length of a snake obtained by joining two nonempty
+segments of the 1,042 archived 190-edge and 131 archived
+191-edge snakes in $Q_9$ is 191 edges. Both segments may occur
+anywhere in their donors and may be independently translated,
+reversed and permuted in their coordinates.
+\end{theorem}
+\begin{proof}
+In a proposed 192-edge join, the shorter piece has length $j$
+with $33\le j\le96$, since no single donor segment can exceed
+159 edges in a snake of this length. For an integer $a$, keep
+the $a$ edges nearest the join on the shorter side and the
+$180-a$ nearest edges on the longer side. Both are available
+precisely when $a\le j\le a+12$. All relevant integers $j$ are
+covered by taking $a=33,46,59,72,85$.
+
+At each of these five splits, root both donor segments at their
+common site and try every relative coordinate placement avoiding
+a repeated site or a chord. From each resulting 180-edge core,
+grow both free ends by all legal steps up to 192, including all
+distributions of twelve outside edges. Across the five splits
+there were 4,121,690,988 rooted pairs, 180,938 induced
+placements, 121,962 distinct cores counted separately at each
+split and 2,616,409 free-growth visits. Each split recovered all
+1,042 archived 190-edge and 131 archived 191-edge shapes and no
+other shape at those lengths. None reached 192. Shaving the
+ends of any longer join gives a 192-edge join of two nonempty
+donor segments, since segments can be shortened to arbitrary
+positive lengths. A split of an archived 191-edge snake itself
+attains the bound.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/joins/coverage.json}{Coverage by split and finite decisions}.
+\end{proof}
+
+In particular a 192-edge snake must require at least three
+donor pieces. Its longest initial and final donor runs together
+have at most 191 edges. In a 191-edge interval of such a
+snake, a two-piece decomposition could have shorter piece of
+length only 32, 45, 58, 71 or 84: the other lengths already
+contain one of the five excluded cores.
+In eight dimensions the eight suboptimal donors used in the
+preceding section admit one induced $18+79$ placement among
+118,000 rooted pairs. A final free step recovers Carlson's 98.
+
+\subsection{Reconstructing the omitted coordinates}
+\label{sec:fibres306}
+
+Write a cube vertex as $(v,a)$ with $v\in Q_{n-k}$ and
+$a\in Q_k$. Vertices with the same $v$ form its fibre.
+For a proposed ordered path of length $L$, retain the full sequence
+$v_0,\ldots,v_L$ of projected vertices, including repetitions.
+Consecutive projected vertices must coincide or be adjacent.
+An equality records a step within a fibre. An adjacency records a
+step in a retained coordinate and preserves $a$.
+
+\begin{theorem}[Reconstruction from three omitted coordinates]
+\label{thm:four-colours306}
+For any $n\ge3$ and such a projected sequence, construct a graph
+as follows. Assign a parity to the first omitted-coordinate triple.
+Toggle this parity just when the projected positions coincide.
+Attach a colour variable to each position.
+\begin{enumerate}
+\item For consecutive positions, identify their variables if the
+base vertices differ. Require unequal colours if the base vertices
+coincide.
+\item For nonconsecutive positions at the same base vertex,
+require unequal colours if their assigned parities agree.
+Identify the variables if the parities differ.
+\item For nonconsecutive positions at adjacent base vertices,
+require unequal colours if the parities agree.
+\end{enumerate}
+Contract all identified variables and add an edge for each required
+inequality. The induced lifts of the sequence with the assigned
+initial parity are in bijection with the proper labelled
+four-colourings of this graph. A loop precludes a lift.
+In particular, if $H$ is the contracted graph, the number of
+ordered lifts in fixed coordinates is $2\chi_H(4)$, where
+$\chi_H$ denotes the chromatic polynomial.
+\end{theorem}
+\begin{proof}
+Use the four antipodal pairs in $Q_3$ as colours.
+A colour and a parity specify a unique corner. Corners with the
+same parity and different colours have distance two. Corners of
+opposite parity have distance three if their colours agree and
+distance one otherwise. Within one fibre, these distances give
+exactly the required edge or separation in the first two rules.
+Across adjacent base vertices, a lifted edge occurs exactly when
+the two corners coincide. Rule three excludes any such chord;
+rule one fixes the corners on each prescribed base edge.
+Base vertices at distance at least two need no constraint.
+Thus every colouring reconstructs a unique sequence with distinct
+vertices, all its prescribed edges and no chord. Conversely every
+induced lift supplies each equality and inequality in the
+construction. Reversing the initial parity leaves the constraint
+graph unchanged and yields disjoint lifts.
+\end{proof}
+
+\begin{corollary}[Colourings up to private cube symmetry]
+\label{cor:orbit-colour306}
+If $L>a(n-2)$, the number of ordered lifts of a given projection
+up to isometries acting only in its three omitted coordinates is
+$\chi_H(4)/24$. In $Q_9$ this applies whenever $L>50$.
+If exactly three colours are used, the private corners lie on
+an induced six-cycle.
+\end{corollary}
+\begin{proof}
+Two antipodal pairs induce two disjoint edges in $Q_3$. With at
+most two colours, the connected set of private corners used by
+a path lies on one of these edges, so the path lies in a copy
+of $Q_{n-2}$. Three antipodal pairs induce a six-cycle.
+All permutations of the four antipodal-pair colours, and either
+choice of whether to interchange the parities, preserve the
+distance table in the preceding proof. They therefore give
+exactly the 48 isometries of the private cube. A colour
+permutation fixing three used colours fixes all four. Thus each
+ordered lift of a fixed projection of the stated length has an
+orbit of 48, and Theorem~\ref{thm:four-colours306} gives the count.
+\end{proof}
+
+For example, omit three coordinates of $Q_4$ and prescribe the
+base sequence $0,0,0,0,0,1,1,1$. An induced four-edge prefix
+in the first copy of $Q_3$ can be put in the order $0,1,3,7,6$:
+its first two coordinate choices must differ, its third must
+use the remaining axis and its fourth must use the first axis
+to avoid a chord. Crossing at corner 6 leaves two available
+neighbours in the second copy, 2 and 4. From 2 every further
+neighbour is an occupied first-copy corner or the preceding
+corner. From 4 the only unused continuation is 5. The resulting
+$Q_4$ vertices in binary integer notation are
+\[
+                   0,1,3,7,6,14,12,13.
+\]
+There are eight possible initial private corners and six orders
+of the three axes, giving exactly 48 ordered lifts. Thus
+$\chi_H(4)=24$ for this seven-edge example. For a general base
+sequence, removing a graph vertex of degree at most three
+preserves four-colourability. In reverse removal order there
+is always a colour available. In particular an empty 4-core
+constructs a lift without backtracking, provided there is no
+loop.
+
+For $k=2$ there are two corners of each parity. Every pair of
+opposite parities is adjacent. Assign parities by the same toggle
+rule. A nonconsecutive pair at the same base site and opposite
+parities precludes a lift. Contract each run of ordinary base
+edges to a variable. For each parity separately, impose an
+inequality between the variables of nonconsecutive positions at
+equal or adjacent base sites with that parity. Consecutive
+positions within a fibre impose no colour constraint.
+These two graphs have a lift precisely when both are bipartite,
+with a loop counting as an obstruction. At fixed initial parity
+the number of lifts is $2^b$, where $b$ is the total number of
+connected components, including isolated variables. This follows
+from the two choices of colour at each component and the distance
+table of the square.
+
+\begin{proposition}[Visits to a three-dimensional fibre]
+\label{prop:cubic-visits306}
+Compress each maximal run of identical base vertices to one visit.
+If a base site is visited $c$ times, then $c\le4$. At that site
+the maximum possible number of within-fibre steps is respectively
+$4,2,0,0$ for $c=1,2,3,4$, considering the fibre alone.
+\end{proposition}
+\begin{proof}
+The occupied corners induce a union of $c$ disjoint paths, including
+single vertices. One corner per component is an independent set,
+of size at most four by a perfect matching of $Q_3$. Any six
+corners span at least six edges, since deleting two vertices
+removes at most six of the twelve edges of $Q_3$. Thus at most
+five corners can occur. For five corners and at least two
+components there are at most three surviving edges. Deleting
+three vertices leaves exactly three edges plus the number of
+edges on the deleted set. The three deleted vertices must
+therefore be independent. Any independent triple in $Q_3$
+has one parity, because a corner and its antipode have no common
+third corner nonadjacent to both. The surviving corner of that
+parity then has degree three, a contradiction. Finally, the two
+corners at distance at least two from both ends of an edge are
+the ends of its opposite parallel edge. Hence four corners with
+three components cannot contain the one edge they would require.
+A five-corner induced path, two opposite parallel edges, and
+independent sets of three or four corners attain the four bounds.
+\end{proof}
+
+For two omitted coordinates the traversal order of the base
+edges can also be freed. Prescribe a connected multigraph $M$
+on visited vertices of $Q_{n-2}$, with each base edge $uv$ used
+$h_{uv}$ times. Use $h_{uv}=0$ for neighbouring vertices whose
+edge is absent. Prescribe endpoint counts $e_u$ at the visited
+vertices, with $\sum_u e_u=2$. Both endpoints may lie in the
+same fibre. We consider snakes with at least one edge.
+
+\begin{theorem}[Reconstruction from an unordered square projection]
+\label{thm:square-masks306}
+Set $c_u=(\deg_M(u)+e_u)/2$. An induced lift exists exactly when
+each $c_u$ is 1 or 2 and the following choices are possible.
+At $c_u=1$ choose one corner, an edge, or a three-corner path
+of the square as $A_u$. At $c_u=2$ choose either opposite
+pair. Require $|A_u\cap A_v|=h_{uv}$ for every neighbouring
+pair of visited base vertices. Join corners within each $A_u$
+by its induced edges, and join equal corners across adjacent
+fibres. The resulting graph must be connected and have maximum
+degree at most two. Its length is
+\[
+  |E(M)|+\sum_{u:c_u=1}(|A_u|-1).
+\]
+Every induced lift of $M$ is obtained by this construction,
+allowing all orders compatible with the prescribed crossings.
+\end{theorem}
+\begin{proof}
+Every visit to $u$ is a path in its fibre, bounded at its two
+ends by a crossing or by an endpoint of the full snake.
+This gives $2c_u=\deg_M(u)+e_u$. Distinct visits have neither a
+common vertex nor a joining edge inside the fibre. A square
+therefore admits just the twelve single-visit choices and two
+double-visit choices listed above. Horizontal adjacencies
+correspond exactly to common corners in adjacent fibres.
+Conversely, any selection satisfying the intersection conditions
+constructs the full induced graph on the chosen vertices.
+Its internal edge count is $\sum_u(|A_u|-c_u)$; adding
+$|E(M)|$ gives one fewer edge than vertices because
+$\sum_u c_u=|E(M)|+1$. Connectedness and the degree bound
+therefore give a path. Within fibre $u$ the sum of the differences
+between two and each chosen vertex's degree equals
+$2c_u-\deg_M(u)=e_u$, so the endpoints occur in their prescribed
+fibres. This also proves the length formula.
+\end{proof}
+
+\begin{theorem}[A matching bound for all orders of the crossings]
+\label{thm:square-matching306}
+For each single-visit site $u$ set
+\[
+ b_u=\min\bigl(\{2\}\cup
+       \{h_{uv}:v\sim u,\ c_v=2\}\bigr).
+\]
+Make $b_u$ vertices $(u,1),\ldots,(u,b_u)$.
+For two neighbouring single-visit sites $u,v$, join $(u,i)$ to
+$(v,j)$ if $i+j>2+h_{uv}$. Write $N=\sum b_u$ and let
+$\nu$ be the maximum matching size of this bipartite graph.
+Then every induced lift of the prescribed multigraph satisfies
+\[
+                         L\le |E(M)|+N-\nu .
+\]
+Every matching, including a nonmaximum matching, certifies the
+corresponding bound. The maximum matching gives the exact optimum
+of the stated pairwise size inequalities.
+\end{theorem}
+\begin{proof}
+Write $x_u=|A_u|-1$ at single-visit sites. For two such sites
+$|A_u|+|A_v|\le4+h_{uv}$, so $x_u+x_v\le2+h_{uv}$.
+At a double-visit neighbour the opposite pair intersects every
+square edge once. A three-corner path meets it either in both
+endpoints or only at the middle corner. The latter already has
+two internal neighbours and would acquire a third neighbour.
+Thus $x_u\le h_{uv}$ in all feasible cases. Two double-visit
+neighbours must have equal diagonals if their multiplicity is two
+and opposite diagonals if it is zero; any other multiplicity is
+impossible.
+
+Choosing levels $1,\ldots,x_u$ at each single site now gives an
+independent set of $\sum x_u$ vertices in the auxiliary graph.
+In the converse direction any independent set can be pushed down
+to these initial levels without loss of size. Indeed, lower
+levels have fewer conflict neighbours. The resulting choices
+satisfy all the size inequalities. The auxiliary graph is
+bipartite by base parity. By K\H{o}nig's theorem its independence
+number is $N-\nu$. Substitution into the length formula proves
+the bound. Additional mask and connectivity constraints in
+Theorem~\ref{thm:square-masks306} may reduce the attainable
+length further.
+\end{proof}
+
+The same method applies when the fibre is any finite simple
+graph $F$ and the base is bipartite. In each fibre choose a
+vertex set inducing a union of $c_u$ disjoint paths, where
+$c_u=(\deg_M(u)+e_u)/2$. The intersection and connectivity
+conditions in Theorem~\ref{thm:square-masks306} still reconstruct
+the full snake. The length is $|E(M)|+\sum_u x_u$ with
+$x_u=|A_u|-c_u$. To compute a bound, enumerate for each base
+edge $uv$ all pairs of locally permissible sets. Require the
+prescribed intersection size $h_{uv}$. At a shared corner the
+internal degree in either fibre can be at most one, since the
+crossing already uses one incident edge. This applies also to
+neighbouring occupied sites with zero prescribed crossings.
+
+For each site retain levels up to the largest value achievable
+locally and separately at every incident pair. Join levels
+$(u,i)$ and $(v,j)$ whenever no admissible pair has both
+$x_u\ge i$ and $x_v\ge j$. With $N$ retained levels, the bound is
+again $|E(M)|+N-\nu$. The proof is unchanged: any selection of
+levels can be pushed down to an initial interval, and a maximum
+matching gives the exact best total under the resulting pairwise
+inequalities. This calculation uses at most 256 candidate sets
+per site when $F=Q_3$. Connectivity and simultaneous compatibility
+of the actual sets can be imposed in the subsequent reconstruction.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/matching}{Fibre sets and matching bounds}.
+
+\begin{theorem}[A transition change on at least four coordinates]
+\label{thm:insert306}
+Align a 192-edge snake in $Q_9$ with any archived 191-edge snake
+by removing one transition from the longer word. After any
+coordinate renaming and choice of direction for either path,
+at least four distinct coordinate labels occur among the old
+and new labels of the mismatching aligned positions. The
+removed transition contributes no label to this count.
+\end{theorem}
+\begin{proof}
+If three labels included every mismatch, project away those
+three axes. The two projected transition words would agree at
+all aligned positions. The additional transition would either
+be within a fibre or travel in one of the six retained axes;
+in the second case translate the subsequent projected suffix
+by that unit vector. Each of the 131 donors, 84 triples and
+192 insertion slots therefore has exactly seven projected choices.
+For each resulting sequence build the graph of
+Theorem~\ref{thm:four-colours306} and search all proper
+four-colourings up to colour renaming. Of the 14,789,376
+sequences, 14,722,449 gave a loop. The other 66,927 graphs
+were exhaustively decided with 550,615 search nodes and none
+was four-colourable. Any alignment using at most three labels
+would have supplied a colouring in this enumeration.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/colour}{Projected insertions and colouring decisions}.
+\end{proof}
+
+In $Q_8$, projecting the 96-edge donor numbered 15 away from
+axes 0, 1 and 3 and inserting two within-fibre steps at slot 95
+produces a colourable projection. Its reconstructed 98-edge
+path is isometric to Carlson's optimum.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/colour/q8-two-0-3-axes0-255-cap5000.json}{All 99 vertices of the positive construction}.
+As a separate finite check of the colour theorem, summing
+labelled colourings over all ordered one-coordinate projections
+in $Q_4$ yields 384 ordered snakes of length seven and none of
+length eight. Direct vertex enumeration gives the same count
+at every length from zero through eight.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/matching/four-cube.json}{Complete four-cube calculation}.
+
+For all 1,173 nine-dimensional donors, keep each projected
+crossing multigraph and its endpoint counts. Over the 42,228
+two-coordinate omissions, matching alone excludes 192 for
+948 donor and coordinate choices. For 357 choices from
+190-edge donors it gives exactly 190, and for seven choices
+from 191-edge donors it gives exactly 191. The source paths
+attain these values, so they are exact reconstruction bounds
+even when the order of the crossings is free. Among 98,532
+three-coordinate omissions, nine 190-edge donors admit a
+matching bound of 191 for one choice each. In $Q_8$, matching
+for two omitted coordinates excludes 98 for thirteen choices
+across the eleven 96-edge donors. In three of them the bound
+is 96 and is attained at the original path.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/matching}{Per-projection bounds and attaining donors}.
+
+\begin{theorem}[Recognition from a projected 168-edge interval]
+\label{thm:projected168306}
+Among snakes in $Q_9$ of at least 190 edges, the following
+criterion recognises precisely the 1,173 archived 190- and
+191-edge shapes. Some 168-edge interval, after omitting three
+coordinates, has the same ordered projected vertices as an
+interval from one of the donors, including repeated positions.
+The criterion allows cube isometries and reversal.
+\end{theorem}
+\begin{proof}
+For each donor interval and each triple of omitted coordinates,
+construct the graph of Theorem~\ref{thm:four-colours306} and
+enumerate its proper colourings up to private symmetry. From
+every reconstructed core grow both ends freely up to 192 edges,
+trying all distributions of the exterior edges. The 2,277,240
+projected cases gave 40,496,680 colouring search nodes and
+19,070,412 free-growth nodes. The searches finished in all
+cases. The only shapes recovered at 190 and 191 were precisely
+the members of the archive, and no extension reached 192.
+Every donor supplies a core of its own. A longer snake with
+such a core could be shortened to 192 while retaining the core.
+This proves both directions.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/colour}{All projected intervals and arbitrary terminal extensions}.
+\end{proof}
+Consequently every one of the 25 consecutive 168-edge intervals
+in a prospective 192-edge snake must differ from every aligned
+168-edge donor interval in at least four axis labels, counting
+both labels in each mismatched position. Otherwise omitting the
+three axes containing all mismatches would give the forbidden
+projection. This local conclusion applies without inserting or
+removing a transition.
+
+A different change exchanges the two successive transition
+axes on either side of a chosen internal position. Allow a
+single simultaneous collection of these square-corner moves,
+using both parities, and regrow both outer ends freely. In
+any 192-edge snake an interval inherited in this way from one
+of the 1,173 donors has at most 179 edges. The calculation
+exhausted all 24,895 source intervals of lengths 180 and 181
+in 1,352,988 terminal-extension visits. Longer intervals contain
+an interval of one of these two lengths with both tips retained
+by the shortening lemma for disjoint adjacent swaps.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/parity}{Square-corner implications, shortening argument and exact decisions}.
+
+Among 1,434 189-edge parents outside the consecutive windows of
+the archived longer paths, 17 admit a construction reaching
+190 by square-corner changes and endpoint growth. All resulting
+190-edge shapes belong to the archive.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/parity/facet189-outside-190-trim0-0-1434-cap0.json}{Positive nine-dimensional constructions from outside the donor windows}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 305, 2 December 2026}
+\date{Research state after round 306, 2 December 2026}
 \begin{document}
 \maketitle
 
@@ -2384,6 +2384,85 @@ method joins 79 and 18 edges from two of the eight outside
 96-edge donors, then adds one edge to reach Carlson's 98.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/305-rebuilding-the-middle/construct}{Two-piece middle constructions and endpoint extensions}.
 
+\section{Rebuilding a path after omitting three coordinates}
+
+Joining two arbitrary pieces from the 1,173 archived 190- and
+191-edge snakes has exact maximum 191. For a proposed 192-edge
+join, the shorter piece would have 33 through 96 edges. Five
+choices of a 180-edge interval around the join cover all those
+splits. Each interval was allowed to grow at both ends in all
+ways. Every archived 191-edge shape was recovered, and no
+longer path occurred.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/joins/coverage.json}{The five searches and the cuts they cover}.
+
+A proposed nine-dimensional snake can be specified first by its
+ordered projection to six coordinates. Record a repeated position
+whenever the path takes a step in one of the three omitted
+coordinates. The eight possible corners of these three coordinates
+fall into four antipodal pairs. A choice of pair and parity
+identifies the corner exactly. Starting from either parity, toggle
+it at each repeated base position.
+
+This gives a four-colour problem. Consecutive positions at distinct
+base sites must have the same colour; a step at the same site must
+change colour. For two nonconsecutive positions at the same site,
+equal parity requires different colours, while opposite parity
+requires the same colour so that the corners are antipodes.
+At neighbouring base sites, nonconsecutive positions of equal
+parity must also have different colours. These are all the
+constraints. Contracting the required equal colours and choosing
+a proper four-colouring constructs the full snake in path order.
+
+For a four-dimensional example, keep just one coordinate and
+prescribe its successive values as $0,0,0,0,0,1,1,1$.
+One lifted snake, writing each four-bit vertex as an integer,
+is $0,1,3,7,6,14,12,13$. Its first five vertices occupy
+one three-dimensional face. It crosses at 6 and takes two
+further edges in the opposite face. There are exactly 48 such
+ordered lifts, all equivalent under symmetries of the three
+omitted coordinates.
+
+This construction recovers Carlson's 98-edge snake from a
+96-edge donor by inserting two steps in the three omitted
+coordinates and choosing a new four-colouring. In nine
+dimensions, take any of the 131 archived 191-edge snakes.
+Insert one transition anywhere, allowing it to use any axis,
+and permit every other aligned transition among three chosen
+axes to change freely. All 14,789,376 projected possibilities
+fail. Thus after aligning a 192-edge path with an archived
+191-edge path by deleting one step, the mismatching positions
+must involve at least four distinct axis labels, counting the
+old and new labels together.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/colour}{The 98-edge construction and the nine-dimensional exclusions}.
+
+There is also a reconstruction that forgets two coordinates and
+retains the numbers of crossings of the seven-dimensional base
+edges, in any order. A site visited twice must occupy opposite
+corners of its square. One visit may occupy one corner, an edge
+or three corners. Neighbouring squares must share exactly as many
+corner labels as the prescribed number of crossings. The chosen
+vertices give the required snake precisely when they form a
+connected graph of maximum degree two with the prescribed
+visits and endpoint counts. A bipartite matching bounds how
+many further edges the single visits can use among all possible
+orders of the crossings.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments}{Construction records}.
+
+In fact, for a snake of at least 190 edges, a single projected
+168-edge interval recognises membership in the 1,173-path archive.
+Forget three coordinates and compare every position of the
+interval with a donor interval, including repeated positions.
+If the projections agree after alignment, the whole snake is one
+of the recorded shapes. All colourings and both free ends were
+examined across 2,277,240 projected cases. Thus every one of the
+25 such intervals of a proposed 192-edge snake must differ from
+every aligned donor interval in at least four axis labels.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/colour}{Projected intervals, recolourings and extensions}.
+Rebuilding both ends after a simultaneous change of corners
+across coordinate squares gives a separate limit. At most 179
+consecutive edges of a 192-edge snake can be obtained by these
+changes from any archived donor interval.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -2406,7 +2485,7 @@ The written-source review of both manuscripts includes
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 305.
+in the companion manuscript and milestones through round 306.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

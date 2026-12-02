@@ -6,6 +6,10 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+## Which six coordinates determine an archived snake?
+
+Among all nine-dimensional snakes of at least 190 edges, the 1,173 archived shapes are exactly those with even one 168-edge interval that matches an archived interval after three coordinates are omitted. Both tails and all three omitted coordinates are free. The proof turns the missing coordinates into four colours. Independently, joining any two archived pieces under arbitrary cube symmetries has exact maximum 191. [Round 306 proof, constructions and counts](milestones/306-joining-interior-segments/README.md)
+
 ## Which short segment must change to reach 192?
 
 The longest initial and final segments of a prospective 192-edge snake that occur anywhere in the 131 archived 191-edge snakes must leave at least **five consecutive edges** between them. The two ends may be copied from different donors under any cube symmetries. Both a three-edge and a four-edge middle were exhausted at every possible split. [Round 305 theorem and constructions](milestones/305-rebuilding-the-middle/README.md)

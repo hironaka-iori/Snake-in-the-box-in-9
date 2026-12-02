@@ -342,3 +342,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 303 | [Rebuilding both ends around a locally reconstructed 150-edge middle](303-regrowing-local-arms/README.md) |
 | 304 | [Counting missing transition windows and rebuilding the intervening edges](304-missing-windows/README.md) |
 | 305 | [Rebuilding the middle between two inherited arms](305-rebuilding-the-middle/README.md) |
+| 306 | [Reconstructing a snake from six coordinates](306-joining-interior-segments/README.md) |
