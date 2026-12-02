@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 299, 2 December 2026}
+\date{Research state after round 300, 2 December 2026}
 \begin{document}
 \maketitle
 
@@ -2127,6 +2127,119 @@ the first endpoint's side intact. Removing the first leaves the
 opposite facet intact. Joining those facets reconstructs the
 snake from its two overlapping, one-edge-shorter paths.
 
+\section{Recognising a long coil from a 188-edge arc}
+A 188-edge window is \emph{recognised} if some coordinate split
+has both occupied facets in the closed catalogue of 22,526
+patterns. Exactly 6,558 path shapes satisfy this condition.
+Adding up to four vertices at either end in every possible
+allocation gives at most 191 edges for each. Consequently
+\textbf{each of the five 188-edge windows in a 192-edge path must
+have a facet outside the catalogue in every one of the nine
+coordinates}. These are 45 necessary conditions on any proposed
+192-edge snake. Of the 131 archived 191-edge shapes, 129 contain
+a recognised window. The exceptions are archive rows 127 and 128
+when counted from zero. For both, all four windows pass this
+outside-catalogue condition even though the whole path belongs to
+the archive. Within the archive they can also be identified by
+endpoint distance seven and the sorted coordinate step counts
+\((2,3,7,19,21,25,29,33,52)\).
+
+Cycles give a different result. An induced cycle is also called a
+\emph{coil}. \textbf{Among all coils of at least 192 edges, the
+published 192-edge coil is characterised by having even one
+recognised 188-edge arc.} All 192 positions around that coil
+qualify. A different 192-edge coil would have to pass
+\(192\cdot9=1{,}728\) outside-catalogue conditions.
+
+To see how an arc closes, choose a legal first addition at each
+end. For each new tip, list the possible second sites that are
+unoccupied and touch no vertex of the original arc. A site shared
+by the two lists closes a coil. A site exclusive to each list
+instead gives an induced path with two new vertices at each end.
+The two exclusive sites have the same parity and cannot be
+adjacent. Thus a 192-edge path exists precisely when some 188-edge
+path admits a pair of first tips with an exclusive second site
+at each end.
+
+Only 96 of the 6,558 recognised shapes permit two successive
+additions at both ends considered separately. All 114 possible
+pairs of arms clash: in 96 the outer sites coincide and in 18
+one additional edge joins the arms. Every resulting coil maps
+explicitly onto the published example. A longer coil would have at
+least 194 edges, and any recognised arc on it could extend to an
+induced 192-edge path. In eight dimensions the central 94-edge
+path of Carlson's 98-edge snake does have two compatible
+two-step arms, reconstructing that snake.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/300-recutting-188/tips}{Counts, exceptional 191-edge paths and coil isometries}.
+
+The catalogue can now be enlarged by admitting the 6,558 shorter
+paths in a construction tree, while allowing at most one 188-edge
+node on each branch and keeping every other node at 189 edges or
+more. Repeated joins add 156, 54, 16 and 7 new 189-edge shapes,
+then no further shapes. The result contains 54,079 facet patterns
+and 10,580 paths up to isometry, including precisely the original
+1,042 shapes at 190 and 131 at 191. Thus a facet construction of
+a new path of at least 190 edges must pass through a path of at
+most 187 edges or use two 188-edge paths on the same branch.
+The 45 window conditions above refer to the original catalogue
+of 22,526 facet patterns.
+Growing the 233 additional 189-edge shapes directly at their
+ends also gives no 192-edge path.
+
+Endpoint growth also rules out every 188-edge window of the
+original 3,789 closed snakes. There are 5,268 such windows up to
+symmetry. Together with the recognised shapes, the two families
+give 8,235 different 188-edge paths that a 192-edge snake must
+avoid as consecutive subpaths. In particular it can share at most
+187 consecutive edges with any of those 3,789 snakes.
+
+The recognised paths also constrain which vertices a 192-edge
+snake can occupy, even if it visits them in an entirely different
+order. Each 188-edge source has 95 vertices of one parity and 94
+of the other. A 192-edge path has 97 of one parity and 96 of the
+other. Retaining all 95 source vertices of the larger class would
+therefore require adding either one or two sites of that parity.
+Both possibilities were exhaustively excluded with the opposite
+parity free. Thus a 192-edge path must omit at least one of the
+95 sites of every recognised source in any placement, and must
+use at least five sites outside that source. In the 189-edge
+return from the first 64 sampled shorter parents, the same
+omission holds for both 95-site colour classes separately.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/300-recutting-188/free}{Parity calculations and proof records}.
+
+Finally, split a 192-edge snake at its middle vertex. Its two
+96-edge arms are paths in the full nine-dimensional cube, rooted
+at the middle. At least one arm must differ from every rooted
+96-edge segment in the 131 archived 191-edge snakes, even after
+reordering or flipping coordinates. The archive gives 4,374
+different rooted arms. Checking all 9,568,125 unordered pairs
+shows that no relative placement joins two of them into an
+induced 192-edge path.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/300-recutting-188/arms}{Unrestricted central-arm enumeration}.
+
+Even replacing one vertex of each donor arm independently, while
+keeping its other vertices in order, cannot produce a 192-edge
+join. The substitutions give 33,090 additional rooted arms. Every
+pair involving them was checked in the full cube.
+
+\section{Recognition from 15-edge segments}
+Write down the coordinate flipped by each edge of a path. Two
+segments have the same shape if these lists agree after renaming
+the coordinates, with reversal allowed. \textbf{Among all snakes
+of at least 191 edges, the 131 archived examples are exactly
+those whose every 15-edge segment occurs in the archive.}
+Different segments may match different donors in different
+orientations. Enumerating all induced paths allowed by these
+local matches gives exactly the archived 131 at 191 edges and
+none at 192. The search and an independent enumeration each
+counted 1,121,222,868 directed paths from 15 through 192 edges.
+
+Every 192-edge snake must therefore contain a new 15-edge segment.
+If it contains no new 14-edge segment, its new 15-edge segment
+must be one of just 33 shapes. Each has an archived 14-edge prefix
+and suffix. The list gives both donor locations for every shape.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/300-recutting-188/arms/departures-15.json}{The 33 possible local departures}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -2148,7 +2261,7 @@ The written-source review through Round 293 covers both manuscripts.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 299.
+in the companion manuscript and milestones through round 300.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

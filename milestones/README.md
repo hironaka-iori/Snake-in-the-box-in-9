@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| Which 188-edge segments force a coil or exclude a longer snake, even after reordering one parity class? | [300. Reconstruction from 188 edges](300-recutting-188/README.md) |
 | Which 189-edge segments exclude a longer snake, and how far must a facet construction descend? | [299. Recognition from a shorter segment](299-generated-facets/README.md) |
 | How far must a facet join descend before it can introduce a new shape? | [298. Exact census of pairs of facet forests](298-facet-reconstruction/README.md) |
 | How many coordinates must change to improve a 191-edge snake? | [297. Coordinate-face reconstruction](297-bridge-48/README.md) |

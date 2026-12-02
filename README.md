@@ -6,7 +6,13 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+## Which short segment must change to reach 192?
+
+Any 192-edge snake must contain a 15-edge segment absent from all 131 archived 191-edge snakes, even up to reversal and cube symmetry. If every 14-edge segment still occurs, at least one 15-edge segment must be one of 33 explicitly listed shapes. [Round 300 result and reconstruction proof](milestones/300-recutting-188/README.md) · [The 33 shapes](milestones/300-recutting-188/arms/departures-15.json)
+
 ## Recognising the archive by a single coordinate split
+
+Every 192-edge snake must omit at least one of the 95 majority-parity vertices of each of 6,558 specified 188-edge snakes, in every placement. This remains true even when the visiting order and all vertices of the other parity are free. Among these 6,558 shapes, exactly 96 admit two further edges separately at either end. They are precisely the 188-edge arcs of the published 192-edge coil. [Round 300 theorem and independent census](milestones/300-recutting-188/README.md)
 
 A 191-edge snake is one of the 131 archived shapes exactly when it contains a 189-edge segment whose two occupied halves in some coordinate direction both occur in the final catalogue of 22,526 facet shapes. Every hypothetical 192-edge snake must avoid this condition for each of its four 189-edge windows in all nine directions. Repeated facet joining, with all intermediates at least 189 edges long, reaches exactly 3,789 shapes. Its maximum is 191. Every record improvement by this construction must pass through 188 edges or fewer. [Round 299 theorem and complete census](milestones/299-generated-facets/README.md)
 

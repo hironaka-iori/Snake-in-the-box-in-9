@@ -1,6 +1,6 @@
 # Other construction routes
 
-The [active route](ACTIVE.md) retains one intact parent. The following alternatives were recorded for later comparison.
+The [active route](ACTIVE.md) rebuilds arms in the full cube. The following alternatives were recorded for later comparison.
 
 | Approach | Evidence and next question |
 |---|---|
@@ -15,3 +15,7 @@ The [active route](ACTIVE.md) retains one intact parent. The following alternati
 ## Retaining the central 89 edges
 
 The 192-edge case left by Round 284 has odd endpoints and omits the old left neighbour of the central 89-edge interval. Its two ends may grow anywhere in the nine-cube. The saved search and incomplete branch remain available if this route is resumed. [Round 284 partition](../../milestones/284-unrestricted-93-edge-middle/branches.json)
+## Further facet joins after Round 300
+
+Allow a second 188-edge intermediate on a construction branch and draw from the 54,079 available facets. Recut each additional 188-edge path in all nine directions and try the new facets at 192. The complete single-188 generation and all subsequent returns at 189 or above yield no additional 190- or 191-edge snake. [Construction-tree theorem](../../milestones/300-recutting-188/README.md)
+
