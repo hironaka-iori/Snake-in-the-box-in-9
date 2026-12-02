@@ -29,12 +29,19 @@ def main(a):
     end=min(len(donors),a.stop or len(donors));last=min((1<<dim)-1,a.last)
     assert 0<=a.start<end and 0<=a.first<=last
     name=f"{a.group}-{a.mode}-{a.start}-{end}-axes{a.first}-{last}-cap{a.cap}"
+    if a.four:name+="-four"
     rows=[];hits=[]
     with TemporaryDirectory() as raw:
         work=Path(raw);ex=work/"colour.exe";bank=work/"bank";out=work/"result"
         bank.write_text("\n".join(",".join(map(str,q)) for q in donors)+"\n",encoding="ascii")
         digest=sha256(bank.read_bytes()).hexdigest()
-        subprocess.run([CSC,"/nologo","/optimize+",f"/out:{ex}",HERE/"Colour.cs"],check=True)
+        src=HERE/"Colour.cs"; extra=[]
+        if a.four:
+            src=work/"Kernel.cs"
+            kernel=(HERE/"Colour.cs").read_text().replace("class Colour {","partial class Colour {").replace("baseDim=n-3","baseDim=n-4").replace("if(pop[axes]!=3)","if(pop[axes]!=4)").replace("Solve();","Solve4();").replace("var donors=File.ReadAllLines","Setup4();var donors=File.ReadAllLines")
+            src.write_text(kernel,encoding="ascii");extra=[HERE/"Four.cs"]
+        solver_hash=sha256(src.read_bytes()).hexdigest()
+        subprocess.run([CSC,"/nologo","/optimize+",f"/out:{ex}",src,*extra],check=True)
         subprocess.run(list(map(str,[ex,bank,dim,a.cap,a.mode,a.start,end,a.first,last,out])),check=True)
         shapes=set()
         for line in out.read_text().splitlines():
@@ -65,6 +72,9 @@ def main(a):
     report=dict(group=a.group,mode=a.mode,input_sha256=digest,source_sha256=sha256((HERE/"Colour.cs").read_bytes()).hexdigest(),
                 requested=[a.start,end],axes_masks=[a.first,last],cap=a.cap,columns=["donor","triples","projections","loops","uncolourable","unfinished","colourable","search_nodes"],
                 totals=total,rows=rows,witnesses=hits,complete_negative=len(rows)==end-a.start and total[4]==total[5]==0)
+    if a.four:
+        report.update(omitted=4,kernel_sha256=solver_hash,four_sha256=sha256((HERE/"Four.cs").read_bytes()).hexdigest())
+        report["columns"]=["donor","axis_sets","projections","direct_conflicts","unsatisfiable","unfinished","satisfiable","search_nodes"]
     (HERE/(name+".json")).write_text(json.dumps(report,separators=(",",":"))+"\n",encoding="ascii")
     print(name,total,[(h["edges"],h["archive"]) for h in hits[:4]],flush=True)
 
@@ -73,4 +83,4 @@ if __name__=="__main__":
     p.add_argument("mode",choices=["end","private","all","two","baseline"])
     p.add_argument("--start",type=int,default=0);p.add_argument("--stop",type=int)
     p.add_argument("--first",type=int,default=0);p.add_argument("--last",type=int,default=511);p.add_argument("--cap",type=int,default=100000)
-    main(p.parse_args())
+    p.add_argument("--four",action="store_true");main(p.parse_args())

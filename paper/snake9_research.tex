@@ -146,7 +146,7 @@ and reversal, in one of those shapes. Every 150-edge interval of a
 Joining two arbitrary segments of the 1,173 archived paths has exact maximum 191.
 At 190 edges and above, membership in this archive can be recognised from
 one 168-edge interval projected onto six coordinates. An explicit graph
-on the projected positions reconstructs all lifts by four-colouring.
+on the projected positions reconstructs all lifts by four-colouring. Iteration constructs 330 additional 189-edge shapes and yields an exact recognition criterion for a closed family of 4,925 snakes.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -13951,7 +13951,7 @@ of the square as $A_u$. At $c_u=2$ choose either opposite
 pair. Require $|A_u\cap A_v|=h_{uv}$ for every neighbouring
 pair of visited base vertices. Join corners within each $A_u$
 by its induced edges, and join equal corners across adjacent
-fibres. The resulting graph must be connected and have maximum
+fibres. The resulting graph must have at least two vertices, be connected and have maximum
 degree at most two. Its length is
 \[
   |E(M)|+\sum_{u:c_u=1}(|A_u|-1).
@@ -14150,6 +14150,78 @@ the archived longer paths, 17 admit a construction reaching
 190 by square-corner changes and endpoint growth. All resulting
 190-edge shapes belong to the archive.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/parity/facet189-outside-190-trim0-0-1434-cap0.json}{Positive nine-dimensional constructions from outside the donor windows}.
+
+\begin{theorem}[Closure under redrawing and recognition at 189 edges]
+\label{thm:closure306}
+Start with the 3,422 specified 189-edge paths from the facet and
+endpoint constructions, including all 1,794 distinct 189-edge
+windows of the longer archive. Retain any 168-edge interval
+projected onto six coordinates, redraw its other three
+coordinates, and grow either end freely. Permit repeated
+applications with all intermediate paths of at least 189 edges.
+Up to cube isometry and reversal, the resulting family consists
+of precisely 3,752 paths of length 189, 1,042 of length 190 and
+131 of length 191.
+
+Among all snakes of length at least 189, the following criterion
+recognises exactly those 4,925 shapes. At least one 168-edge
+interval, projected onto six coordinates, agrees position by
+position with a projected interval of one of the 3,752 paths,
+after alignment.
+\end{theorem}
+\begin{proof}
+For each new 189-edge path, enumerate its 22 interval positions
+and 84 triples of omitted coordinates. Enumerate every proper
+colouring of the corresponding graph and every admissible
+left and right extension up to length 192.
+The initial 3,422 paths yielded 278 additional 189-edge shapes.
+These produced another 52. Exhausting those 52 produced none.
+The 6,933,696 labelled projected cases required 171,306,809
+colouring search nodes and 83,982,875 end-extension nodes.
+Every case was completed. The only longer outputs were the
+1,173 archived 190- and 191-edge shapes, all of which occurred.
+Each newly admitted shape has a saved source interval,
+coordinate choice, exterior lengths and ordered vertex sequence.
+
+Every 168-edge interval of any recovered 190- or 191-edge
+path lies inside one of its 189-edge windows, which was already
+an initial source. Hence using the longer paths as intermediates
+cannot enlarge the family. A path longer than 192 that contained
+one of the projected intervals could be shortened to 192
+while retaining the interval and would have been found.
+This proves closure. For recognition, an interval matching a
+final path permits exactly the colourings and growth in this
+enumeration. Conversely each of the 3,752 paths supplies its own
+interval and each longer member contains an initial 189-edge
+window, giving the required match.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/closure/closure.json}{Generations and predecessor constructions}. \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/closure/verification.json}{Independent verification of the reconstructed paths}.
+\end{proof}
+
+One example uses the initial path numbered 10. Starting after
+its first 16 edges, retain the projection of 168 edges on
+the six coordinates other than 0, 6 and 8. One redrawing with
+seven new edges on the left and fourteen on the right gives a
+189-edge snake outside all 3,422 starting shapes. Its record
+contains all 190 vertices and the source placement.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/closure}{Constructions and verification}.
+
+Keeping a shorter projection gives explicit exits from this
+family. From 24 of the 189-edge starting paths, single
+reconstructions with a projected interval of 152 edges produced
+seven distinct 189-edge snakes outside the final 3,752.
+Theorem~\ref{thm:closure306} proves that none can be obtained by
+any sequence of 168-edge reconstructions from the starting family
+with all intermediate lengths at least 189. Each is obtained
+in one step when 152 projected edges are retained. Over all 3,752 source shapes, two independent searches give the
+exact longest one-move matches to the seven targets, in their
+recorded order, as $161,162,162,161,164,160,157$ edges. One move
+retaining 164 projected edges therefore leaves the family.
+Retaining 165 or more cannot reach any of these seven targets
+in one move. Other outside shapes at lengths 165 through 167
+of the retained interval remain open.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/closure/escape-thresholds.json}{Maximising placements}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/closure/independent-thresholds.json}{Independent threshold verification}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/colour/outside-closure.json}{Seven vertex sequences outside the closed family}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

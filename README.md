@@ -8,7 +8,7 @@ The short explanation compares 96- and 98-edge parents. The full paper gives the
 
 ## Which six coordinates determine an archived snake?
 
-Among all nine-dimensional snakes of at least 190 edges, the 1,173 archived shapes are exactly those with even one 168-edge interval that matches an archived interval after three coordinates are omitted. Both tails and all three omitted coordinates are free. The proof turns the missing coordinates into four colours. Independently, joining any two archived pieces under arbitrary cube symmetries has exact maximum 191. [Round 306 proof, constructions and counts](milestones/306-joining-interior-segments/README.md)
+Exactly 4,925 snakes of at least 189 edges have a 168-edge interval whose six-coordinate projection occurs in the final catalogue. Repeated reconstruction grew 3,422 starting shapes into 3,752 at 189 edges. It also recovered all 1,042 archived 190-edge snakes and all 131 archived 191-edge snakes. Seven explicit 189-edge constructions escape this entire family when a shorter interval is retained. [Round 306 theorem and constructive examples](milestones/306-joining-interior-segments/README.md)
 
 ## Which short segment must change to reach 192?
 

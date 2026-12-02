@@ -53,5 +53,41 @@
       "colour/grow-short-168-750-1042-step1-cap150000.json"
     ]
   },
-  "square_corner_variant_maximum_interval": 179
+  "square_corner_variant_maximum_interval": 179,
+  "iterated_three_coordinate_reconstruction": {
+    "minimum_length": 189,
+    "core_edges": 168,
+    "initial_shapes": 3422,
+    "generations": [
+      278,
+      52,
+      0
+    ],
+    "final_189": 3752,
+    "final_190": 1042,
+    "final_191": 131,
+    "total": 4925,
+    "found_192": false,
+    "verified": "closure/verification.json",
+    "seven_outside_paths": "colour/outside-closure.json"
+  },
+  "maximum_escape_core_length": {
+    "target_edges": 189,
+    "lower": 164,
+    "upper": 167,
+    "seven_individual_maxima": [
+      161,
+      162,
+      162,
+      161,
+      164,
+      160,
+      157
+    ],
+    "computed_against_189_shapes": 3752,
+    "evidence": [
+      "closure/escape-thresholds.json",
+      "closure/independent-thresholds.json"
+    ]
+  }
 }

@@ -2463,6 +2463,38 @@ across coordinate squares gives a separate limit. At most 179
 consecutive edges of a 192-edge snake can be obtained by these
 changes from any archived donor interval.
 
+The construction can discover new shapes before it stops.
+Start from 3,422 paths of length 189. For example, keep the
+six-coordinate projection of 168 consecutive edges of starting
+path 10, beginning after edge 16. Redraw the omitted coordinates
+0, 6 and 8 and add seven edges on the left and fourteen on the
+right. This produces a 189-edge path outside the starting list.
+The first generation added 278 such paths, the second added
+52 and the third added none. Trying every interval and every
+triple of omitted coordinates throughout gave only the archived
+1,042 shapes at 190 and 131 at 191. Every 189-edge window from
+these longer snakes was already in the starting list.
+
+Thus among all snakes of length at least 189, exactly 4,925
+shapes have a 168-edge interval matching one of the final
+3,752 paths on six coordinates. A 192-edge snake would have
+to avoid every such match in all 25 of its 168-edge intervals.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/closure}{The 330 new constructions and the complete closure}.
+
+Keeping 152 projected edges instead gives seven explicit
+189-edge snakes outside that entire family. From the same
+starting collection, each is reachable in one 152-edge move
+and is unreachable by any number of 168-edge moves that keep
+all intermediate paths at least 189 edges long. The longest
+one-move matches to the seven targets across all 3,752 sources
+are $161,162,162,161,164,160,157$ edges, respectively. One
+move can therefore leave the family while retaining 164 edges.
+Retaining 165 or more cannot reach any of these seven in one
+move. Whether another outside shape is reachable with 165,
+166 or 167 retained edges remains open.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/closure/independent-thresholds.json}{Exact one-move limits}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/colour/outside-closure.json}{The seven paths}.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
