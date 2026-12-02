@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 310, 3 December 2026}
+\date{Research state after round 311, 3 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -87,10 +87,12 @@ parity classes relative to each saved seed, under the stated native
 finite evidence. A parity lift gives a universal closed-neighbour
 construction criterion, while a local deletion obstruction excludes
 near-doubling by deleting from the saved parents of lengths 26, 50 and 98.
-Complete covers through three replacements of a minority class and a
-majority-exchange cover show that any 192-edge snake shares at most 186
-vertices with each saved
-191-edge seed, under the stated finite and native evidence.
+An exhaustive parity reconstruction shows that any 192-edge snake
+shares at most 184 vertices with each of the 131 archived 191-edge
+snakes. The archived shapes split into groups of 127 and four.
+The greatest overlap of a single parity between groups is exactly
+67 of 96 sites. Every snake, at every length, occupies at most
+121 vertices of any coordinate facet of the nine-cube.
 Two distinct binary selections differ in at least eight labelled neighbour
 counts, and an explicit pair attains eight. Thus any 505 of 512 counts
 determine the selection. The universal bound has a written proof and the
@@ -15504,6 +15506,279 @@ vertex. In $Q_9$, parity and translation reductions leave
 84,276 candidate isometries. All $14{,}832{,}576$ remaining
 walk--isometry pairs fail the criterion.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/trade}{Equality graph, positive control and four complete ledgers}.
+
+\subsection{Four omissions from each parity of a record}
+
+\begin{theorem}\label{thm:four-parity311}
+Let \(D\) be any isometric image of any of the 131 archived 191-edge
+snakes. If a snake contains 93 vertices of one parity of \(D\), its
+length is at most 191. In particular, a 192-edge snake shares at most
+184 vertices with \(D\) and has at least nine vertices outside \(D\).
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:parity-distance310} treats at most two omissions.
+The 262 parity supports represent 86 isometry classes. Explicit
+coordinate permutations and translations realise every identification.
+For each representative, choose three of its 96 vertices to omit.
+The other 93 vertices are required. Every site of their parity outside
+the original 96 is available. The private-pair reconstruction of
+Theorem~\ref{thm:parity-distance310} permits arbitrary additions and
+all path orders. A site that fails a necessary degree bound upon
+insertion cannot become admissible by further insertions.
+Of \(86\binom{96}{3}=12{,}287{,}680\) triples, 7,254,359 passed the
+individual insertion bound. Enumeration visited 236,462,859 subset
+branches and required 29,209 Hamiltonian decisions. All closed
+without a snake of length at least 192. Thus at most 92 original
+sites of either parity survive. The donor attains the length bound.
+\end{proof}
+At equality, reconstruction from an entire parity support gave
+349 labelled 191-edge paths. Replacing one site gave 1,589 labelled
+paths. Replacing two sites gave 3,604 labelled lifts from 32,093
+viable supports. Every resulting shape belongs to the archive.
+Thus a 191-edge snake sharing at least 94 sites of one donor parity
+is already among the 131 up to isometry.
+
+\begin{theorem}[Separation of two groups of records]\label{thm:gap29-311}
+Join two of the 131 archived shapes when some placement preserves
+at least \(96-r\) vertices of a single parity. For \(1\le r\le28\)
+this graph has exactly two components, with 127 and four shapes.
+At \(r=29\) the graph is connected. Each placement of records from
+different components loses at least 29 sites of each colour.
+\end{theorem}
+\begin{proof}
+At \(r=0\) the components have orders 127, two and two. One omission
+joins the two smaller pairs. At \(r=2\) the larger component has
+6,020 edges and diameter two, and the four smaller records induce
+a complete graph. These latter records, indices 127--130, each use
+one coordinate 52 times, whereas the largest coordinate count in
+the other shapes ranges from 39 to 44. An exhaustive overlap
+calculation across all 480 pairs of parity-support classes from
+opposite components allows at most 67 sites of agreement on a
+single parity. Support classes 3 and 80 attain 67. Since
+\(96-67=29\), the first cross-component edge occurs at \(r=29\).
+If both parities must use the same placement, the greatest whole-path
+overlap is 130 of the 192 vertices. Donors 4 and 129 attain it, with
+64 shared sites on one parity and 66 on the other. Thus each placed
+donor has at least 62 vertices outside the other.
+\end{proof}
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/parity}{Support representatives, reconstruction and counts}.
+
+For comparison, fix Carlson's 98-edge snake in \(Q_8\).
+The following pairs give the least numbers of omitted sites on
+the even-indexed and odd-indexed subsequences of each 96-edge donor.
+The two minima may use different isometries. All \(2^8\,8!\)
+placements were included.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+\text{donor}&15&16&17&30&49&59&69&73&99&114&901\\ \hline
+\text{even}&0&0&0&14&13&13&14&14&11&12&1\\
+\text{odd}&0&0&0&13&14&13&14&14&13&13&0
+\end{array}
+\]
+Thus seven donors require at least eleven omissions on either side
+to reach this particular optimum. Four retain an entire parity.
+Using one placement for both parities, the numbers of vertices of
+Carlson's path outside these donors, minimised in the displayed order,
+are \(2,2,2,32,30,31,32,32,27,28,3\). Thus the seven more distant
+donors require 27--32 new sites in any placement.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/controls}{Attaining eight-dimensional placements}.
+
+\subsection{How many vertices of a snake can lie in one facet?}
+
+\begin{theorem}\label{thm:facet-any311}
+Let \(P\) be a snake of any length in \(Q_{n+1}\), and \(F\) a
+coordinate \(Q_n\) facet. For \(n\ge8\),
+\[
+ |V(P)\cap F|\le 2^{n-1}-1-\frac{(n-6)(n-3)}2 .
+\]
+The corresponding upper bounds for \(n=6,7\) are 31 and 61.
+\end{theorem}
+\begin{proof}
+Write \(r=(n-6)(n-3)/2\). A counterexample has a prefix with exactly
+\(2^{n-1}-r\) vertices in \(F\). Denote this restriction by \(S\).
+A run of one or two vertices inside \(F\) must contain an endpoint
+of the prefix, since an interior run would repeat a vertex or create
+a square chord. At most two components of \(S\) are this short.
+Theorem~\ref{thm:outliers309} with \(s=n-6\) gives a saturated
+forest \(U\) with \(b\le n-7\) vertices of \(S\) outside it and
+\(D=r+b\) vertices deleted from it. Deletions and attachments can
+affect at most \(D+2b\) old short components. Every saturated type
+except the union of four-vertex paths has at least \(2^{n-4}\)
+short components, and \(2^{n-4}>r+3b+2\) for \(n\ge8\).
+
+Write \(F=Q_3\times Q_{n-3}\). In even cells the four-vertex
+path is \(000,001,011,111\), and in odd cells it is
+\(010,110,100,101\). A crossing changes a cell coordinate.
+Since deleting one entire cell costs four vertices, at least
+\(2^{n-3}-\lfloor D/4\rfloor-1\) crossings are necessary.
+Identify the opposite facet with an upper copy of \(F\).
+Of the original endpoints in \(F\), let \(u\) be the number deleted
+and let \(m\) be the number with an absent upper copy. Except at the
+two global ends, each retained old endpoint requires its upper copy
+unless it gained a lower edge. Thus \(m\le u+2b+2\).
+
+Let \(T\) consist of the occupied upper endpoints of the complementary
+four-vertex path in each cell. Each sees \(n-3\) possible old endpoint
+copies in adjacent cells and one in its own cell; at least \(n-4\)
+are absent. If \(|T|>m\), the \(m\) absent copies and \(m+1\)
+members of \(T\) induce at least \((m+1)(n-4)\) cube edges.
+On \(k\) vertices the maximum is
+\(e(k)=\sum_{j=0}^{k-1}\operatorname{wt}(j)\le k\log_2(k)/2\),
+where \(\operatorname{wt}\) is binary weight.
+For \(n=8,9\) respectively, \(m\le10,17\), and the minimum of
+\((m+1)(n-4)-e(2m+1)\) in these ranges is two and four.
+For \(n\ge10\), \(2m+1\le n^2-3n-19\le 2^{n-4}\); the latter
+inequality holds at ten and the polynomial increases by less than
+a factor of two at each subsequent dimension. The logarithmic
+bound again gives a contradiction. Hence \(|T|\le m\).
+\href{https://www.ma.huji.ac.il/~hart/papers/n-cube.pdf}{Hart's cube edge bound}.
+
+At most \(2b\) lower crossings can use the added vertices.
+An upper crossing has one end above an original path site. If this
+site is an endpoint, the other end belongs to \(T\), giving at most
+\(2|T|\) such crossings. A deleted internal site permits at most two.
+A retained internal site permits at most one, since it then uses its
+vertical edge and must have lost an old neighbour. Every old site has
+exactly one internal neighbour, so there are at most \(D\) such
+retained sites. Altogether there are at most
+\[
+ 2b+2|T|+2(D-u)+D\le 3r+9b+4
+\]
+crossings. This is too few: for \(n\ge8\),
+\[
+ 3r+9b+5+\lfloor D/4\rfloor
+ \le (13n^2-43n-244)/8<2^{n-3}.
+\]
+The last inequality holds at eight and the polynomial increases
+by less than a factor of two thereafter.
+
+For \(n=7\), a putative 62-site prefix restriction has \(D=2,b=0\)
+by the completion theorem. The same short-component argument leaves
+only the four-vertex paths, \(m\le4\), and \(e(2m+1)<3(m+1)\).
+At most ten crossings are possible and fifteen are needed.
+For \(n=6\), a 32-site restriction has \(D=b=0\), \(m\le2\) and
+\(e(2m+1)<2(m+1)\). Four crossings are available and seven are needed.
+\end{proof}
+
+\begin{theorem}[Arbitrary lengths in the nine-cube]\label{thm:facet121-any311}
+Every snake in \(Q_9\) meets each coordinate facet in at most 121 vertices.
+\end{theorem}
+\begin{proof}
+Consider a prefix with exactly 122 vertices \(S\) in the lower facet.
+First suppose that \(S\) has at most one outsider relative to a
+saturated forest. With \(b\) outsiders it has \(D=6+b\) deletions.
+Only the four-vertex type can lose sufficiently many short components.
+At least 30 cell crossings are needed. For \(b=0\) the proof of
+Theorem~\ref{thm:facet-any311} gives at most 22.
+
+For \(b=1\), write \(y\) for the outsider, \(u\) for the deleted old
+endpoints, and \(h\) for the old endpoint neighbours retained at \(y\).
+If \(y\) is internal to the complementary four-vertex path, five
+neighbouring old internal sites lie in adjacent cells. At least
+three disappear, giving \(u\le4\). At most one old endpoint is next
+to \(y\). The number of missing endpoint copies satisfies
+\(m\le u+h+2\le7\), whence \(|T|\le m\) as above. There are at most
+\(2-h+2m+21-2u\le28\) crossings.
+If \(y\) is a complementary endpoint, six old endpoints neighbour it.
+Here \(4\le u\le7\) and \(h\le2\). Reaching 30 crossings requires
+\(|T|\ge t=u+4\), since at most \(h+21-2u\) crossings can avoid \(T\).
+Also \(m\le u+h+2\le t\). For \(8\le t\le11\),
+\(e(2t-1)<4t\), where \(e(k)\) denotes Hart's cube edge maximum.
+Choosing \(t\) members of \(T\) therefore forces \(m=t\) and \(h=2\).
+Equality requires the upper copies of all six old endpoint neighbours
+of \(y\) to be absent. If the upper copy of \(y\) is among the chosen
+\(t\) sites, their incidences with the missing copies give at least
+\(4t+2>e(2t)\) edges. Otherwise adjoining it gives at least
+\(4t+6>e(2t+1)\). Both are impossible.
+
+If every internal axis split \(S\) unequally, each would have a
+denser facet of deficiency at most two. The saturated completions
+on these seven-dimensional facets agree on their pairwise
+intersections by the one-sided distance four. Lemma~\ref{lem:facet-gluing309}
+extends them to one saturated forest omitting at most the uncovered
+point of \(S\), a case just excluded. Hence \(S\) has a \(61+61\) split.
+Each layer is a saturated seven-dimensional forest with three
+deletions, or with four deletions and one insertion.
+Up to isometry there are 908 relative placements of the two templates.
+Their resulting union must be a linear forest with at most two short
+components and at most 41 components in total: between consecutive
+lower runs the upper facet uses at least three vertices, and holds at
+most 122 by Theorem~\ref{thm:facet-any311}. Enumerating the allowed
+deletions and insertions gives 1,152 masks in one relative placement.
+Each has two singletons, six paths of order three, 22 of order four,
+and two of order seven.
+
+The singletons must be the two global endpoints. Each of the 62 lower
+sites of degree zero or one thus forces its upper copy. Denote these
+upper sites by \(R\). An upper copy over a degree-two lower site is
+forbidden, as is any upper site next to at least three members of \(R\).
+Every member of \(R\) must have a further upper neighbour. Reading
+the 1,152 literal masks independently, 384 have eight members without
+such a neighbour, and 768 have ten. This excludes every case.
+\end{proof}
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/311-changing-a-parity-class/theory/arbitrary122.md}{Relative placements, all literal masks and upper-neighbour obstructions}.
+
+\subsection{Filling a prescribed face and switching between donors}
+
+\begin{proposition}\label{prop:marked-four311}
+For each of the sixteen recorded 189-edge snakes with fifteen sites
+of the marked five-face pattern \(7,7,1,1\), the minimum number of
+old vertices omitted by any snake containing the prescribed sixteen
+sites in that placement is four. Each minimum is attained at 187 edges.
+\end{proposition}
+\begin{proof}
+The missing site, labelled 9, has three neighbours in the donor.
+Its prescribed neighbour 13 must also retain its face neighbour 15.
+This forces an omission at the other neighbour of 13, then a second
+omission at another neighbour of 9. With exactly two omissions
+one deletion pair survives the degree and acyclicity conditions per
+donor; with three omissions 175 triples survive per donor.
+Reconnection of the resulting components in every possible order
+and orientation closed all 16 and 2,782 inequivalent instances,
+respectively. For fourteen donors a replacement attaining four is
+\[
+\begin{aligned}
+ &(13,45,41,40,32,36,4,68,76,72,73,65)\\[-2pt]
+ &\qquad\longrightarrow (13,9,41,40,32,36,4,68,64,65).
+\end{aligned}
+\]
+The remaining two use the same replacement with bits 32 and 64
+interchanged. Each full path realises the prescribed pattern.
+\end{proof}
+For this pattern the greatest consecutive interval retained from
+any of the 1,042 archived 190-edge donors is exactly 159 edges.
+Only donors 522 and 524 admit a linear-forest union at 159, and
+donor 522 supplies a connected 184-edge witness.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/transplant}{Marked paths and exhaustive compatibility counts}.
+
+\begin{proposition}[Directed switching]\label{prop:directed311}
+Let \(A,B\) be two walks with a common index set, with \(B\) in a
+fixed relative placement. A pair of distinct indices is defective
+in a donor if their distance violates the induced-path condition.
+Draw the arc \(i\to j\) whenever the mixed pair \(B_i,A_j\)
+violates that condition. An induced path obtained by choosing at
+each index between the two donors exists if and only if some vertex
+cover of the defective pairs of \(A\) has no directed path to some
+vertex cover of the defective pairs of \(B\). Reachability includes
+paths of length zero.
+\end{proposition}
+\begin{proof}
+For a valid choice, the indices taken from \(B\) cover the defects
+of \(A\) and are closed under outgoing arcs. Their complement covers
+the defects of \(B\). Conversely, take vertices from \(B\) at precisely
+the indices reachable from the first cover. The second cover stays
+in \(A\). The covers rule out defective pure choices and closure
+rules out defective mixed choices.
+\end{proof}
+Lean checked the criterion for arbitrary symmetric pair constraints.
+For two one-chord walks each cover can be a single endpoint of its
+chord, giving at most four reachability comparisons. The 176
+one-chord walks of length 192 yielded no repair in 21,870,997
+two-donor placements sharing an aligned subwalk using five or more
+coordinates and coming from different 191-edge donors. For one
+specified walk, choosing between it and one isometric image failed
+over all \(2^9\,9!\) hypercube isometries.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/switches}{Directed graphs, reconstruction counts and Lean proof}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

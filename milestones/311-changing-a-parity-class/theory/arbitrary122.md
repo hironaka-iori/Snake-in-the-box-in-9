@@ -1,0 +1,34 @@
+# A snake of any length in the nine-cube uses at most 121 vertices of a facet
+
+**Theorem.** Every induced path in \(Q_9\), of any length and with arbitrary endpoints, meets each coordinate \(Q_8\) facet in at most **121 vertices**. If a facet contained more, a prefix of the path would have exactly 122. The argument first forces a balanced \(61+61\) internal cut and then excludes every surviving configuration using the opposite facet. Attainment of 121 remains open. [General facet bound and crossing notation](facet-bound.md)
+
+Suppose a 122-vertex restriction has \(b\le1\) outsiders relative to a saturated forest \(U\), and put \(D=6+b\). All saturated types except the four-vertex paths have at least sixteen components of order one or two; at least \(16-D-2b>2\) would persist. Use the four-vertex template and the notation of the facet bound. Since at most one complete cell could be deleted, at least thirty crossings are required. When \(b=0\), \(m=|M|\le8\) and \(|T|\le m\) by the edge table in that proof. At most \(3\cdot6+4=22\) crossings are possible.
+
+Suppose \(b=1\) and let \(y\) be the added lower vertex. Write \(u\) for the number of deleted old endpoints. If \(y\) is internal to its cell's complementary geodesic, exactly one of its old neighbours is an endpoint; it lies in the same three-cube. Its other five old neighbours are internal vertices in adjacent cells, of which at least three must be deleted. Hence \(u\le4\). Write \(e\le1\) for the number of retained endpoint neighbours of \(y\). There are at most \(2-e\) lower crossings and \(m\le u+e+2\le7\), so \(|T|\le m\). Together with the at most \(21-2u\) upper crossings over original internal sites, this gives at most \(2-e+2m+21-2u\le27+e\le28\) crossings.
+
+If \(y\) is an endpoint of its cell's complementary geodesic, its neighbours include six original endpoints, one in the same three-cube and five in adjacent cells. Let \(e\le2\) be the number of these six that were retained. The other \(6-e\) were deleted, so \(4\le u\le7\). There are at most \(e\) lower crossings and at most \(21-2u\) upper crossings over original internal sites. If thirty are to be reached, at least \(9+2u-e\ge7+2u\) upper crossings must use \(T\). Thus \(|T|\ge t=u+4\), and \(m\le u+e+2\le t\).
+
+Choose \(t\) vertices of \(T\). If \(m<t\), these vertices and \(M\) induce at least \(4t\) edges on at most \(2t-1\) vertices. This is impossible for each \(8\le t\le11\) by the following values of Hart's cube edge maximum. Consequently \(m=t\) and \(e=2\). Equality in the bound on \(m\) requires that every original endpoint which was deleted, or gained a lower edge to \(y\), has an absent upper copy. In particular, the six old endpoint neighbours of \(y\) all belong to \(M\) upstairs.
+
+| \(t\) | \(e(2t-1)\) | \(e(2t)\) | \(e(2t+1)\) |
+|---:|---:|---:|---:|
+| 8 | 28 | 32 | 33 |
+| 9 | 33 | 35 | 37 |
+| 10 | 37 | 40 | 42 |
+| 11 | 42 | 45 | 48 |
+
+If the upper copy of \(y\) belongs to the chosen \(t\) vertices, their incidences with \(M\) give at least \(4t+2\) edges on \(2t\) vertices. If it does not, adjoining it gives at least \(4t+6\) edges on \(2t+1\) vertices. Both exceed the tabulated maxima. This excludes the final one-outside case.
+
+Finally, if none of the eight internal cuts splits the 122 sites equally, each cut has a denser facet of deficiency at most two. These facets have saturated completions in \(Q_7\), agreeing on common \(Q_6\) faces by the one-sided separation four. Their common saturation in \(Q_8\) can omit at most its one uncovered point from the original forest, contrary to the preceding result. Every remaining 122-vertex forest associated with an actual snake consequently appears among the previously classified pairs of adjacent 61-site layers. [Facet gluing and distance](../../309-rebuilding-the-missing-face/theory/outliers.md)
+
+## The balanced cut
+
+Let \(S_0,S_1\) be the 61-site seven-dimensional layers; each differs from its unique saturated \(U_i\) by three deletions or by four deletions and one insertion. Fixing the first template up to isometry, then the placement of the second under its stabiliser, gives 908 cases. An insertion can retain at most two neighbours and must leave a forest. Enumerating these retained neighbours, the remaining deletions, and all ordinary three-deletion choices gives every permissible layer. If \(U_0,U_1\) together form a saturated eight-dimensional forest, both layers need an insertion by the first part of the proof. [Enumeration and all 908 rows](balanced-0-908-0-3.json) · [Driver](balanced.py) · [Degree and cycle enumeration](Arbitrary.cs)
+
+The eight-dimensional union must be a linear forest with at most two components of order one or two. It has at most 41 components. Indeed, between \(c\) visits to the lower facet there are \(c-1\) interior runs of at least three vertices upstairs. The general bound allows at most 122 upstairs, and \(3(c-1)\le122\). The remaining deletion set must meet the closed neighbourhood of every existing degree-three vertex and must meet each existing cycle. Once a linear forest has been reached, ordinary extra deletions are unrestricted. To screen the two templates before insertions, their deletions must leave a forest with at most six short components and at most 43 components in total. Removing at most two inserted sites from a candidate produces just such a forest. Each remaining deletion can remove at most one component. These conditions exclude 889 template placements. Among the remaining 19, two were nonsaturated. Enumerating all four possibilities of ordinary and exceptional layers leaves exactly 1,152 actual masks, all in saturated template placement 806 with one inserted site in each layer. The masks are given in four 64-bit words in increasing bit order. [All 1,152 masks](balanced-806-807-3-3.txt.gz) · [Full row certificate](balanced-806-807-3-3.json)
+
+## Forced neighbours in the opposite facet
+
+An independent traversal of the literal masks gives the same component sizes for each: two singletons, six paths of order three, 22 of order four and two of order seven. Each singleton must be a global endpoint, since it has only a vertical neighbour. Every lower vertex of degree one therefore requires its vertical edge, as does each singleton. The upper copies of these 62 vertices form a mandatory set \(R\). The upper copy of a lower degree-two vertex is forbidden. An upper site above a vacant lower site is forbidden if it has at least three neighbours in \(R\). Every member of \(R\) needs a further upper neighbour because both global endpoints are already lower.
+
+In 384 masks, eight members of \(R\) have no available upper neighbour. In the other 768 masks, ten have none. Thus none of the 1,152 masks can occur in a snake. This proves the theorem. [Independent literal calculation](upstairs.py) · [Counts and first obstructed set](upstairs.json)

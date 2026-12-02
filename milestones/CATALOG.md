@@ -347,3 +347,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 308 | [Six extremal forests, unique completion and two-arm reconstruction](308-rebuilding-two-arms/README.md) |
 | 309 | [Rebuilding arms around a saturated five-dimensional face](309-rebuilding-the-missing-face/README.md) |
 | 310 | [Parity reconstruction, facet occupancy and shortest marked paths](310-recombining-missing-face-snakes/README.md) |
+| 311 | [Four necessary omissions on each parity and exact eight-dimensional comparisons](311-changing-a-parity-class/README.md) |

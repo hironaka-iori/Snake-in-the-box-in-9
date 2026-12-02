@@ -8,7 +8,9 @@ The short explanation compares 96- and 98-edge parents. The full paper gives the
 
 ## How many vertices of a 191-edge snake must change?
 
-Every snake longer than 191 edges must omit at least three of the 96 vertices on each parity of every archived 191-edge donor, in every placement. A 192-edge candidate therefore needs at least seven vertices outside each donor. Independently, each of its eighteen eight-dimensional coordinate facets must contain between 72 and 121 of its 193 vertices. [Round 310 results and construction in eight dimensions](milestones/310-recombining-missing-face-snakes/README.md)
+Every snake longer than 191 edges must omit at least four of the 96 vertices on each parity of every archived 191-edge donor, in every placement. A 192-edge candidate therefore needs at least nine vertices outside each donor. Among eleven shorter donors in the eight-cube, four can retain one parity intact in Carlson's 98-edge snake. The other seven lose at least eleven sites even on their better-preserved parity. [Round 311 proof and constructions](milestones/311-changing-a-parity-class/README.md)
+
+The 131 recorded 191-edge shapes split into two groups of sizes 127 and four. Even in the closest placement, paths from different groups share at most 130 of their 192 vertices. Every snake in the nine-cube occupies at most 121 sites in any coordinate facet, independently of its length. [Exact separation of the groups](milestones/311-changing-a-parity-class/parity/separation/README.md) · [Facet occupancy proof](milestones/311-changing-a-parity-class/theory/arbitrary122.md)
 
 ## How long can a snake with the missing five-face be?
 

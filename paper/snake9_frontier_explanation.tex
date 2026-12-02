@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 310, 3 December 2026}
+\date{Research state after round 311, 3 December 2026}
 \begin{document}
 \maketitle
 
@@ -2804,6 +2804,111 @@ found no repair of the 176 walks. The choices may change any
 number of separated pieces. A five-vertex example in $Q_3$
 does admit this repair.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/trade}{Repair criterion and complete decisions}.
+
+\section{Four omissions from each parity of a record}
+
+Fix any placement of any of the 131 archived 191-edge snakes.
+Colour each cube vertex by the parity of the number of ones in
+its binary coordinates. The donor uses 96 sites of each colour.
+\textbf{Keeping any 93 sites of either colour limits the entire
+snake to 191 edges.} The order, both ends and all other sites may
+change. The 262 donor colour classes reduce to 86 by cube symmetry.
+Choosing three omissions gives \(86\binom{96}{3}=12{,}287{,}680\)
+cases. The reconstruction of the available neighbours closed every
+case. Smaller numbers of omissions were covered in the preceding
+section. A 192-edge snake has 193 vertices, so at most 184 can belong
+to a placed donor and at least nine must be new.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/parity}{Placement maps and complete reconstruction}.
+
+The 131 known shapes themselves fall into two groups, one of 127 and
+one of four. Within each group the records can be joined by a sequence
+of changes that lose at most one site of a colour at a time. Between
+groups, the best possible agreement on one colour is exactly 67 of
+96 sites. Thus a single step between groups requires at least 29
+omissions on each colour, and the threshold of 29 on one colour is
+attained. With one placement for both colours, at most 130 of the
+192 vertices agree. Records 4 and 129 attain this with 64 shared sites
+of one colour and 66 of the other. At least 62 sites of each record
+are therefore absent from any placed record in the other group.
+The four smaller-group records each use one direction 52
+times. In the larger group the most frequent direction occurs
+between 39 and 44 times. Every 191-edge snake that shares at least
+94 sites of one colour with a known record is itself one of the
+131 shapes.
+
+Eight dimensions give a comparison with a known improvement.
+Of eleven recorded 96-edge snakes, four can keep one whole colour
+class when placed against Carlson's 98-edge snake. In the other
+seven, even the better-preserved colour loses eleven to fourteen
+sites. Requiring the same placement on both colours, Carlson's path
+has at least 27 to 32 new sites for each of these seven donors,
+depending on the donor. For the four closer donors the corresponding
+numbers are two, two, two and three. These minima include every cube
+symmetry and concern this particular 98-edge snake.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/controls}{Donor-by-donor minima and attaining placements}.
+
+\section{When a snake concentrates in one facet}
+
+If a snake in \(Q_{n+1}\) visits many sites of one \(Q_n\) facet,
+its restriction there consists of runs separated by excursions to
+the opposite facet. An interior run needs at least three vertices.
+For a run of one vertex the path would retrace the edge it entered
+by. For a run of two the square on those two sites supplies a chord.
+Consequently only the two terminal runs can be that short.
+
+The classification of forests near half occupancy then forces the
+occupied facet sites close to a union of four-vertex paths. Group
+the facet into three-dimensional cells, each containing one of these
+paths. A snake must make at least one crossing for every visited
+cell after the first. Most endpoints in the occupied facet force
+their opposite copies, leaving few sites that can make such crossings.
+Counting both kinds of edges gives, for any path length and \(n\ge8\),
+\[
+ |V(P)\cap F|\le 2^{n-1}-1-\frac{(n-6)(n-3)}2 .
+\]
+For example, this gives 246 in a nine-dimensional facet of \(Q_{10}\)
+and 497 in a ten-dimensional facet of \(Q_{11}\).
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/311-changing-a-parity-class/theory/facet-bound.md}{Crossing count and cube edge bound}.
+
+In \(Q_9\) one further site can be excluded:
+\textbf{every snake at every length occupies at most 121 vertices
+of any coordinate facet.} For a putative 122-site visit, the crossing
+count forces a division into two 61-site layers. The near-half
+classification gives 908 relative placements of the two layers'
+saturated forests. Only one placement supplies any candidates,
+giving 1,152 possible facet sets. Each has two isolated vertices,
+which must be the two ends of the entire path. Consequently all
+62 sites of lower degree zero or one require neighbours directly
+above them. For each possible facet set, at least eight of those
+upper vertices cannot continue. This excludes all 1,152 cases.
+Whether 121 is attainable remains open.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/311-changing-a-parity-class/theory/arbitrary122.md}{The 122-site case and independent neighbour counts}.
+
+\section{Two ways of combining old paths}
+
+Sixteen specified 189-edge donors contain fifteen of the sixteen
+vertices of the marked five-face pattern with components of orders
+\(7,7,1,1\). Including the missing vertex in a connected snake
+requires deleting at least four donor vertices, even when the
+order and both ends may change. Four suffice for all sixteen:
+replacing part of the donor path gives a 187-edge example in each
+case. If only one consecutive interval is prescribed, the greatest
+overlap with any of the 1,042 recorded 190-edge donors is 159 edges.
+A 184-edge snake realises that interval together with the face.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/transplant}{Constructions and lower bounds on deletions}.
+
+Alternatively, choose at each position between vertices from two
+given walks. Draw an arrow \(i\to j\) if taking the second donor at
+\(i\) makes it impossible to take the first at \(j\). For walks with
+one chord each, choose a position at one end of the first chord to
+change and one end of the second chord to keep. This succeeds exactly
+when the first position cannot reach the second along the arrows.
+Taking the second donor at every reachable position constructs the
+path. The more general statement, allowing many defective pairs,
+has a Lean proof. Among the archived one-chord walks of length 192,
+this search closed 21,870,997 two-donor placements sharing a subwalk
+that uses at least five axes.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/switches}{Constructive criterion and placement census}.
 
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent

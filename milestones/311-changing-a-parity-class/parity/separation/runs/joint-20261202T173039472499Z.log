@@ -1,0 +1,13 @@
+joint.cpp
+E:\Snake-in-a-box\milestones\311-changing-a-parity-class\parity\separation\joint.cpp(72): fatal error C1060: compiler is out of heap space
+Traceback (most recent call last):
+  File "E:\Snake-in-a-box\milestones\311-changing-a-parity-class\parity\separation\joint.py", line 46, in <module>
+    p.add_argument('--envelope',type=int,default=237);p.add_argument('--report',type=int,default=-1);main(p.parse_args())
+                                                                                                     ~~~~^^^^^^^^^^^^^^^^
+  File "E:\Snake-in-a-box\milestones\311-changing-a-parity-class\parity\separation\joint.py", line 16, in main
+    subprocess.run(['cmd.exe','/d','/c',cmd.name],cwd=p,check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hironakaiori\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['cmd.exe', '/d', '/c', 'build.cmd']' returned non-zero exit status 2.

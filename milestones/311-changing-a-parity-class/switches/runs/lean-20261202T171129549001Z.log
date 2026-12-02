@@ -1,0 +1,45 @@
+CoverReachability.lean:71:9: error: unknown tactic
+CoverReachability.lean:70:6: error: unsolved goals
+case neg.h
+I : Type u
+V : Type v
+a b : I → V
+bad : I → I → V → V → Prop
+symmetric : ∀ (i j : I) (x y : V), bad i j x y → bad j i y x
+s : I → Prop
+good : ∀ (i j : I), ¬bad i j (choose a b s i) (choose a b s j)
+i j : I
+conflict : bad i j (a i) (a j)
+hi : ¬s i
+⊢ s j
+CoverReachability.lean:65:2: error: unsolved goals
+case mp.intro.refine_2
+I : Type u
+V : Type v
+a b : I → V
+bad : I → I → V → V → Prop
+symmetric : ∀ (i j : I) (x y : V), bad i j x y → bad j i y x
+s : I → Prop
+good : ∀ (i j : I), ¬bad i j (choose a b s i) (choose a b s j)
+⊢ Cover (fun i j => bad i j (b i) (b j)) fun j => ¬s j
+
+case mp.intro.refine_3
+I : Type u
+V : Type v
+a b : I → V
+bad : I → I → V → V → Prop
+symmetric : ∀ (i j : I) (x y : V), bad i j x y → bad j i y x
+s : I → Prop
+good : ∀ (i j : I), ¬bad i j (choose a b s i) (choose a b s j)
+⊢ Closed (fun p q => bad p q (b p) (a q)) s
+CoverReachability.lean:61:80: error: unsolved goals
+case mpr
+I : Type u
+V : Type v
+a b : I → V
+bad : I → I → V → V → Prop
+symmetric : ∀ (i j : I) (x y : V), bad i j x y → bad j i y x
+⊢ (∃ s,
+      Cover (fun i j => bad i j (a i) (a j)) s ∧
+        (Cover (fun i j => bad i j (b i) (b j)) fun j => ¬s j) ∧ Closed (fun p q => bad p q (b p) (a q)) s) →
+    ∃ s, ∀ (i j : I), ¬bad i j (choose a b s i) (choose a b s j)
