@@ -6,6 +6,10 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+## How different must a 192-edge snake be?
+
+Delete any single step from a hypothetical 192-edge snake and compare the remaining 191 steps with any of the 131 archived 191-edge snakes, allowing reversal and renaming of axes. **At least three aligned steps must differ, and their unequal pairs must involve at least five distinct axes.** All 19,014,912 projected insertion cases were resolved. A separate theorem characterises exactly which prescribed adjacencies can be realised inside a four-dimensional coordinate fibre. [Round 307 theorems, proof and constructions](milestones/307-escaping-the-projection-family/README.md)
+
 ## Which six coordinates determine an archived snake?
 
 Exactly 4,925 snakes of at least 189 edges have a 168-edge interval whose six-coordinate projection occurs in the final catalogue. Repeated reconstruction grew 3,422 starting shapes into 3,752 at 189 edges. It also recovered all 1,042 archived 190-edge snakes and all 131 archived 191-edge snakes. Seven explicit 189-edge constructions escape this entire family when a shorter interval is retained. [Round 306 theorem and constructive examples](milestones/306-joining-interior-segments/README.md)

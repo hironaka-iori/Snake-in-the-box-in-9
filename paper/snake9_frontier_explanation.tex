@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 306, 2 December 2026}
+\date{Research state after round 307, 2 December 2026}
 \begin{document}
 \maketitle
 
@@ -2490,10 +2490,86 @@ one-move matches to the seven targets across all 3,752 sources
 are $161,162,162,161,164,160,157$ edges, respectively. One
 move can therefore leave the family while retaining 164 edges.
 Retaining 165 or more cannot reach any of these seven in one
-move. Whether another outside shape is reachable with 165,
-166 or 167 retained edges remains open.
+move. The next section determines the sharp length for an escape
+to a different outside shape.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/closure/independent-thresholds.json}{Exact one-move limits}.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/colour/outside-closure.json}{The seven paths}.
+
+\section{The first escape and four-coordinate reconstruction}
+Keeping 167 projected edges of a common donor gives two new 189-edge
+snakes. Each reconstructs the interval and extends it by 22 edges.
+They keep the first 165 transition coordinates, switch the next
+transition and keep the final transition. All seven coordinates
+outside the switched pair agree throughout. Keeping 168 edges
+projected onto six coordinates always stays in the old family. Thus 167 is
+the exact longest retained interval that allows a single move from the
+old family to an outside snake of at least 189 edges. Repeated
+167-edge moves give 3,754 shapes of length 189 and the same 1,173
+longer shapes. If at most one coordinate is omitted, the largest
+retained interval allowing escape is 165 edges. With two or three
+omitted coordinates, the maximum is 167.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/threshold}{Paths and complete closure}.
+
+Suppose five of the nine coordinates are recorded and four are left
+free. Every visit to the same recorded vertex must use a different
+corner of a four-cube. Which sets of visits fit? List the
+even-parity corners as rows and the odd-parity corners as columns,
+using one entry for each proposed visit. Put a one in the table
+exactly when two visits are consecutive. The corners must realise
+precisely these adjacencies.
+
+With both sides present, choose a reference row and column. In each
+cell, add its entry, the two corresponding reference entries and the
+entry where the references meet, working modulo two. Let $r$ be the
+rank of this new table over the two-element field. In the original
+table let $R$ and $C$ be the largest numbers of identical rows and
+identical columns. The visits fit exactly when
+\[
+ r+\lceil\log_2 R\rceil+\lceil\log_2 C\rceil\le2.
+\]
+For example, two even visits and three odd visits cannot have all
+six possible adjacencies. The table is all ones, so $r=0$,
+$R=2$ and $C=3$, giving a sum of three. At rank two, a realisable
+table determines the positions of every visit up to a symmetry of
+the four-cube. A search can fix that entire set of visits at once;
+it must still ensure that corners in neighbouring fibres agree
+exactly at the prescribed crossings.
+
+Any snake visits each such four-dimensional face at most eight
+times, even across separate visits. Hence a 192-edge snake, which
+has 193 vertices, must reach at least 25 of the 32 projected
+vertices. All 118 possible parity-labelled path-forest types inside
+one face are listed in the
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/fibres}{local catalogue}.
+
+\section{How a 192-edge snake must differ from the records}
+Take any proposed 192-edge snake. Delete any one transition from
+its list of coordinate changes and compare the remaining 191 entries
+with any of the 131 archived 191-edge snakes, allowing coordinate
+renaming and reversal. At least three positions must disagree.
+Collecting both the old and new coordinates at these positions
+must give at least five distinct coordinates.
+
+Indeed, if all disagreements involved only four coordinates, the
+other five would trace exactly the donor's sequence after deletion.
+Restoring the step inserts one projected transition. All
+19,014,912 choices of donor, coordinates, position and visible step
+were exhausted. None gives a 192-edge snake. The analogous search
+also excludes tracing one whole turn of the published 192-edge
+coil on any five coordinates. These exclusions concern the archive
+and that particular coil; other donor paths remain possible.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/insertions}{Full searches and controls}.
+
+Allowing a fourth coordinate to change can construct paths beyond
+the reach of three-coordinate changes. Four 189-edge examples have
+a longest projected match of 151 edges to the seven earlier donors
+with four coordinates omitted, against exactly 144 with three.
+Two more examples have corresponding maxima of 144 and 137.
+Together they distinguish the two operations at every retained
+length from 138 to 151.
+Rebuilding every 158-edge interval of these donors with four
+coordinates free and both ends free has maximum 191.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/four}{Paths and comparisons}.
 
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
@@ -2517,7 +2593,7 @@ The written-source review of both manuscripts includes
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 306.
+in the companion manuscript and milestones through round 307.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

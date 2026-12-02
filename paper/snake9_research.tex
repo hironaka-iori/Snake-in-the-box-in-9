@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 306, 2 December 2026}
+\date{Research state after round 307, 2 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -147,6 +147,14 @@ Joining two arbitrary segments of the 1,173 archived paths has exact maximum 191
 At 190 edges and above, membership in this archive can be recognised from
 one 168-edge interval projected onto six coordinates. An explicit graph
 on the projected positions reconstructs all lifts by four-colouring. Iteration constructs 330 additional 189-edge shapes and yields an exact recognition criterion for a closed family of 4,925 snakes.
+Lowering the retained length to 167 admits two further 189-edge shapes.
+For projections with four omitted coordinates, the binary rank and repeated
+rows and columns of a local adjacency matrix determine exactly whether the
+visits over a single projected vertex can be realised. At rank two, its
+labelled realisation is unique up to a parity-preserving cube isometry.
+Relative to every archived 191-edge transition word, deleting any one
+transition of a prospective 192-edge snake still leaves disagreements
+involving at least five distinct coordinates and at least three positions.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -14217,11 +14225,239 @@ exact longest one-move matches to the seven targets, in their
 recorded order, as $161,162,162,161,164,160,157$ edges. One move
 retaining 164 projected edges therefore leaves the family.
 Retaining 165 or more cannot reach any of these seven targets
-in one move. Other outside shapes at lengths 165 through 167
-of the retained interval remain open.
+in one move. The sharp escape length for other outside shapes
+is established in Corollary~\ref{cor:escape307}.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/closure/escape-thresholds.json}{Maximising placements}.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/closure/independent-thresholds.json}{Independent threshold verification}.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/colour/outside-closure.json}{Seven vertex sequences outside the closed family}.
+
+\subsection{The first escape and reconstruction with four omitted coordinates}
+
+Two additional 189-edge paths realise the largest possible one-move
+escape length from the family in Theorem~\ref{thm:closure306}. Both
+retain a 167-edge projection from the same donor and append 22 edges
+to the reconstructed interval. Starting from the aligned donor,
+retain the first 165 transitions, change transition 166 from
+coordinate 0 to coordinate 3, and retain transition 167 on
+coordinate 5. Thus seven coordinates agree at every retained
+position. Closure at 167 edges gives 3,754 shapes
+of length 189 and the same 1,173 of lengths 190 and 191.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/threshold}{Constructions and closure records}.
+
+\begin{corollary}[Sharp escape length]\label{cor:escape307}
+Among one-move reconstructions retaining six coordinates from the 4,925 shapes of
+Theorem~\ref{thm:closure306} to an outside shape of at least 189 edges,
+the greatest possible retained projected length is 167 edges. The
+same maximum holds when seven coordinates are retained.
+\end{corollary}
+\begin{proof}
+The two vertex sequences attain 167. A reconstruction retaining any
+longer projected interval retains a 168-edge subinterval and is
+covered by Theorem~\ref{thm:closure306}.
+A seven-coordinate agreement implies a six-coordinate agreement.
+The same two witnesses attain the upper bound for both projections.
+Every interval of the stated length in a longer archived donor is
+contained in one of its 189-edge windows, all included in the 3,752
+starting shapes. Thus enumerating the latter covers every donor.
+\end{proof}
+
+For ordinary retained intervals, exhaustive regrowth of all the same
+donors gives no outside shape at 166 edges and four at 165. For one
+omitted coordinate the visible steps already identify every occurrence
+of that coordinate: these are exactly the stationary projected steps.
+Consequently the sharp escape lengths with zero, one, two and three
+omitted coordinates are respectively $165,165,167,167$.
+
+Now project $Q_n$ onto $Q_{n-4}$. At a fixed projected vertex, the
+omitted coordinates lie in a copy of $Q_4$, called its fibre. The
+specified visits split by the parity of their four omitted bits.
+On opposite sides, the required adjacency matrix $M$ has entry 1
+exactly when the visits are consecutive in the proposed snake.
+The question within this fibre is whether all prescribed visits can
+be placed distinctly with precisely these adjacencies.
+
+\begin{lemma}[A binary representation of the four-cube]\label{lem:bilinear307}
+On each parity side, label the vertices by $(a,s)$ with
+$a\in\mathbb F_2^2$ and $s\in\mathbb F_2$. For an even vertex
+$(a,s)$ and odd vertex $(b,t)$, their adjacency indicator can be
+written as $s+t+a\cdot b$ in $\mathbb F_2$.
+\end{lemma}
+\begin{proof}
+Order the two-bit indices as $00,01,10,11$. With a four-bit word
+read as a binary integer, take even representatives $0,10,9,12$ and
+odd representatives $7,14,13,11$, all with sheet bit zero. Comparing
+their four-bit words gives adjacency $a\cdot b$. The second vertex
+of each pair is the bitwise complement of its representative. Complementing
+one endpoint interchanges Hamming distances one and three.
+\end{proof}
+The quotient by antipodal pairs is the signed projective cube of
+dimension three. This construction appears in
+\href{https://dmtcs.episciences.org/articles/612}{Naserasr, Rollov\'a
+and Sopena}. The following criterion concerns injective induced
+embeddings of a prescribed matrix into its four-cube cover.
+
+\begin{theorem}[Four-coordinate fibre criterion]\label{thm:fibre307}
+Let $M$ be the binary adjacency matrix between two specified non-empty
+sides of a bipartite graph. Choose reference indices $0$ on each side
+and form
+\[
+ D_{ij}=M_{ij}+M_{i0}+M_{0j}+M_{00},\qquad
+ r=\operatorname{rank}_{\mathbb F_2}D .
+\]
+Let $R$ be the largest number of identical rows of $M$ and $C$ the
+largest number of identical columns. A parity-preserving induced
+embedding into $Q_4$ exists if and only if
+\[
+ r+\lceil\log_2 R\rceil+\lceil\log_2 C\rceil\le 2 .
+\]
+With one side empty, an embedding exists exactly when the other
+contains at most eight vertices.
+\end{theorem}
+\begin{proof}
+In a realisation from Lemma~\ref{lem:bilinear307}, translate the class
+labels $a_i,b_j$ separately so that $a_0=b_0=0$. Each resulting
+linear or constant term in the dot product can be absorbed into the
+row or column sheet. Thus $D_{ij}=a_i\cdot b_j$. Write $U,V$ for the
+spans of the $a_i,b_j$ and put $u=\dim U$, $v=\dim V$. The pairing
+on $U\times V$ has rank $r$, since both lists span their respective
+spaces. Its row kernel has dimension $u-r$ and lies in $V^\perp$,
+so $u+v-r\le2$. Identical rows have the same sheet by evaluation at
+$b_0=0$. Their distinct class labels lie in one coset of
+$U\cap V^\perp$, giving $R\le2^{u-r}$. Likewise $C\le2^{v-r}$.
+These three inequalities give the necessity.
+
+Conversely, choose a rank factorisation $D_{ij}=p_i\cdot q_j$ in
+$\mathbb F_2^r$ and set $s_i=M_{i0}$, $t_j=M_{0j}+M_{00}$. Then
+$M_{ij}=s_i+t_j+p_i\cdot q_j$. Since the $q_j$ span $\mathbb F_2^r$
+and $q_0=0$, two rows have equal $(p_i,s_i)$ exactly when they are
+identical in $M$. The analogous statement holds for columns. Append
+$\lceil\log_2 R\rceil$ coordinates to label copies of each identical
+row distinctly, placing zeros in the corresponding column coordinates.
+Use another $\lceil\log_2 C\rceil$ coordinates for repeated columns,
+placing zeros on the row side. Pad the vectors to length two. All
+dot products are unchanged, each side is injectively labelled and
+Lemma~\ref{lem:bilinear307} gives the required embedding. For an empty
+side, all eight vertices of the other parity are mutually non-adjacent.
+\end{proof}
+
+\begin{corollary}[Rigidity of a rank-two fibre]\label{cor:rigidity307}
+If an embeddable matrix has $r=2$, it has exactly 192 labelled
+parity-preserving embeddings into $Q_4$. Any two are related by a
+unique parity-preserving isometry. A construction can therefore fix
+all visits over one such projected vertex in any chosen realisation.
+\end{corollary}
+\begin{proof}
+There are four choices for each initial class label $a_0,b_0$.
+After centring, both lists span $\mathbb F_2^2$. Two full-rank
+factorisations of $D$ differ by a common change of basis $S$ on the
+row labels and $S^{-\mathsf T}$ on the columns. There are six choices
+for $S$. For each choice the sheets are determined by the matrix
+up to simultaneously adding one bit to both sides. This gives
+$4\cdot4\cdot6\cdot2=192$ distinct embeddings. Each change used
+here extends to the entire cube. Class translations add a linear
+term to the opposite sheets and a constant to one side; the paired
+basis change preserves the dot product and a simultaneous sheet
+change preserves all sums. These transformations preserve adjacency
+and hence all cube distances. Their parameters are determined by a
+labelled embedding because both centred lists span. Finally the
+parity-preserving isometry group has $8\cdot4!=192$ elements,
+from even translations and coordinate permutations.
+\end{proof}
+
+At adjacent projected vertices, identical four-bit labels still have
+to be matched across consecutive visits and forbidden across
+non-consecutive ones. The single-fibre criterion settles all
+constraints internal to each projected vertex.
+
+\begin{proposition}[Capacity of a four-dimensional face]\label{prop:capacity307}
+An induced linear forest in $Q_4$ contains at most eight vertices.
+Thus any 192-edge snake in $Q_9$ visits at least 25 of the 32
+projected vertices after any four coordinates are omitted.
+\end{proposition}
+\begin{proof}
+Any nine selected vertices contain a vertex of degree at least three
+or a cycle. To see this, let $A$ be their smaller parity side and put
+$a=|A|\le4$. The omitted set $X$ on the other side has $a-1$
+vertices. If $a\le2$, each vertex of $A$ has at least three selected
+neighbours. If $a=3$, all three vertices of $A$ must be adjacent to
+both vertices of $X$ to avoid degree three, whereas two distinct
+vertices have at most two common neighbours.
+
+For $a=4$, each vertex of $A$ needs at least two neighbours in $X$.
+If $X$ contains an antipodal pair, every vertex of $A$ neighbours
+exactly one member of the pair and hence also the third vertex $q$.
+Thus $A=N(q)$. The antipode of $q$ is selected and isolated, while
+the four vertices of $A$ each have degree two. The eight edges on
+the remaining eight vertices contain a cycle. Otherwise the three
+vertices of $X$ are pairwise at distance two. After translation
+they are $e_1,e_2,e_3$, with $e_i$ the unit coordinate vectors:
+relative to one of the three, the other two flip pairs of coordinates
+with exactly one in common. The only possible vertices of $A$ are
+then zero and the three sums $e_i+e_j$ with $1\le i<j\le3$.
+The selected vertex $e_1+e_2+e_3$ neighbours all three sums.
+This excludes nine vertices. A full parity class attains eight.
+Each projected fibre meets a snake in a linear forest, so its 193
+vertices require at least $\lceil193/8\rceil=25$ fibres.
+\end{proof}
+
+Independent finite comparisons found 13,386 realisable matrices among
+all 65,536 labelled four-by-four binary matrices. A second comparison
+enumerated every subset of $Q_4$. Of 3,735 possible path-forest
+signatures with at most eight vertices of each parity, exactly 118
+occur, on 14,911 subsets including the empty set. A signature records
+each component's order and, for odd orders, its endpoint parity.
+Theorem~\ref{thm:fibre307} agrees in every case.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/fibres}{Enumeration and all signatures}.
+
+\begin{theorem}[Four omitted coordinates after one insertion]\label{thm:insertion307}
+Let $w$ be the transition word of a 192-edge snake in $Q_9$.
+Delete any one entry to obtain $w'$. Align $w'$ with any one of the
+131 archived 191-edge donors, in either orientation and with any
+permutation of the coordinates. The coordinates occurring on either
+side of the unequal positions include at least five distinct
+coordinates. In particular at least three positions differ.
+\end{theorem}
+\begin{proof}
+If every disagreement used a set of at most four coordinates,
+enlarge that set to four and record the complementary five.
+The projected walk of $w'$ then agrees step by step with the
+donor's projection. The deleted transition can be reinserted in its
+original slot, either on one of the five recorded coordinates or as
+a stationary projected step. Fix the donor's orientation; reversing
+the target and the insertion position also covers a reversed donor.
+All translations are absorbed into the choice of the initial vertex.
+
+For each donor there are 126 choices of four coordinates, 192
+insertion slots and six projected step types. The native search
+covered all $131\cdot126\cdot192\cdot6=19{,}014{,}912$ such walks.
+Exactly 18,261,670 failed within a single fibre. Direct conflicts
+excluded another 172,356 and exhaustive propagation and branching
+excluded the final 580,886. No branch reached the resource cap.
+The finite calculation lists all induced placements of each fibre
+and enforces equality of the omitted coordinates at consecutive
+crossings between adjacent projected vertices and inequality at
+every other such contact. Each lift would satisfy all these
+conditions, so none exists. Each unequal position accounts for at
+most two of the required coordinates.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/insertions}{Encoding, lower-dimensional controls and full search receipts}.
+\end{proof}
+
+For the published 192-edge coil, none of the 192 rooted full turns
+admits a 192-edge snake with the same projection on five coordinates.
+Of the $192\cdot126=24{,}192$ rooted choices, 12,706 fail within a
+single fibre and the remaining 11,486 are excluded by the full
+constraints. Reversal follows by reversing both walks.
+Four-coordinate reconstruction of every 158-edge interval of the
+seven Round 306 exits, with both ends free, gives exact maximum 191.
+At a shorter interval four distinct 189-edge paths were constructed
+from a common donor. For each path the longest projected
+interval it can share with any of the seven donors is exactly 144
+edges with three coordinates omitted and 151 with four omitted.
+Two further 189-edge paths have corresponding maxima of 137 and
+144. Together these witnesses establish a strict increase in the
+set of constructible paths at every retained length from 138
+through 151.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/four}{Constructions and direct interval comparisons}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

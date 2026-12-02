@@ -343,3 +343,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 304 | [Counting missing transition windows and rebuilding the intervening edges](304-missing-windows/README.md) |
 | 305 | [Rebuilding the middle between two inherited arms](305-rebuilding-the-middle/README.md) |
 | 306 | [Reconstructing a snake from six coordinates](306-joining-interior-segments/README.md) |
+| 307 | [Sharp escape lengths and four-coordinate reconstruction](307-escaping-the-projection-family/README.md) |
