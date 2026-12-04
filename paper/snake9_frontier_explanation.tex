@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 313, 3 December 2026}
+\date{Research state after round 314, 5 December 2026}
 \begin{document}
 \maketitle
 
@@ -3071,6 +3071,43 @@ three-coordinate interval translation with shortest connectors and
 at most one further changed position.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/ports}{Nine-dimensional reconstructions}.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/lifts}{Eight-dimensional reconstruction}.
+
+\section{Releasing one obstructing vertex}
+
+After moving a donor interval, a new vertex can touch an old vertex
+on an outer arm. Releasing that old vertex leaves another gap. The two
+interval connections and this gap can then be rebuilt together.
+An explicit 90-edge donor recovers the 98-edge snake in eight
+dimensions this way. An 181-edge donor similarly recovers a 191-edge
+snake in nine dimensions. For each of these particular donor and target
+pairs, checking every placement shows that the third gap is necessary.
+
+There is a restriction on the two ends of the moved interval.
+Suppose every cube vertex lies on the donor or has a neighbour on it.
+If one internal outer-arm vertex is the only release, both ends of
+the moved interval must be neighbours of that released vertex.
+Indeed, a contact with a surviving outer arm prevents reconstruction.
+A contact with the old interval similarly gives a contact between the
+moved interval and an old joining site, by translating both vertices.
+The two ends are consequently at Hamming distance two. Their
+original positions on the donor are an even number of steps apart.
+
+For the 3,958 even donors recovered from 190-edge snakes, rebuilding
+all three gaps reached at most 184 edges when the released site
+obstructed a joining site of the moved interval. All connection
+lengths were allowed.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/314-releasing-an-arm-vertex}{Donor and target sequences, proofs and search results}.
+
+Allowing the release at any internal exterior site gives an overall
+maximum of 190 edges for those 3,958 shorter donors. Starting
+directly from the archive, no 191-edge donor has a compatible
+arrangement after one exterior release. Just two arrangements
+survive on the 190-edge donors; even their individual gaps cannot
+be joined. A different strategy keeps every other vertex after a
+one-coordinate interval lift and redraws all intervening positions.
+It recovers 98 edges in 26 placements on four eight-cube donors.
+All archived 190- and 191-edge nine-cube donors were excluded for
+that reconstruction.
 
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent

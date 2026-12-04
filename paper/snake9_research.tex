@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 313, 3 December 2026}
+\date{Research state after round 314, 5 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -16245,6 +16245,106 @@ as the window starting at index three of the recorded 96-edge donor 15.
 Both conclusions concern explicit constructions of known paths.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/ports}{Nongeodesic connectors and reconstructed donors}.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/lifts}{All inverse placements in Carlson's path}.
+
+\subsection{Releasing a vertex of an outer arm}
+
+Let \(q_0,\ldots,q_m\) be an induced donor path. As above, translate
+the interval \(I=[l,r]\), with \(r-l\ge2\), by a vector \(t\)
+of weight at least two. The exterior index set is
+\(E=[0,l]\cup[r,m]\). The two port indices \(l,r\) occur both in
+the interval and in the exterior. Releasing an internal exterior
+vertex \(q_s\), with \(s<l\) or \(s>r\), creates a third gap
+between \(q_{s-1}\) and \(q_{s+1}\).
+
+\begin{theorem}[Compulsory deletions for a translated interval]\label{thm:compulsory314}
+For an arbitrary set of internal exterior releases, the compulsory
+indices are exactly
+\[
+ X=\{j\in E:\mathrm d(q_i\oplus t,q_j)\le1
+                   \text{ for some }i\in I\}.
+\]
+If an endpoint or a port index lies in \(X\), these exterior
+releases cannot suffice. Otherwise deleting \(X\) leaves disjoint
+induced path pieces with precisely the desired adjacencies.
+If the donor dominates the cube and a single exterior release
+\(s\) suffices, then \(q_l\oplus t,q_r\oplus t\) are two distinct
+neighbours of \(q_s\), each with exactly one donor site in its
+closed neighbourhood. In particular \(\mathrm d(q_l,q_r)=2\),
+and \(r-l\) is even.
+\end{theorem}
+\begin{proof}
+Any conflicting pair consists of a translated vertex and an exterior
+vertex. Distances internal to either copy are inherited, and the
+original ports are nonadjacent. Each such conflict must lose its
+exterior vertex, proving the first assertion. For either translated
+port \(h=q_l\oplus t\) or \(q_r\oplus t\), a donor neighbour or
+equal site \(q_j\) with \(j\in I\) would give the same distance
+from \(q_j\oplus t\) to the corresponding untranslated port.
+Both survive, so this is impossible. All other donor sites in
+the closed neighbourhood of \(h\) must consequently be released.
+Domination supplies a site at each port. With one release, each
+such site is \(q_s\); neither port can equal \(q_s\), as then its
+two donor neighbours would also be present. The two ports are
+distinct neighbours of \(q_s\) and therefore have distance two.
+Translation preserves this distance, and donor chronology alternates
+parity.
+\end{proof}
+
+Under the single-release domination hypothesis, reinserting \(q_s\)
+anywhere would give it four neighbours: both original donor neighbours
+and both translated ports. These are distinct because the translated
+ports have only \(q_s\) as a donor contact. Thus a two-edge repair
+of the third gap must use the opposite corner of the original square,
+\(q_{s-1}\oplus q_s\oplus q_{s+1}\); any longer repair has at least
+four edges.
+
+The criterion concerns the retained pieces. Their gaps must still
+be filled by jointly induced connections. For a donor without
+domination, the two translated ports may also be outside the entire
+closed neighbourhood of the donor. On the 3,958 shorter even donors
+above, requiring the release to remove a conflict at a translated
+port left 1,392,169 compatible choices. In 44 all three pairs could
+be reached separately. Joint enumeration gave 46 constructions and
+an exact maximum of 184 edges for this restriction.
+
+There are also strict gains in the scope of the operation. In \(Q_8\)
+a 90-edge donor gives Carlson's 98-edge snake with one release. In
+\(Q_9\) an 181-edge donor gives the 191-edge record numbered 2.
+For these particular donor and target shapes, all 398 and 2,713
+inverse two-connection patterns, respectively, excluded recovery
+without the release, allowing all cube isometries and reversal.
+Each comparison enumerates the two ordered target segments that
+would have to be the connectors, with equal endpoint displacement
+and total length equal to the gain. Undoing them determines the
+candidate donor uniquely. The three-connection witnesses were
+reassembled in the recorded vertex order.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/314-releasing-an-arm-vertex}{Proof, exact search scopes and reconstruction certificates}.
+
+Across all 131 archived 191-edge donors the endpoint condition
+leaves 107,968 choices of the released vertex, interval and
+translation. None leaves compatible retained pieces. Across all
+1,042 archived 190-edge donors there are 3,250,880 endpoint choices
+and precisely two compatible arrangements. On donors 434 and 435
+both use interval \([3,187]\), translation 192 and released index 2.
+For each gap separately, allow its two endpoints and every unoccupied
+vertex whose contacts with the fixed pieces are confined to these
+endpoints. The endpoints are disconnected in each of the six
+resulting graphs. Thus no three-connection construction from any
+of these archived donors succeeds with one internal exterior release,
+for any translation of weight at least two or any connector lengths.
+
+On the 3,958 shorter even donors, including layouts whose conflicts
+meet only the interior of the translated block and layouts already
+compatible before the release gives an overall maximum of 190 edges.
+For a different repair, lift any interval in one coordinate, retain
+the vertices at every other chronological index and redraw all
+intervening vertices. Either index parity may be retained.
+The 836,528 placements on the eleven 96-edge eight-cube donors
+give 26 successful placements on four donors. The same decision on
+all 343,910,016 placements for the 1,042 archived 190-edge donors
+and 43,689,024 for the 131 archived 191-edge donors gives no
+192- or 193-edge snake respectively.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/314-releasing-an-arm-vertex/parity}{Alternating-position reconstruction and certificates}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| What does releasing an extra vertex from an outer arm add? | [314. Three connections and alternate-vertex reconstruction](314-releasing-an-arm-vertex/README.md) |
 | Can two rebuilt connections recover all the 191-edge records, and which coordinate patterns must a longer snake visit? | [313. Two connections, coordinate coverage and hidden-coordinate reconstruction](313-three-coordinate-intervals/README.md) |
 | How many vertices must change on each parity of a 191-edge donor, and how balanced must a longer snake be? | [310. Parity reconstruction, facet occupancy and shortest marked paths](310-recombining-missing-face-snakes/README.md) |
 | How far can the parity sites of a shorter donor lie from an optimum? | [311. Four omissions in nine dimensions and the exact comparison in eight](311-changing-a-parity-class/README.md) |

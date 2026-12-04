@@ -350,3 +350,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 311 | [Four necessary omissions on each parity and exact eight-dimensional comparisons](311-changing-a-parity-class/README.md) |
 | 312 | [Lifting donor intervals and repairing their joining vertices](312-lifting-a-donor-interval/README.md) |
 | 313 | [Reconstructing all 191-edge records and necessary coordinate coverage](313-three-coordinate-intervals/README.md) |
+| 314 | [Releasing an obstructing outer-arm vertex](314-releasing-an-arm-vertex/README.md) |
