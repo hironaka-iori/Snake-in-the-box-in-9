@@ -4,6 +4,8 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| Can a 192-edge snake contain the whole optimal Carlson snake? | [321. Explicit lower bound and unrestricted containment exclusion](321-rejoining-a-severed-arm/README.md) |
+| How far must an endpoint-and-pivot construction descend, and which 96-edge snakes reach the eight-dimensional optimum? | [320. Complete reachable sets and transfers](320-arm-escape-depth/README.md) |
 | How far must the search descend to leave the archived 190- and 191-edge snakes using end moves and coordinate swaps on one arm? | [319. Repeated regrowth and complete high-length closure](319-regrowing-reconstructed-arms/README.md) |
 | Which shorter snakes can recover a 191-edge record by reorienting one interval and inserting two steps? | [316. Exact forward and inverse classifications](316-reorienting-an-interval/README.md) |
 | What does releasing an extra vertex from an outer arm add? | [314. Three connections and alternate-vertex reconstruction](314-releasing-an-arm-vertex/README.md) |

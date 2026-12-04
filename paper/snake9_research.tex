@@ -16524,6 +16524,299 @@ further change to a record in the other family must delete at least
 19 of the 192 moved sites. Starting in the smaller family the lower
 bound is 20.
 
+\subsection{Reachability at a fixed minimum length}
+
+Let $f\geq 1$. An \emph{$f$-window} of a snake is the subpath on
+$f$ consecutive edges. A \emph{slide} replaces one $f$-window of
+an induced $(f+1)$-edge path by the other. Thus the departing and
+arriving windows share $f-1$ consecutive edges. An arm exchange
+fixes one arm at a pivot and interchanges two coordinate axes on
+the other, as in the preceding subsection. We admit the move only
+when its image is induced.
+
+\begin{theorem}[Fixed-length window characterisation]
+In any dimension, two snakes of at least $f$ edges are connected by
+endpoint additions, endpoint deletions and arm exchanges through
+snakes of length at least $f$ if and only if an $f$-window of the
+first can be taken to an $f$-window of the second using slides and
+arm exchanges on $f$-edge snakes.
+\end{theorem}
+\begin{proof}
+The $f$-windows of a single snake are joined by successive slides
+along it. Two consecutive snakes differing by an endpoint move
+share an $f$-window because the shorter snake has at least $f$ edges.
+For an arm exchange, take the first $f$ edges from the outer end
+of the fixed arm. If that arm has at least $f$ edges, this window
+is unchanged. Otherwise the pivot is interior to the window, and
+the exchange restricts to an arm exchange there. The image remains
+induced because it is a subpath of the new snake. These observations give the forward implication.
+
+Conversely, shorten the starting snake to the chosen window by
+deleting endpoints. Lift every slide to an extension and a deletion
+at the opposite end, using the induced $(f+1)$-edge path in the
+definition of the slide. Every fixed-length arm exchange is already
+a permitted move. At the last window, reverse the endpoint deletions
+that shorten the destination snake to that window. All the paths in
+this sequence have at least $f$ edges.
+\end{proof}
+
+The proof gives a height bound for the reconstructed sequence.
+For starting and ending lengths $s$ and $t$, it uses lengths $f$
+and $f+1$ between the chosen windows, so its greatest length is
+at most $\max\{s,t,f+1\}$.
+
+\paragraph{Reachability of the archived snakes in nine dimensions.}
+Starting with all 1,042 archived 190-edge shapes and all 131
+archived 191-edge shapes, exhaustive traversal gave the following
+numbers of reachable shapes. Equivalence here is by translation,
+permutation of the coordinates and reversal.
+\[
+\begin{array}{c|rrrrr}
+\text{Minimum length}&184&183&182&181&180\\
+\hline
+\text{Reachable shapes}&46{,}129&102{,}113&155{,}308&522{,}072&801{,}464
+\end{array}
+\]
+At minimum length 180, the shapes of length at least 190 were
+exactly the 1,173 starting shapes. An endpoint and pivot sequence
+from this archive to any new shape of length at least 190 must
+therefore pass through a snake of at most 179 edges.
+
+A separate traversal grouped the 131 archived 191-edge shapes
+according to which pairs were connected. At minimum lengths
+191 down to 180 in decreasing order, the numbers of components
+containing a record were
+\[
+92,\ 66,\ 52,\ 50,\ 50,\ 50,\ 47,\ 47,\ 29,\ 29,\ 27,\ 26.
+\]
+The largest components at minimum lengths 181 and 180 contained
+68 and 72 records, respectively. At 180 the 26 component sizes
+are 72, 6, six groups of four, eleven groups of two and seven
+singletons. Each of the four records of the smaller family
+(127--130) is a singleton among the records. Reaching a different
+record, including another member of that family, requires passing
+through at most 179 edges.
+Lowering the minimum from 184 to 183 connected 1,899 previously
+separated pairs and produced a component containing 67 records.
+For example, archive records 16 and 18 belong to different
+components at 184. A verified sequence of 239 moves between them
+attains minimum length 183. This minimum is the largest possible
+for any route between the two records. For records 16 and 57,
+the largest attainable minimum length is 180, witnessed by a
+verified sequence of 228 moves.
+
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/320-arm-escape-depth}{Reachability counts and reconstructed paths}.
+
+In $Q_8$, the same moves connect four of the eleven archived
+96-edge snakes to Carlson's 98-edge snake at minimum length 96.
+For the other seven donors, the greatest minimum length attainable
+along such a route lies in $[57,85]$ for donor 30, $[57,86]$ for
+donors 49, 59, 69 and 73, and $[51,83]$ for donors 99 and 114.
+The lower ends come from explicit sequences of endpoint moves.
+The upper ends come from completed searches on one side of the
+proposed connection.
+
+\subsection{Coordinate restrictions on a pair of arms}
+
+\begin{proposition}[Coordinate directions on the two arms]
+Let a snake in $Q_9$ have $L\geq185$ edges. Each seven-dimensional
+coordinate face contains at least $L-184$ of its vertices. Number
+the edges from $1$ to $L$, and let $a_i,b_i$ be the indices of
+the first and last edges in direction $i$. For all $i\ne j$,
+\[
+b_j-a_i\geq L-184.
+\]
+At every vertex, at least one of the two arms uses all nine
+directions, and the nine intervals $[a_i,b_i]$ have a common index.
+If an initial segment omits direction $i$ and a disjoint terminal
+segment omits a different direction $j$, their connecting interval
+has at least $L-183$ edges.
+\end{proposition}
+\begin{proof}
+The complement of a seven-dimensional coordinate face is the
+disjoint union of an eight-dimensional facet and a parallel
+seven-dimensional face in the opposite facet. The former contains
+at most 121 snake vertices by the facet bound. The snake vertices
+of the latter induce a linear forest in $Q_7$, whose order is at
+most $2^6=64$. The remaining face therefore contains at least
+$(L+1)-121-64=L-184$ snake vertices. In particular every pair
+of coordinate directions takes all four binary patterns.
+
+Number the vertices $0,\dots,L$. Consider the pattern for which
+coordinate $i$ differs from its initial value and coordinate $j$
+differs from its final value. Its occurrences must have indices
+from $a_i$ through $b_j-1$, which proves the inequality. When
+the initial and terminal segments omit $i$ and $j$ respectively,
+every occurrence is strictly inside their connecting interval.
+An interval with $L-184$ interior vertices has at least $L-183$
+edges.
+
+Finally take any cut at a vertex. If the arms omit different
+directions, the first omits $i$ and the second omits $j$, so the
+same pattern is absent. If both omit $i$, that coordinate is
+constant throughout the snake. Both cases contradict the
+four-pattern conclusion. Cutting after edge $k$, the first arm
+misses a direction exactly when $k<\max_i a_i$, and the second
+exactly when $k\geq\min_i b_i$. The two conditions cannot hold
+together, so $\max_i a_i\leq\min_i b_i$.
+\end{proof}
+
+\paragraph{Minimum dimension of a join at one vertex.}
+Fix one endpoint as the root of each of two nonempty snakes,
+using $a$ and $b$ coordinate directions respectively. A placement
+joining their roots identifies a partial matching $M$ between
+these two sets of directions. Translating the common root to zero,
+let $X$ and $Y$ be the sets of nonzero coordinates of a nonroot
+vertex on each arm. Their distance is
+\[
+|X|+|Y|-2|M\cap(X\times Y)|.
+\]
+The join is induced precisely when all these cross-arm distances
+are at least two. Every such matching is realised by assigning a
+separate ambient axis to each matched pair and to each unmatched
+direction. If $\nu$ is the greatest attainable matching size, the
+least dimension for the join is therefore $a+b-\nu$. For
+Carlson's 98-edge snake and the eleven archived 96-edge snakes,
+the 44 choices of the two roots have minimum dimension 13 in
+15 cases and 14 in 29 cases. Thus none of these 194-edge joins
+fits in $Q_{12}$.
+
+\begin{theorem}[Terminal Carlson arm in the nine-cube]
+A nine-dimensional snake whose first or last 98 edges form a
+cube-isometric copy of Carlson's eight-cube snake has at most 188 edges.
+\end{theorem}
+\begin{proof}
+Place the given arm in one facet and call its extending endpoint
+the root. A new vertex in the original facet must be outside the
+arm and at distance at least two from every nonroot vertex of the
+arm. At either root, direct enumeration of the 256 facet vertices
+leaves three sites. None is adjacent to the root, and no two are
+adjacent to one another. An extension must therefore cross to the
+opposite facet on its first step. If it later returns, it reaches
+one of these three sites. Every subsequent edge would either go
+back to the vertex just used or go to an unavailable site of the
+original facet. A return must therefore be the final step.
+
+The intervening path in the opposite facet is a compatible rooted
+partner of the fixed arm, of at most 88 edges by
+Section~\ref{sec:long249}. Including both possible crossings gives
+at most $98+1+88+1=188$ edges. The previously verified paths of
+180 edges give a lower bound for this fixed terminal arm.
+\end{proof}
+
+For each of the five 96-edge donors numbered 30, 49, 59, 69 and
+73, every possible site in the original facet is either on the
+arm or adjacent to a nonroot arm vertex, at either root. A
+terminal copy forces exactly one crossing whenever the snake is
+extended. The 191-edge one-crossing witnesses and upper bounds
+for those donors consequently give the exact unrestricted
+terminal maximum 191.
+
+\subsection{Rejoining a path after replacing one vertex}
+
+A fourth move deletes any one vertex and inserts an unoccupied
+vertex, accepting the new set whenever it induces a path. Deleting an endpoint leaves one path, so the
+new vertex must attach to exactly one of its ends. Deleting an
+interior vertex gives two paths, possibly with a singleton
+component. The inserted vertex must have one neighbour in each
+component, at an endpoint, and no other neighbours there. These
+conditions are sufficient and include either orientation of each
+remaining arm.
+
+Starting from the 1,173 archived 190- and 191-edge shapes, the
+closure has 18,413 shapes when the minimum length is 188 and
+62,961 when it is 187. At 187 it contains 434 length-189 shapes
+outside the former collection of 3,754. An enlarged starting
+bank of 11,527 shapes gives 65,709 reachable shapes at the same
+minimum length. The counts at lengths 187 through 191 are
+respectively 43,838, 16,478, 4,220, 1,042 and 131. The 466
+length-189 shapes outside the former collection include 42 known
+inverse donors in the enlarged starting bank. At either starting
+bank, the original 1,042 length-190 and 131 length-191 shapes
+are the only shapes of length at least 190 in the closure at 187.
+
+\subsection{Keeping Carlson's entire snake between two arms}
+
+\begin{theorem}[Unrestricted containment of the Carlson snake]
+Every snake in $Q_9$ containing a cube-isometric copy of Carlson's
+98-edge path as a consecutive subpath has at most 187 edges. If
+both ends of the copy are extended, the bound is 186.
+\end{theorem}
+\begin{proof}
+Suppose a nine-dimensional snake contains Carlson's entire
+98-edge snake as a consecutive subpath in one facet. The two
+external arms may leave its two endpoints, and crossings back to
+the original facet are allowed. If either external arm is empty,
+the terminal-arm bound above already applies. Otherwise both
+arms must cross at their first step. Outside the middle path just three
+vertices of the original facet are neither occupied nor adjacent
+to the middle. They are pairwise nonadjacent. Each return to one
+must therefore end the corresponding arm, so at most two can be
+occupied. With a return set $U$ and target length $L$, the opposite
+facet must therefore supply $L-98-|U|$ vertices inducing two
+disjoint paths without cross-edges. They begin at the copies of
+the two Carlson endpoints, avoid all other middle projections,
+and finish at a copy of each required return site on a different
+arm. These conditions suffice since edges between facets join
+identical projections. At length 192 the two endpoint parities coincide. There
+are seven subsets of the three sites of size at most two, and two
+choices of endpoint parity. Eight of the fourteen cases have
+impossible endpoint parity. In each of the other six cases an
+exact Boolean encoding of the opposite-facet extension was
+excluded by a refutation independently replayed in LRAT format.
+The corresponding calculations also excluded lengths 190 and 191.
+
+For the sharper bound, use the labelling in which both Carlson
+endpoints have even Hamming weight. All cases of a 186-edge
+extension with both endpoints odd were excluded. Such an
+extension must extend both ends of the Carlson path, since its
+two original endpoints are even. If an interior copy occurs at
+length 187, remove the even endpoint of the whole snake. The
+result has 186 edges, both endpoints odd, and still contains
+Carlson's path. This gives the contradiction at 187. At length
+188, the cases with both endpoints odd were directly excluded.
+If both endpoints are even and both arms are nonempty, remove
+one vertex at each end. The resulting 186-edge snake has two
+odd endpoints and still contains Carlson's path.
+
+For a terminal copy at length 188, the preceding facet argument
+requires exactly one return because the one-crossing bound is
+187. The cases with that return were excluded at 188. Thus an
+188-edge path cannot contain Carlson's snake in any position.
+Any longer path can be trimmed to 188 edges while retaining the
+entire copy. This gives the stated bounds.
+\end{proof}
+
+A verified 177-edge example extends both ends of Carlson's path.
+Consequently the maximum lies between 177 and 186 for strictly
+interior copies, and between 180 and 187 when either position is
+allowed. A terminal path attaining 187 would have to cross just
+once and use an 88-edge partner: the parity-compatible return
+site, 61, was excluded at both roots.
+
+\begin{theorem}[Exact containment maxima for five 96-edge snakes]
+For each of the archived eight-dimensional snakes numbered 30, 49,
+59, 69 and 73, the greatest length of a nine-dimensional snake
+containing a cube-isometric copy as a consecutive subpath is
+exactly 191 edges.
+\end{theorem}
+\begin{proof}
+Each of the five has a verified terminal extension of length 191.
+The terminal bound above excludes reaching 192 from only one end.
+If both ends are extended, the original facet has no available
+return sites. Thus a 192-edge extension has two opposite-facet
+arms and two choices for their common endpoint parity. For each
+of donors 30, 49 and 59, both cases have independently replayed
+refutations. Donors 69 and 73 each contain the same previously
+excluded 95-edge interval and the excluded central 91-edge
+interval. Either exclusion already prevents those donors from
+occurring in a 192-edge snake. Trimming endpoints preserves the
+chosen 96-edge subpath down to length 192, so these exclusions
+also rule out all longer snakes.
+\end{proof}
+
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/321-rejoining-a-severed-arm}{Opposite-facet certificates and exchange search}.
+
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
 \begin{tabular}{rrrr}

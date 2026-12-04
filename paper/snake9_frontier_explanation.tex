@@ -3182,6 +3182,138 @@ least 149 sites. The two known families share at most 130 sites
 under any placement. Thus reaching the other family from this new
 set requires deleting at least 19 more sites.
 
+\section{Following a shorter window along a snake}
+
+Choose a minimum length $f\geq1$ and keep a window of exactly $f$
+consecutive edges. Sliding the window forward one place on a
+longer snake removes its first edge and includes the next edge.
+The two windows together must form an induced path of $f+1$ edges.
+
+In every dimension, these slides and arm exchanges on $f$-edge
+windows capture exactly which snakes can reach one another while
+staying at length $f$ or more. For an arm exchange, take the window at the outer end
+of the stationary arm. It either stays fixed or contains the pivot in its
+interior, where the same exchange can be made on the window. An endpoint
+addition or deletion leaves a common window on the two snakes.
+In the reverse direction a slide can be performed by growing one
+end first and then deleting the opposite endpoint. The fixed-length
+description therefore also gives a sequence of legal moves on
+snakes.
+
+Between the starting and ending windows the construction uses only
+lengths $f$ and $f+1$.
+
+In the nine-cube, lowering the minimum allowed length from 184 to
+180 increased the number of shapes reachable from the archive
+from 46,129 to 801,464. Even at 180, the only reachable shapes
+of length at least 190 were the original 1,173. Reaching a new
+one by these moves therefore requires shortening to at most 179
+edges.
+
+The length needed to travel between two known records can be found
+exactly. For instance, records 16 and 18 are in separate components
+when the minimum length is 184. A verified sequence of 239 moves
+joins them at minimum length 183. Thus they can be joined while
+losing eight of their original 191 edges, and no route loses fewer.
+For records 16 and 57, at least eleven edges must be lost. A
+sequence of 228 moves attains that minimum loss. At minimum length
+180, each of the four records in the smaller family is separated
+from every other record, including the other three in its family.
+
+In eight dimensions the four reference snakes numbered 15, 16, 17
+and 901 can reach Carlson's 98-edge snake without ever falling
+below 96 edges. All seven other 96-edge references must drop to
+86 edges or fewer. For two of them, numbered 99 and 114, every
+route passes through a snake of at most 83 edges.
+
+\section{Which directions must the two arms use?}
+
+A 192-edge nine-cube snake would have to visit each prescribed
+pattern on a pair of coordinates at least eight times. More
+generally, a path of $L\geq185$ edges has $L+1$ vertices. Outside
+the chosen pattern, at most 121 of them fit in one eight-dimensional
+facet, and at most 64 fit in the remaining seven-dimensional face.
+This leaves at least $L-184$ vertices bearing the pattern.
+
+This gives a restriction on rebuilding two arms. Suppose that
+the initial arm never changes coordinate $i$ and the terminal arm
+never changes a different coordinate $j$. All vertices with $i$
+opposite its initial bit and $j$ opposite its final bit must lie
+strictly inside the interval joining the arms. At 192 edges, eight
+such vertices require at least nine connecting edges. At any
+single pivot of a snake of at least 185 edges, at least one arm
+must therefore use all nine directions. If both arms omitted the
+same direction, that coordinate would remain constant throughout.
+
+Joining the entire 98-edge snake to one of the eleven stored
+96-edge snakes at a common vertex would give 194 edges. The two
+arms may be turned independently before joining. Among all 44
+choices of their ends, the smallest dimension that avoids a
+collision or an extra edge is 13 in 15 cases and 14 in the other
+29.
+
+Carlson's particular 98-edge snake gives another limit on the
+construction. If it forms the entire initial or final arm in an
+eight-dimensional facet of $Q_9$, the whole snake has at most
+188 edges. An extension has to leave that facet immediately.
+Only three unoccupied sites in the original facet are far enough
+from the arm, and none is adjacent to another. Returning to one
+of them ends the path. The opposite facet permits at most 88
+partner edges, so the two crossings give a total of at most
+$98+1+88+1=188$. Known snakes with this terminal arm reach 180
+edges.
+
+Five of the known 96-edge snakes also force a single crossing
+when used as a terminal arm. In all five cases the exact maximum
+for the whole nine-dimensional path is 191 edges.
+
+A broader move removes one site of the snake and inserts a new
+one wherever the remaining pieces can join to form an induced
+path. A piece may be reversed in making the join. Starting from
+11,527 shapes, this move together with the endpoint and pivot moves
+reaches 65,709 shapes without dropping below 187 edges. Among them
+are 466 length-189 shapes outside the earlier collection of 3,754.
+The shapes of length 190 and above are still exactly the original
+1,042 at 190 and 131 at 191.
+
+\section{Can the whole 98-edge snake be kept in the middle?}
+
+The two ends of Carlson's eight-cube snake may both be extended
+in the ninth dimension. Any arm returning to the original facet
+must finish there, since its three possible return sites are
+pairwise nonadjacent. With at most two return sites and two choices
+of endpoint parity at length 192, there are fourteen cases. Eight
+fail parity and the other six have checked impossibility
+certificates.
+
+Shorter certificates reduce the limit further. The two ends of
+Carlson's path have even parity in its original labelling. All
+186-edge extensions with two odd endpoints were excluded. In any
+187-edge path extending both ends of Carlson's snake, the endpoints
+have opposite parity. Deleting the even endpoint would leave
+exactly such a forbidden 186-edge extension. At length 188,
+deleting both endpoints gives the same contradiction when both
+are even and the Carlson copy is interior. The odd-endpoint and
+terminal cases at 188 were separately excluded. A longer snake
+could be shortened to 188 while keeping the whole copy.
+
+Consequently, a nine-dimensional snake containing Carlson's
+entire 98-edge example has at most 187 edges. A path of length
+187 could attain this bound only with Carlson's snake at an end.
+The five 96-edge terminal arms described above do attain 191.
+
+A verified example reaches 177 edges with Carlson's snake strictly
+inside the path. The resulting limits are 177 to 186 for that
+case and 180 to 187 when the position is unrestricted.
+
+For each of the five 96-edge snakes numbered 30, 49, 59, 69 and
+73, the maximum is exactly 191 even when the snake can occur
+anywhere in the path. All five have examples attaining 191. For
+the first three, checked certificates exclude both possible
+endpoint parities at 192. The other two contain shorter intervals
+already excluded from every 192-edge snake. Any larger example
+could be shortened to 192 while keeping the entire 96-edge copy.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
@@ -3204,7 +3336,7 @@ The written-source review of both manuscripts includes
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through round 309.
+in the companion manuscript and milestones through Round 321.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

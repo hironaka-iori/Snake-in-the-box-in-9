@@ -356,3 +356,5 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 317 | [Rebuilding two separated intervals jointly](317-freeing-the-middle/README.md) |
 | 318 | [Redrawing one anchor and every opposite-parity position](318-redrawing-an-anchor/README.md) |
 | 319 | [Repeatedly regrowing and rotating reconstructed arms](319-regrowing-reconstructed-arms/README.md) |
+| 320 | [How far a long snake must shorten during arm reconstruction](320-arm-escape-depth/README.md) |
+| 321 | [How long a nine-dimensional snake can be when it contains Carlson's 98-edge snake](321-rejoining-a-severed-arm/README.md) |

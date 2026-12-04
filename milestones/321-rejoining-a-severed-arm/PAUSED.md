@@ -1,0 +1,7 @@
+# Pause after the timed session
+
+Rounds 320 and 321 are complete. The primary route is to rebuild the outer arms after releasing part of a long eight-dimensional donor interval. The unrestricted bounds are $191\le a(9)\le230$.
+
+**Next construction.** Starting with the five successful 96-edge donors, release one terminal edge to obtain their 95-edge windows. Identify the resulting shapes up to reversal and cube isometry. Remove intervals whose 192-edge impossibility is already proved, including the archived middle shapes and the central 91-edge interval from Round 284. For each remaining interval, enumerate its possible extensions and return sites in the original facet, then search both opposite-facet arms together. Use the six complete two-departure exclusions for donors 30, 49 and 59 as the baseline. The same analysis can release one or more edges of Carlson's 98-edge example. [Exact comparisons](README.md) · [Cases and source](successful96.py)
+
+The separate 189-edge construction bank contains 466 verified shapes outside the former reference list. Its complete 187-edge closure already allows arbitrary one-site exchanges. A search from this bank needs either a lower intermediate length or a changed move to reach a new 190-edge shape. The three-move archive search has closed through 180. [Reconstruction bank](exchanges.md) · [Arm moves and depth](../320-arm-escape-depth/README.md)

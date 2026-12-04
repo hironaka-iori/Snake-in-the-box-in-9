@@ -6,9 +6,11 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+**The longest nine-dimensional snake containing any one of five specified 96-edge eight-dimensional snakes has exactly 191 edges. A snake containing Carlson's entire 98-edge example has at most 187 edges, or 186 if the interval is strictly internal.** Both ends and all coordinate directions are free in these comparisons. [Proof and checked certificates](milestones/321-rejoining-a-severed-arm/README.md) · [Eight-dimensional comparison](milestones/320-arm-escape-depth/pivot.md)
+
 Every one of the 131 archived 191-edge snakes can be constructed from a shorter snake by moving one interval and rebuilding both connections. In each case both connections can be longer than shortest paths. Any new 192-edge construction must visit at least seven of the eight bit patterns on every triple of coordinates and at least thirteen of sixteen on every quadruple. All 131 records visit all sixteen patterns on every quadruple. [Round 313 constructions, coverage theorem and search](milestones/313-three-coordinate-intervals/README.md)
 
-Starting with all 1,173 archived 190- and 191-edge snakes, repeated endpoint moves and suffix rotations interchanging two coordinates reach precisely 46,129 shapes while the length stays at least 184. None reaches 192. Any successful sequence of these moves must therefore descend to at most 183 edges. [Round 319 proof, scope and enumeration](milestones/319-regrowing-reconstructed-arms/README.md)
+Starting with all 1,173 archived 190- and 191-edge snakes, repeated endpoint moves and suffix rotations interchanging two coordinates reach exactly 801,464 shapes while the length stays at least 180. Reaching 192 by these moves requires an intermediate path of at most 179 edges. [Round 320 proof, scope and enumeration](milestones/320-arm-escape-depth/README.md)
 
 ## How many vertices of a 191-edge snake must change?
 

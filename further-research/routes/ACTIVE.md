@@ -1,5 +1,7 @@
 # Active route · Rebuilding both ends and an interior block
 
+**Checkpoint after Round 321. Release part of a successful 96-edge arm before rebuilding both ends.** Each of the five complete donors now has exact nine-dimensional containment maximum 191. Shorten the retained interval, recompute its possible return sites, and search the two opposite-facet paths together. Containing Carlson's entire 98-edge interval limits a nine-dimensional snake to at most 187 edges. [Round 321 result](../../milestones/321-rejoining-a-severed-arm/README.md) · [Next construction](../../milestones/321-rejoining-a-severed-arm/PAUSED.md) · [Earlier arm route and floor comparison](../../milestones/320-arm-escape-depth/README.md)
+
 **Checkpoint after Round 319. Continue rebuilding the arms from the 184-edge boundary.** All sequences of the recorded end moves and suffix coordinate swaps starting at any archived 190 or 191 have been exhausted down through length 184. On resumption, extend that search to shorter intermediate paths, beginning at 183. The four-record family was exhausted through 180. [Pause record and candidate route](../../milestones/319-regrowing-reconstructed-arms/PAUSED.md)
 
 
