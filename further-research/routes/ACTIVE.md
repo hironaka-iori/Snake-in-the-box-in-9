@@ -1,5 +1,8 @@
 # Active route · Rebuilding both ends and an interior block
 
+**Checkpoint after Round 319. Continue rebuilding the arms from the 184-edge boundary.** All sequences of the recorded end moves and suffix coordinate swaps starting at any archived 190 or 191 have been exhausted down through length 184. On resumption, extend that search to shorter intermediate paths, beginning at 183. The four-record family was exhausted through 180. [Pause record and candidate route](../../milestones/319-regrowing-reconstructed-arms/PAUSED.md)
+
+
 **Rounds 314–319. Rebuild an interval and its outer arm.** Round 314 allows one additional exterior release. Round 315 starts with the shorter even donors obtained by reversing that construction on known 190-edge targets. Continue with endpoint-preserving changes to the middle. The requested pause follows six completed rounds, counting 314 first. [Round 314](../../milestones/314-releasing-an-arm-vertex/README.md)
 
 **Resumption point after Round 313. Release one obstructing vertex in a retained outer arm.** Start from the longest even donors obtained by reversing the two-connection construction on 190-edge snakes. Their exact two-connection search reaches 190. Select an interval for which deleting one internal vertex of an outer arm removes all conflicts among the retained pieces. Rebuild the resulting three connections together, allowing each to exceed the distance between its endpoints. Begin with cases where the released vertex was the sole obstruction at a translated join site. The target is 192 edges. [Construction theorem and searches](../../milestones/313-three-coordinate-intervals/ports/README.md) · [Round 313 checkpoint](../../milestones/313-three-coordinate-intervals/PAUSED.md)

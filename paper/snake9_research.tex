@@ -16346,6 +16346,184 @@ and 43,689,024 for the 131 archived 191-edge donors gives no
 192- or 193-edge snake respectively.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/314-releasing-an-arm-vertex/parity}{Alternating-position reconstruction and certificates}.
 
+\subsection{Reconstructing and reorienting a middle interval}
+
+The inverse three-connection constructions yielded 26,764 even-length
+donors from the 190-edge archive. For the 1,495 of length at least
+174, consider every translation of weight at least two, every interval
+of at least two edges and every release of one internal exterior
+vertex. Rebuild all three connections jointly, then extend either
+outer endpoint by an arbitrary induced path. The exact maximum is 190
+with the endpoints fixed and 191 with both extensions available.
+Across the entire bank of 26,764 donors, the prescribed inverse
+placement reconstructs 190 in every case. Of these placements 7,537
+were exhausted with fixed ends and maximum 190. The remaining 19,227
+attained 190 before their search limit.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/315-rebuilding-inverse-donors}{Donors, reconstructions and coverage}.
+
+\begin{theorem}[One-edge connections and an isometric interval]
+Let $D=(d_0,\ldots,d_m)$ be an induced cube path. Keep its two
+exterior arms up to $d_l$ and from $d_r$, where $r\ge l+2$.
+Fix one-bit masks $a,b$ for the two new connections and put
+$h=d_l\oplus d_r$ and $h'=h\oplus a\oplus b$. The middle interval
+admits an isometric placement between $d_l\oplus a$ and
+$d_r\oplus b$ if and only if $h,h'$ have the same weight.
+If that weight is $k$ and the interval uses $s$ distinct axes, the
+number of ordered images before enforcing the exterior is
+\[
+     k!\,\frac{(n-k)!}{(n-s)!}.
+\]
+For the 1,042 archived 190-edge donors no such placement produces a
+192-edge snake, and for the 131 archived 191-edge donors none
+produces a 193-edge snake.
+\end{theorem}
+\begin{proof}
+Anchor the isometry at $d_l\oplus a$. Its coordinate permutation
+must map $h$ to $h'$. The $k$ axes occurring an odd number of times
+in the middle give $k!$ choices, and each injection of the remaining
+$s-k$ used axes gives one further distinct ordered image. If $a,b$
+are distinct, the weights agree exactly when one of their axes
+belongs to the support of $h$.
+
+The placed middle is already induced. Its two endpoints may touch
+just their respective exterior joining sites. Each interior site
+must avoid the closed neighbourhood of both exterior arms.
+Equivalently, when the isometry has coordinate permutation $\pi$,
+the preimages $d_l\oplus\pi^{-1}(a)$ and
+$d_r\oplus\pi^{-1}(b)$ must touch the original middle only at their
+respective joining sites. These conditions permit rejection as
+soon as a newly assigned axis places a vertex next to a forbidden
+site. The computation assigned images to the axes in their order
+of first occurrence, exhausting both equal and unequal port
+directions. Across 18,709,110 intervals in the 190-edge bank it
+examined 56,597,017 admissible choices of source and target port
+directions. Across 2,376,995 intervals in the 191-edge bank it
+examined 7,095,019. Every search finished. Direct enumeration of
+all coordinate permutations in the four-cube reproduced the
+successful placements on every five-edge donor.
+\end{proof}
+A 96-edge eight-cube donor recovers Carlson's 98-edge optimum in
+both ways. With equal port directions the moved interval is $[0,94]$,
+and with distinct directions it is $[0,93]$.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/316-reorienting-an-interval}{Isometry enumeration and verified paths}.
+
+For a fixed target one may instead select its two putative joining
+edges. The old middle must be an isometric copy of the intervening
+segment between the two exterior anchors. Enumerate its coordinate
+images as above, rejecting contact with either exterior beyond
+the anchors. This gives all donor shapes up to isometry and reversal.
+For Carlson's 98-edge target there are exactly four 96-edge donor
+shapes. All four permit both equal and unequal joining directions,
+and two appear in the 434-shape archive of length 96. For the
+nine-dimensional record numbered zero there are exactly two
+189-edge donors. Each admits both types of joining directions.
+Across all 131 nine-cube records, exactly 176 inequivalent 189-edge
+donors can reconstruct at least one record by this operation. Of
+the 176 donors, 42 lie outside the 3,754-shape archive at length
+189. Eight records admit no such donor anywhere in the cube. Of
+the other records, 73 admit one donor shape, 37 admit two and 13
+admit three.
+
+\subsection{Rebuilding two intervals with their exteriors fixed}
+
+Removing the interiors of two disjoint stretches of edges permits
+both replacement paths to change length. For each stretch discard
+any candidate internal site adjacent to a retained vertex other
+than its two prescribed endpoints. In the remaining graph every
+path between the endpoints traverses the same sequence of
+biconnected blocks and the cut vertices between them. A compulsory
+internal cut vertex and its neighbours are forbidden to the other
+gap's interior. Repeating this deletion can shorten either route.
+Within a block with $n_0,n_1$ available sites of the two parities,
+opposite-parity endpoints give a length bound
+$2\min(n_0,n_1)-1$. For two endpoints of parity $i$ the bound is
+$2\min(n_i-1,n_{1-i})$, by counting the two alternating classes.
+If both routes' remaining internal sites are disjoint and
+nonadjacent, their individual maxima can be attained together.
+
+The inverse donors from the 190-edge bank supplied 26,750 distinct
+placements of the two stretches. A bounded search excluded 192
+for 6,712 placements. It left 20,038 unresolved.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/317-freeing-the-middle}{Cut-vertex bounds, search limits and placements}.
+
+\subsection{Changing one anchor in an alternating reconstruction}
+
+After an interval lift in one coordinate, choose one parity of the
+chronological indices as anchors. Permit one anchor and every
+intervening site to move. For fixed distinct anchors, a free site's
+cube neighbours among the anchors must equal its prescribed
+chronological neighbours. Sites on the free parity have no mutual
+edges. Two such sites can coincide only if they have the same set
+of prescribed neighbours, which cannot occur in these long paths.
+Thus a compatible choice of all free sites suffices.
+
+If a free site has no choice for the original anchors, a repair
+must either change one of its prescribed neighbours or remove the
+sole extra neighbour of an otherwise admissible corner. Intersect
+these necessary lists over the failed positions. For each admissible
+anchor index, enumerate its replacements at distance two from the
+unchanged anchor two chronological positions away, then decide
+all free positions with the new set of anchors. Repeated original
+anchors require changing an occurrence of the repeated site.
+This exhausts the choices applicable to the paths here.
+
+Among 836,528 placements on eleven 96-edge eight-cube donors the
+number recovering a 98-edge snake rose from 26 to 206. The same
+four donors attained the optimum. Direct four-cube comparison
+agreed on all 336 placements, including the 228 successes.
+Allowing the additional change still gives no 192-edge snake in
+the 343,910,016 placements of the 190-edge nine-cube bank and no
+193-edge snake in the 43,689,024 placements of the 191-edge bank.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/318-redrawing-an-anchor}{Anchor reconstruction and full census}.
+
+\subsection{Repeated regrowth at the two ends}
+
+Consider three moves on an induced path. Remove one endpoint,
+append one cube neighbour at either end, or fix one arm through a
+pivot and interchange two coordinate axes on the other arm about
+that pivot. Each move must preserve inducedness. The pivot
+transformation has the form $T(x)=p\oplus S(x\oplus p)$, where
+$p$ is the pivot and $S$ is the coordinate transposition. Within
+each arm it preserves every distance. A new collision or chord must
+therefore occur across the cut. For a fixed $S$ there are only two
+possible maps $T$, according to the two exchanged bits of $p$.
+For each map, cross-arm contacts identify the prohibited cuts.
+
+\begin{theorem}[Minimum descent under endpoint and pivot moves]
+Every sequence of these moves from an archived 190- or 191-edge
+snake to a snake of at least 192 edges must pass through a path
+of at most 183 edges.
+\end{theorem}
+\begin{proof}
+Restrict the moves to lengths of at least 184 and start the
+traversal from all 1,173 archived shapes. Identify paths up to
+coordinate permutations, translation and reversal. The moves are
+invariant under these equivalences. Their graph is undirected
+because a transposition is an involution and an endpoint extension
+is reversed by a deletion. Exhaustive traversal closed on 46,129
+shapes. Its members of length at least 190 were precisely the
+original 1,042 shapes of length 190 and 131 of length 191.
+\end{proof}
+
+Starting from the four records of the smaller family and allowing
+lengths down to 180 gives exactly 1,768 reachable shapes, including
+ten of length 190 and just the four starting shapes at length 191.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/319-regrowing-reconstructed-arms}{Pivot criterion and full traversal}.
+
+More generally, let a finite group $H$ of cube isometries act on a
+donor set $D$. Choose one isometry independently at each site so
+that the images are distinct, and write $Y$ for their set. In each
+orbit $O$, both $Y$ and $D$ have $d_O=|D\cap O|$ sites. The mean
+intersection of $Y$ with a uniformly chosen $g(D)$, $g\in H$, is
+$\sum_O d_O^2/|O|$, by transitivity on each orbit. Hence some
+placement attains at least the ceiling of this sum. For the group
+generated by one signed coordinate transposition, the lowest
+result over all 131 records and all such transpositions is 149.
+Since the largest cross-family intersection is 130, an arbitrary
+further change to a record in the other family must delete at least
+19 of the 192 moved sites. Starting in the smaller family the lower
+bound is 20.
+
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
 \begin{tabular}{rrrr}

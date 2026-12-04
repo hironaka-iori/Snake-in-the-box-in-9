@@ -351,3 +351,8 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 312 | [Lifting donor intervals and repairing their joining vertices](312-lifting-a-donor-interval/README.md) |
 | 313 | [Reconstructing all 191-edge records and necessary coordinate coverage](313-three-coordinate-intervals/README.md) |
 | 314 | [Releasing an obstructing outer-arm vertex](314-releasing-an-arm-vertex/README.md) |
+| 315 | [Regrowing both ends of reconstructed paths](315-rebuilding-inverse-donors/README.md) |
+| 316 | [Reorienting an interval by a cube isometry](316-reorienting-an-interval/README.md) |
+| 317 | [Rebuilding two separated intervals jointly](317-freeing-the-middle/README.md) |
+| 318 | [Redrawing one anchor and every opposite-parity position](318-redrawing-an-anchor/README.md) |
+| 319 | [Repeatedly regrowing and rotating reconstructed arms](319-regrowing-reconstructed-arms/README.md) |

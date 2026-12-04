@@ -8,6 +8,8 @@ The short explanation compares 96- and 98-edge parents. The full paper gives the
 
 Every one of the 131 archived 191-edge snakes can be constructed from a shorter snake by moving one interval and rebuilding both connections. In each case both connections can be longer than shortest paths. Any new 192-edge construction must visit at least seven of the eight bit patterns on every triple of coordinates and at least thirteen of sixteen on every quadruple. All 131 records visit all sixteen patterns on every quadruple. [Round 313 constructions, coverage theorem and search](milestones/313-three-coordinate-intervals/README.md)
 
+Starting with all 1,173 archived 190- and 191-edge snakes, repeated endpoint moves and suffix rotations interchanging two coordinates reach precisely 46,129 shapes while the length stays at least 184. None reaches 192. Any successful sequence of these moves must therefore descend to at most 183 edges. [Round 319 proof, scope and enumeration](milestones/319-regrowing-reconstructed-arms/README.md)
+
 ## How many vertices of a 191-edge snake must change?
 
 Every snake longer than 191 edges must omit at least four of the 96 vertices on each parity of every archived 191-edge donor, in every placement. A 192-edge candidate therefore needs at least nine vertices outside each donor. Among eleven shorter donors in the eight-cube, four can retain one parity intact in Carlson's 98-edge snake. The other seven lose at least eleven sites even on their better-preserved parity. [Round 311 proof and constructions](milestones/311-changing-a-parity-class/README.md)

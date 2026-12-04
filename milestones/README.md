@@ -4,6 +4,8 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| How far must the search descend to leave the archived 190- and 191-edge snakes using end moves and coordinate swaps on one arm? | [319. Repeated regrowth and complete high-length closure](319-regrowing-reconstructed-arms/README.md) |
+| Which shorter snakes can recover a 191-edge record by reorienting one interval and inserting two steps? | [316. Exact forward and inverse classifications](316-reorienting-an-interval/README.md) |
 | What does releasing an extra vertex from an outer arm add? | [314. Three connections and alternate-vertex reconstruction](314-releasing-an-arm-vertex/README.md) |
 | Can two rebuilt connections recover all the 191-edge records, and which coordinate patterns must a longer snake visit? | [313. Two connections, coordinate coverage and hidden-coordinate reconstruction](313-three-coordinate-intervals/README.md) |
 | How many vertices must change on each parity of a 191-edge donor, and how balanced must a longer snake be? | [310. Parity reconstruction, facet occupancy and shortest marked paths](310-recombining-missing-face-snakes/README.md) |
