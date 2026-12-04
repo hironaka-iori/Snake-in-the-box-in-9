@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "E:\Snake-in-a-box\milestones\317-freeing-the-middle\native.py", line 62, in <module>
+    main(sys.argv[1],*map(int,sys.argv[2:]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Snake-in-a-box\milestones\317-freeing-the-middle\native.py", line 43, in main
+    q=list(map(int,rest[0].split(',')));verify_path(q,dimension)
+                                        ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\Snake-in-a-box\milestones\313-three-coordinate-intervals\ports\verify_records.py", line 19, in verify_path
+    assert neighbours == {j for j in (i - 1, i + 1) if 0 <= j < len(path)}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
