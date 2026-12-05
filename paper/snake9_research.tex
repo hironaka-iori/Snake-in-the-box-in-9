@@ -36,12 +36,13 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after round 314, 5 December 2026}
+\date{Research state after Round 322, 5 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
 \maketitle
 \begin{abstract}
+\setlength{\baselineskip}{0.95\baselineskip}
 Let $a(9)$ be the maximum edge length of an induced path in the
 nine-dimensional binary hypercube. An explicit checked construction and
 a completed contributor theorem give $191\le a(9)\le230$. The upper
@@ -177,8 +178,17 @@ outside it is $s(n-5)-\binom{s}{2}$ for $n\ge s+6$. In $Q_9$
 the resulting classification gives 76 exact component-count maxima.
 Every 192-edge snake would meet each eight-dimensional coordinate
 facet in between 72 and 121 vertices. Relative to every archived
-191-edge snake, a longer snake must omit at least three old
-vertices of each parity, even when its length and order are free.
+191-edge snake, a longer snake must omit at least four of the donor's
+96 vertices on each parity, even when its length and order are free.
+Containing Carlson's entire 98-edge path limits a nine-dimensional
+snake to 187 edges. Each 94- or 95-edge window of five specified
+96-edge donors has exact containment maximum 191. Precisely 25
+191-edge shapes contain an entire donor, always at an end.
+At every length of at least 192, retaining 92 consecutive edges of any of
+the five donors rules out a separate, nonterminal visit to its facet.
+Folding two directions into one
+characterises all snakes in the next dimension by walks whose lift
+is decided by binary equations.
 
 Written proofs, Lean-checked implications and independently audited
 numerical evidence are distinguished throughout. No construction above
@@ -16388,12 +16398,13 @@ belongs to the support of $h$.
 The placed middle is already induced. Its two endpoints may touch
 just their respective exterior joining sites. Each interior site
 must avoid the closed neighbourhood of both exterior arms.
-Equivalently, when the isometry has coordinate permutation $\pi$,
+In particular, when the isometry has coordinate permutation $\pi$,
 the preimages $d_l\oplus\pi^{-1}(a)$ and
 $d_r\oplus\pi^{-1}(b)$ must touch the original middle only at their
-respective joining sites. These conditions permit rejection as
-soon as a newly assigned axis places a vertex next to a forbidden
-site. The computation assigned images to the axes in their order
+respective joining sites. This necessary condition filters choices
+of the two joining directions. During placement, each new interior
+vertex is checked for coincidence or adjacency with either exterior
+arm. The computation assigned images to the axes in their order
 of first occurrence, exhausting both equal and unequal port
 directions. Across 18,709,110 intervals in the 190-edge bank it
 examined 56,597,017 admissible choices of source and target port
@@ -16767,9 +16778,9 @@ excluded by a refutation independently replayed in LRAT format.
 The corresponding calculations also excluded lengths 190 and 191.
 
 For the sharper bound, use the labelling in which both Carlson
-endpoints have even Hamming weight. All cases of a 186-edge
-extension with both endpoints odd were excluded. Such an
-extension must extend both ends of the Carlson path, since its
+endpoints have even Hamming weight. All 186-edge snakes containing
+the copy and having two odd endpoints were excluded. Such a snake
+must extend both ends of the Carlson path, since its
 two original endpoints are even. If an interior copy occurs at
 length 187, remove the even endpoint of the whole snake. The
 result has 186 edges, both endpoints odd, and still contains
@@ -16816,6 +16827,448 @@ also rule out all longer snakes.
 \end{proof}
 
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/321-rejoining-a-severed-arm}{Opposite-facet certificates and exchange search}.
+
+\subsection{Shortening the five 96-edge donors}
+
+\begin{theorem}[Containment after removing one or two donor edges]
+\label{thm:shorten322}
+Let $D$ be any of the eight-dimensional 96-edge donors numbered
+30, 49, 59, 69 and 73. For every consecutive interval of 94 or 95
+edges in $D$, the greatest length of a nine-dimensional snake
+containing an isometric copy of that interval is exactly 191.
+Among the nine-dimensional snakes of length 191 containing a
+whole donor $D$, every copy is terminal. Up to cube isometry and
+reversal, there are exactly five such snakes for each donor and
+25 in total. For the first 95 edges of donors 49 and 69, equality
+already forces the missing 96th edge and the same five shapes.
+\end{theorem}
+\begin{proof}
+For the five donors in the displayed order, archived records
+0, 3, 4, 5 and 8 respectively contain the whole donor and attain
+191 for each of its windows. There are ten labelled 95-edge
+windows and fifteen labelled 94-edge windows. They represent nine
+and thirteen shapes respectively, up to cube isometry and reversal.
+If a path of length $L\geq192$ contains a prescribed $m$-edge
+window beginning at vertex $i$, its 192-edge subpath beginning at
+$\min(i,L-192)$ retains the window. It therefore suffices to
+exclude containment at length 192.
+
+For the two 95-edge windows of each of donors 30 and 49, the
+full nine-cube calculation excludes both endpoint parities. For
+donor 59 one may enumerate the occupied sites in the facet
+containing the window. Extending either prescribed 95-edge
+window in that facet can only give the previously excluded
+96-edge donor. The remaining exact occupancy of the facet is
+excluded for both endpoint parities. The windows of donors 69
+and 73 inherit earlier exclusions at length 91 or 95.
+
+For a 94-edge window, enumerate all extensions of its two tips
+in its facet to obtain every possible connected component containing
+the window. Other occupied sites in the facet must lie outside the
+closed neighbourhood of that component. Keep induced linear forests
+on the resulting sites, including isolated vertices. A singleton
+must be an endpoint of the entire path, because its only possible
+neighbour is its copy in the opposite facet. At length 192 there
+can therefore be at most two such singletons, of the same parity.
+After previously excluded components were removed, the following
+numbers of facet occupancies remained. The final column gives the
+records attaining equality with the whole donor.
+\[
+\begin{array}{c|ccc|l}
+ \text{Donor} & \text{Offset }0&\text{Offset }1&\text{Offset }2
+ &\text{191-edge records containing the donor}\\ \hline
+ 30&2&1&2&0,1,2,7,20\\
+ 49&4&1&2&3,12,14,19,23\\
+ 59&4&1&2&4,13,15,18,24\\
+ 69&0&0&0&5,6,10,16,21\\
+ 73&0&0&0&8,9,11,17,22
+\end{array}
+\]
+Each occupancy allowed arbitrary opposite-facet sites satisfying
+the two colour populations and necessary degree and face bounds.
+Both endpoint colours were excluded by geometry or a checked
+refutation. All six 94-edge windows on donors 69 and 73 contain
+the previously excluded central 91-edge interval.
+
+For the equality statement, place the full 96-edge donor in its
+facet. Domination by the nonroot sites at either root forces an
+extension to cross there immediately and prevents a return. If
+the occurrence is strictly internal, both opposite copies of
+the donor endpoints must be occupied. Impose those two crossings,
+96 selected vertices of each cube parity and exactly one endpoint
+of each parity on the whole path. Each of the five donors gives
+a refutation with its original facet fixed. The catalogue
+exclusions in these formulas lose no internal occurrence, since
+all matched archive placements use a terminal copy. In the
+terminal case the opposite facet supplies a 94-edge partner,
+since $96+1+94=191$. The complete partner enumeration gives
+exactly five at one root and none at the other for each donor.
+The resulting 25 joined paths are inequivalent and are precisely
+archived records 0 through 24.
+
+For the first 95 edges of donor 49 or 69, the only possible
+addition in its original facet completes that same donor. An
+independent placement count gives five archived occurrences in
+each case, all terminal and all using this additional vertex.
+Fixing the facet to contain precisely the given 95-edge path
+leaves no attaining archived placement. A checked refutation in
+each case excludes this smaller facet occupancy at length 191.
+The extra edge is therefore forced at equality.
+\end{proof}
+Consequently, if a 192-edge snake retains a single consecutive
+piece of any of these five donors, that piece has at most 93 edges.
+The bound on the retained length allows changes everywhere else
+in the snake.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/322-shortening-the-retained-arm/windows}{Window-by-window exclusions and internal equality certificates}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/322-shortening-the-retained-arm/audit/equality-audit.json}{Independent reconstruction of the seven equality formulas}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/248-rooted-arm-capacity}{Complete terminal partner classification}.
+
+\begin{proposition}[Returns after shortening a donor]\label{prop:return322}
+Suppose a snake of at least 192 edges contains a 93- or 92-edge window $C$
+of one of the five donors. Let $F$ be the eight-dimensional
+coordinate facet containing $C$, and let $R$ be the maximal
+consecutive run in $F$ containing it. Call a different run in
+$F$ a nonterminal return if it has a crossing at both ends.
+At 93 edges there is no nonterminal return. At 92 edges such
+a return requires $C$ to begin at donor offset 0 or 4 and
+$R=C$. Across these ten labelled windows, representing nine
+shapes, the necessary native occupancies $(R,F\cap P)$ have
+fifteen types up to facet isometry and reversal, where $P$ is
+the vertex set of the whole snake. The other run would have
+three or four vertices, with exactly three or four facet
+crossings. At length 192 the two facets would contain 96 and
+97 vertices.
+\end{proposition}
+\begin{proof}
+A run with a crossing at both ends needs at least three vertices.
+Crossing twice at a singleton repeats a vertex, while crossings
+at the ends of a single edge introduce a chord in the opposite
+facet. Enumerate $R$, the occupied sites outside its closed
+neighbourhood in $F$ and the crossing endpoints of each component.
+The restriction to $F$ must be a linear forest, with at most
+two global endpoints there. The enumeration may leave their
+parities unrestricted.
+Before applying inherited interval exclusions there are possible
+configurations for two of twenty labelled 93-edge windows and
+twelve of twenty-five labelled 92-edge windows. The inherited
+exclusions eliminate the two former windows and leave just the
+ten stated 92-edge extremes. In every surviving case the native
+component containing $C$ is exactly $C$. An independent enumeration
+checked 1,120 candidate native supersets and recovered the same 78
+labelled port configurations before inheritance, even with the
+endpoint colours unrestricted. The 54 surviving
+choices give the fifteen marked native occupancies. The calculation
+gives 32 choices with three returned vertices and three crossings,
+16 with three and four, four with four and three, and two with
+four and four. The native facet contains the 93 vertices of $C$
+and exactly this returned path. Explicit paths of 100 through 104
+edges realise all 72 surviving labelled choices of ports and
+endpoint colour, covering sixty cases under isometry.
+\end{proof}
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/322-shortening-the-retained-arm/audit/native-return-families.json}{Native occupancies and crossing endpoints}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/322-shortening-the-retained-arm/audit/native-return-audit.json}{Independent enumeration}.
+
+\begin{theorem}[No nonterminal return with 92 retained edges]
+\label{thm:no-return322}
+Let a snake of at least 192 edges contain any consecutive 92-edge piece of
+any of donors 30, 49, 59, 69 and 73. Every visit to its original
+facet other than the run containing that piece must include a
+global endpoint. To permit a separate nonterminal return at
+these lengths, a retained consecutive piece of any of the five
+donors must have at most 91 edges.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:return322} leaves fifteen marked native
+occupancies. For each, either parity may supply the two endpoints
+of a 192-edge path. The opposite-facet census excluded all thirty
+cases, and its formulas were independently reconstructed. The
+other labelled windows were already excluded by the native
+geometry or by inherited interval bounds. This covers all
+twenty-five labelled 92-edge windows at length 192. For greater
+lengths, the minimal-interval argument below leaves 32
+parity-compatible cases, all excluded by checked refutations.
+\end{proof}
+For the first 92 edges of donor 30, a verified 171-edge path
+does make a nonterminal return. A separate exclusion also rules
+out that return at length 191 for this particular window.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/322-shortening-the-retained-arm/windows/return-coverage.json}{Opposite-facet case coverage}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/322-shortening-the-retained-arm/windows/return-construction.json}{The 171-edge construction}.
+
+There is a finite distinction between testing at 192 and excluding
+these returns at all greater lengths. Orient a surviving configuration
+so the returned path comes after the 92-edge run. Write $r\in\{2,3\}$
+for the returned path's edge length and $m$ for the length of the
+connecting path in the opposite facet. The shortest interval retaining
+the long run and both crossings incident with the returned path has
+$92+m+r+3$ edges. If this is at most 192, any containing snake
+of at least 192 edges has a 192-edge subpath preserving that
+configuration. Otherwise $m\geq96$ for $r=2$, or $m\geq95$ for
+$r=3$. Since $m\leq a(8)=98$, the remaining minimal intervals
+have lengths 193 through 196. Across the fifteen native occupancies,
+every one of their 32 parity-compatible cases has a refutation.
+This completes the exclusion at all lengths of at least 192.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/322-shortening-the-retained-arm/audit/minimal-span-audit.json}{Independent reconstruction of the minimal-span refutations}.
+
+A related family has an exact equality classification. Let $N$ be
+the final run in a coordinate-6 facet of archived 190-edge donor
+895, using vertex indices 103 through 190 inclusive. Retain a
+consecutive 84-edge interval of $N$ at offset 0, 1, 2 or 3, in
+either orientation. Cross at its end, then take a consecutive
+40-edge path in the opposite facet. Its transition sequence may
+be any 40-edge interval of a facet run of the 1,173 archived
+190- and 191-edge nine-cube snakes or of the fifteen eight-cube
+reference donors, allowing relabelling and reversal. The entire
+125-edge core is consecutive. Outside it, both ends may grow
+freely in $Q_9$. The eight offset and orientation choices gave
+540 labelled placements of the two pieces. Complete regrowth
+from these placements gives exact maximum 191, attained by 81
+inequivalent snakes. All 81 are archived shapes. With the further
+requirement of a separate nonterminal visit to the original facet
+the maximum is 190. Donor 895 itself attains it. In reverse order
+its core follows original path indices 187 down to 103, crosses
+coordinate 6 to index 102, and continues to index 62. Its other native run
+at original indices 14 through 21 supplies the nonterminal return.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/322-shortening-the-retained-arm/audit/core-near190-895-6-3-trim3-prefix40-floor190-all.json}{Complete placements, endpoint reconstruction and equality census}.
+
+\subsection{Folding two coordinate directions into one}
+
+For $n\geq1$, write a vertex of $Q_{n+1}$ as $(x,u,v)$, where
+$x\in Q_{n-1}$ and $u,v$ are bits. Consider the projection
+\[
+   \pi(x,u,v)=(x,u\oplus v).
+\]
+Call the last coordinate of $Q_n$ the folded direction. Each
+edge of $Q_{n+1}$ projects to an edge of $Q_n$. A walk in $Q_n$
+may revisit a vertex even when it is the projection of a snake.
+
+\begin{theorem}[Induced lifts after folding two directions]
+\label{thm:fold322}
+Let $w_0,\ldots,w_L$ be a walk in $Q_n$ with one edge per step.
+Construct a graph on the indices $0,\ldots,L$ with the following
+edge labels in $\{0,1\}$.
+\begin{itemize}
+\item For each consecutive pair whose step is outside the folded
+direction, join its indices with label $0$.
+\item For each pair of nonconsecutive indices with equal projected
+vertices, or with projected vertices adjacent outside the folded
+direction, join its indices with label $1$.
+\end{itemize}
+The walk admits an induced lift to $Q_{n+1}$ if and only if no
+nonconsecutive pair is adjacent in the folded direction and every
+cycle of the labelled graph has even label sum. If there are $c$
+connected components, including isolated indices, a walk meeting
+these conditions has exactly $2^c$ ordered lifts in the fixed
+coordinate labelling.
+\end{theorem}
+\begin{proof}
+Write $w_i=(x_i,a_i)$. Its two preimages are
+$(x_i,s_i,a_i\oplus s_i)$ for $s_i\in\{0,1\}$. If the projected
+vertices coincide, equal choices coincide in $Q_{n+1}$ and opposite
+choices are at distance two. For a step or contact in the folded
+direction, the preimages have distance one for every choice of the
+two bits. For neighbouring projected vertices in any other
+direction, their preimages have distance one for equal choices and
+three for opposite choices. Greater projected distances remain at
+least two, since $\pi$ maps each edge to an edge.
+
+These cases give precisely the unconditional prohibition and the
+equations $s_i\oplus s_j=b$ for edges of label $b$. Summing
+around a cycle gives zero. Conversely, choose the bit at one index
+in each component and propagate it along a spanning tree. The
+cycle condition makes every remaining equation hold. The resulting
+lift has adjacent consecutive vertices and distinct, nonadjacent
+nonconsecutive vertices. The two choices in each component give
+distinct ordered lifts and exhaust them.
+\end{proof}
+
+\begin{corollary}[Two-colouring of the runs]\label{cor:fold-runs322}
+Split the projected walk at
+every folded step. Each remaining run, possibly a single vertex,
+has constant folded bit. For an induced lift, each run must be a
+snake in $Q_{n-1}$. Runs with opposite folded bits may share an
+$(n-1)$-bit site only at their ends joined by a folded step
+between consecutive runs.
+For each value of the folded bit, make a graph on its runs, joining
+two whenever their $(n-1)$-bit sites meet or are neighbours.
+After the checks on individual runs and shared ends, an induced
+lift exists exactly when both of these graphs are bipartite.
+\end{corollary}
+\begin{proof}
+The consecutive equations force a single choice throughout
+each run. Every edge between two runs of the same folded bit then
+requires opposite choices, and there is no equation between the
+two graphs. A nonconsecutive contact in the folded direction occurs
+exactly when the condition on shared ends fails.
+\end{proof}
+
+In particular, $a(n+1)$ is exactly the greatest length of a walk
+in $Q_n$ satisfying the two conditions. Every snake projects to
+such a walk, and choosing the component bits constructs a snake of
+the same length in the reverse direction. Thus excluding all
+admissible 192-edge walks in $Q_8$ would exclude every snake of
+192 or more edges in $Q_9$, by taking a prefix. The length of the
+longest induced path in $Q_8$ alone gives no such exclusion.
+The pairwise distance criterion has also been checked in Lean.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/322-shortening-the-retained-arm/fold/lean.json}{Lean compilation and axiom report}.
+
+\begin{proposition}[Two induced pieces in a folded record]
+\label{prop:fold-two322}
+Among the 131 archived 191-edge snakes, exactly records 0 through
+24 have a fold that can be partitioned into two eight-dimensional
+snakes joined by one edge. The same records, and only those, admit
+a partition into two such snakes meeting at one vertex. These are
+precisely the equality shapes in Theorem~\ref{thm:shorten322}.
+\end{proposition}
+\begin{proof}
+For a given folded walk, let $s_j$ be the smallest starting index
+of an induced segment ending at $j$. As $j$ increases, a previous
+obstruction remains. A new repeat or contact with a position
+$i\leq j-2$ requires the beginning to follow $i$. Taking the
+greatest of the previous beginning and all such $i+1$ gives
+$s_j$. In a partition ending at $j$, extend its final piece
+backwards to $s_j$. This only shortens or removes earlier pieces.
+The remaining partition must end at $s_j-1$ for disjoint pieces
+joined by one edge, or at $s_j$ for pieces sharing one vertex.
+Repeating gives the minimum number of pieces.
+
+Minimising over all 36 folded coordinate pairs for each record
+gave these counts. The four records that require five pieces
+under either convention are 121, 122, 125 and 126.
+\[
+\begin{array}{l|rrrr}
+\text{Minimum number of pieces}&2&3&4&5\\ \hline
+\text{Joined by one edge}&25&88&14&4\\
+\text{Sharing a vertex}&25&60&42&4
+\end{array}
+\]
+The attaining partitions were checked directly for inducedness.
+The 25 records in the first column of each row have indices 0
+through 24.
+\end{proof}
+
+A distinct construction changes the projected walk before lifting.
+For each archived 191-edge snake, each folded pair and each
+eligible position, replace two projected steps by three, letting
+the suffix start at the new end of the inserted word. All
+458,772,480 labelled choices were excluded. In the eight-cube the
+analogous replacement of one projected step by three gave 58
+successful placements on the eleven 96-edge donors and recovered
+length 98.
+
+One can leave the connecting walk entirely free. Fold any pair
+in an archived 191-edge snake, delete a block of 43 projected
+steps, and keep the two exterior step sequences. Allow the
+projected suffix any translation and choose all consistent
+sheets on both exterior parts. No induced 44-edge connecting
+path in $Q_9$ produces a 192-edge snake in this construction.
+The search considered all cuts on all 131 donors and all 36
+folds. After the geometric exclusions, 487,652 arm placements
+had consistent sheets. The 663,449 sheet choices examined
+required 1,815,163,319 bridge search nodes. All placements were
+settled. An edit on a shorter block can be extended to an edit
+of a 43-step block by including unchanged neighbouring steps.
+Thus the differences from the archived projected words cannot
+all be confined to any interval of 43 old steps. The covering
+interval must contain at least 44 old steps. Two independent
+encodings agreed on the 222 successful placements reaching
+191 in seven 190-edge controls.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/322-shortening-the-retained-arm/fold/free-records-0-131-43-1-all-512-350000.json}{Unrestricted bridges at 43 old steps}.
+
+\begin{theorem}[Closure under recolouring a folded projection]
+\label{thm:fold-closure322}
+Choose any two coordinate directions of an archived nine-dimensional
+snake, fold them, and take any induced lift of the resulting
+chronological walk. If the original belongs to the 131-shape
+191-edge archive, so does the result. The same assertion holds for
+the 1,042-shape 190-edge archive. Any number of these operations
+may be performed, choosing a new pair at each step.
+\end{theorem}
+\begin{proof}
+Fix a labelled donor $p_0,\ldots,p_L$ and let $m$ be the mask of
+the two directions. The only possibilities over position $i$ are
+$p_i$ and $p_i\oplus m$. Relative to the given lift, the choices at
+two indices must agree if changing just one of them would invalidate
+that pair. For successive indices this occurs precisely when the
+edge is outside the folded pair. For nonsuccessive indices it occurs
+precisely when $p_j$ lies in the closed neighbourhood of $p_i\oplus m$.
+These equalities give the same components as Theorem~\ref{thm:fold322}.
+The choice is constant on each component and independent between
+components.
+
+Both folded-bit values occur in every archived path considered.
+Complementing the two original bits reverses all choices.
+Interchanging those bits reverses the choices precisely where
+their XOR is one. These cube isometries therefore allow one
+component on each folded-bit value to be fixed, leaving $2^{c-2}$
+representatives for a projection with $c$ components. Every
+remaining assignment was enumerated, checked against all pairwise
+cube distances and identified by its transition word up to
+coordinate permutation and reversal.
+\[
+\begin{array}{c|r|rrrr|r}
+L & \text{Projections} & c=2 & c=3 & c=4 & c=5
+ & \text{Additional representatives}\\ \hline
+191 & 4716 &4540&128&48&0&272\\
+190 &37512 &35885&1023&412&192&3603
+\end{array}
+\]
+Here the last column omits the given donor once per projection.
+Every representative remained in its original archive. Iteration
+preserves membership by applying the same one-step result each time.
+\end{proof}
+
+This gives a recognition rule. Mark the new direction in the
+folded transition word. At length 190 or 191 a path belongs to the
+respective archive if and only if one marked folded word agrees
+with that of an archived path, allowing reversal and relabelling
+that preserves the mark. For an archived path every choice of the
+folded pair has such a match. For any other path none has one.
+
+Joining two different shapes when one operation relates them gives
+136 unordered pairs among the 191-edge shapes. They form 50
+connected components, the largest of order nine, with 20 isolated
+records. At length 190, 1,801 pairs give 371 components and the
+largest has 125 shapes. Donor 895 is isolated and every one of
+its 36 projections has just two components in the lift equations.
+In contrast, recolouring the eleven specified eight-dimensional
+96-edge donors gives five 96-edge shapes outside that eleven-shape
+list.
+
+A terminal-arm transposition preserves the projected walk obtained
+by folding its two exchanged axes. Thus every legal such transposition
+is a recolouring. The fixed-length window characterisation above
+extends to the larger set of moves consisting of endpoint additions,
+endpoint deletions and arbitrary recolourings. Indeed, a recolouring
+of a path restricts to a legal recolouring between any two windows
+at the same positions before and after the move. Paths differing
+by one endpoint move share a window, and a slide is realised
+by extending one end and deleting the other.
+
+Starting from all 4,220 length-189 shapes in the preceding
+four-move census, allow the two endpoint moves and arbitrary
+recolourings while keeping length at least 189. The complete
+reachable set contains exactly 5,394 shapes. These comprise 4,221
+at length 189, the 1,042 archived 190-edge snakes and the 131 archived
+191-edge snakes. One 189-edge shape lies outside the starting
+set. In the saved alignment, recolouring axes 3 and 4 of seed
+index 4,150 produces this example.
+Consequently any path of these moves from these seeds to a
+192-edge snake must visit length 188 or below. Independently of
+its construction, a 192-edge snake cannot contain any of these
+4,221 shapes in its four 189-edge windows. Extending the matching
+window along such a snake would place the snake in the closure.
+
+In eight dimensions, the corresponding closure of the eleven
+96-edge donors at minimum length 96 contains exactly 36 shapes,
+with 30 at length 96, five at 97 and one at 98. Donors 15, 16, 17 and
+901 attain 98. Each of the other seven starting donors has a
+reachable maximum of 96 subject to this floor. The closure thus
+contains nineteen 96-edge shapes outside the starting eleven.
+In particular, the four donors reaching the eight-cube optimum are
+disjoint from the five that attain 191 as intact nine-cube arms.
+Each of those five belongs to a component of maximum length 96
+in this eight-cube comparison.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/322-shortening-the-retained-arm/fold}{Folded projections, recolouring decisions and vertex sequences}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

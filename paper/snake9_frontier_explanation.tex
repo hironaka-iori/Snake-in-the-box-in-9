@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after round 314, 5 December 2026}
+\date{Research state after Round 322, 5 December 2026}
 \begin{document}
 \maketitle
 
@@ -3083,9 +3083,10 @@ snake in nine dimensions. For each of these particular donor and target
 pairs, checking every placement shows that the third gap is necessary.
 
 There is a restriction on the two ends of the moved interval.
-Suppose every cube vertex lies on the donor or has a neighbour on it.
-If one internal outer-arm vertex is the only release, both ends of
-the moved interval must be neighbours of that released vertex.
+Suppose every cube vertex lies on the donor or has a neighbour on it,
+and the translation changes at least two coordinates. If releasing
+one internal outer-arm vertex removes all conflicts, both ends of
+the moved interval must be neighbours of the released vertex.
 Indeed, a contact with a surviving outer arm prevents reconstruction.
 A contact with the old interval similarly gives a contact between the
 moved interval and an old joining site, by translating both vertices.
@@ -3118,8 +3119,8 @@ maximum for these donors to 191. The search permitted every
 translation changing at least two bits, every interval with at
 least two edges and every release of one internal outer-arm vertex.
 
-A different construction can gain exactly two edges from a 190-edge
-donor. Keep both outer arms in place, turn the middle by a cube
+A different construction gains exactly two edges whenever it succeeds.
+Keep both outer arms in place, turn the middle by a cube
 isometry and join it to each arm by one edge. The two new edges can
 use different coordinates. For example, if they use distinct
 coordinates, exactly one of those two bits must differ between the
@@ -3252,10 +3253,10 @@ choices of their ends, the smallest dimension that avoids a
 collision or an extra edge is 13 in 15 cases and 14 in the other
 29.
 
-Carlson's particular 98-edge snake gives another limit on the
-construction. If it forms the entire initial or final arm in an
-eight-dimensional facet of $Q_9$, the whole snake has at most
-188 edges. An extension has to leave that facet immediately.
+Consider Carlson's particular 98-edge snake as the initial or final
+arm in an eight-dimensional facet of $Q_9$. Counting the available
+vertices gives a first bound of 188 edges. An extension has to
+leave that facet immediately.
 Only three unoccupied sites in the original facet are far enough
 from the arm, and none is adjacent to another. Returning to one
 of them ends the path. The opposite facet permits at most 88
@@ -3288,7 +3289,7 @@ certificates.
 
 Shorter certificates reduce the limit further. The two ends of
 Carlson's path have even parity in its original labelling. All
-186-edge extensions with two odd endpoints were excluded. In any
+186-edge snakes containing the copy with two odd endpoints were excluded. In any
 187-edge path extending both ends of Carlson's snake, the endpoints
 have opposite parity. Deleting the even endpoint would leave
 exactly such a forbidden 186-edge extension. At length 188,
@@ -3314,14 +3315,157 @@ endpoint parities at 192. The other two contain shorter intervals
 already excluded from every 192-edge snake. Any larger example
 could be shortened to 192 while keeping the entire 96-edge copy.
 
+\section{What if one or two edges of the arm are removed?}
+
+Take any of the five 96-edge donors numbered 30, 49, 59, 69 and
+73. Keep any 94 or 95 consecutive edges and build the rest of the
+nine-dimensional snake freely from both ends. The exact maximum
+is still 191. At length 94 one can remove two edges at the same
+end or one at each end. Altogether the fifteen labelled 94-edge
+pieces represent thirteen shapes, and the ten 95-edge pieces
+represent nine. An existing 191-edge snake containing each whole
+donor also contains all its shorter pieces.
+
+For each piece one must exclude a 192-edge path containing it,
+since every longer path could be shortened to 192 while retaining
+the piece. In the facet containing the piece, grow both ends in
+every possible way. Any separate occupied part of that facet has
+to avoid the growing component and its neighbours. If a separate
+part consists of one vertex, its only possible next step leaves the
+facet, so the vertex must be an endpoint of the whole snake.
+These restrictions leave a small number of facet configurations.
+Each was excluded for both possible endpoint colours or already
+contained a shorter piece with a known exclusion.
+
+There is also an exact list when the full 96-edge donor is kept.
+In a 191-edge snake the entire donor must appear at one end. Each
+donor has exactly five possible 94-edge partners at its successful
+root, giving 25 distinct nine-dimensional shapes. All 25 are in
+the archive, numbered 0 through 24. For donors 49 and 69, even
+keeping just the first 95 edges forces the missing last edge in a
+191-edge snake. These two shorter pieces therefore have the same
+five attaining shapes as their respective full donors. Other shorter
+pieces may admit further equality cases.
+To seek 192 by retaining one consecutive piece of one of these
+donors, its length must therefore fall to 93 edges or fewer.
+
+At 93 edges there is a further restriction. In a path of at least 192 edges,
+any separate visit to the facet containing the retained piece
+would have to include an endpoint of the whole path. At 92 edges
+a separate visit with a crossing at both ends survives the
+original-facet restrictions only when all four removed donor
+edges come from the same end. The run containing the retained
+piece must then consist of precisely those 92 edges. Fifteen
+possible patterns of occupied sites in that facet remain before
+the opposite facet is filled. Each would use exactly three or four
+crossings. At length 192 the two facets would have to contain
+96 and 97 of the 193 vertices.
+
+At 192 edges the opposite-facet search excluded every one of
+the fifteen patterns for both possible endpoint colours. For a
+longer path, keep the shortest interval that still includes the
+retained run and both crossings at the return. If it has more
+than 192 edges its length must be 193, 194, 195 or 196. All 32
+remaining parity-compatible cases were excluded. At every length
+of at least 192, a separate nonterminal visit therefore requires
+the retained donor piece to have at most 91 edges.
+A verified example of length 171 makes the return while keeping
+the first 92 edges of donor 30. For that particular piece the
+return pattern is impossible at 191 and at 192.
+
+A different construction begins with 84 consecutive edges from
+the final facet visit of 190-edge donor 895. Cross to the other
+facet, follow 40 edges from a catalogue of recorded facet paths
+and eight-cube donors, and grow both outer ends without further
+restrictions. For all four offsets in that final visit and both
+orientations, the maximum is exactly 191. Exactly 81 distinct
+shapes attain it, all in the archive. Requiring a separate
+nonterminal return to the original facet lowers the maximum to
+190, attained by donor 895 itself.
+
+\section{Reading two directions as one}
+
+Combine the last two binary coordinates of a vertex into a single
+bit, writing 0 when they agree and 1 when they differ. A step in
+either original direction changes the combined bit. Applying this
+rule to a snake in nine dimensions gives an eight-dimensional
+walk of the same length. A vertex of the walk may occur twice.
+For example, in three dimensions the four-edge snake
+\[
+  000,\ 001,\ 011,\ 111,\ 110
+\]
+becomes $00,01,00,10,11$ in two dimensions. The two occurrences
+of $00$ came from distinct vertices.
+
+For a prescribed walk we can decide exactly whether it comes from
+a snake. Each position has two possible original vertices. Call
+the first of the two original bits its choice. Consecutive positions
+that step in an ordinary direction need equal choices. Nonconsecutive
+positions that coincide, or are neighbours in an ordinary direction,
+need different choices. Two nonconsecutive positions that differ
+only in the combined bit would always be neighbours in the original
+cube, so that walk is impossible.
+
+To finish the decision, start with either choice at one position
+and follow all the equalities and inequalities it implies. Repeat
+from any position still unassigned. A contradiction excludes the
+walk. If all choices agree, they give the vertices of the snake.
+Thus a nine-dimensional snake longer than 191 edges exists exactly
+when some eight-dimensional walk of 192 edges passes these checks.
+
+The same list of 25 records appears in a second calculation.
+Try all 36 ways of combining two directions in each 191-edge
+record. Precisely records 0 through 24 can be presented as two
+eight-dimensional snakes joined by one edge, or as two meeting at
+one vertex. If a single joining edge is allowed, 88 of the other
+records require three pieces and 14 require four. The remaining
+four records, numbered 121, 122, 125 and 126, require five pieces
+even with the best choice of directions. This measures exactly
+which known constructions a search with two projected arms can
+reproduce.
+
+A construction aimed directly at 192 kept the two exterior step
+sequences of an archived projection and removed 43 steps between
+them. Both outer pieces could be lifted freely, the second could
+be translated, and any 44-edge path could join them. The completed
+search excluded all choices on the 131 records. The changes needed
+for a 192-edge construction must therefore extend beyond any one
+43-step interval of the archived projected sequence.
+
+What happens when the starting walk is the projection of a known
+snake? All its lifts have the same length. For the 131 archived
+191-edge snakes, every choice of two directions and every valid
+lift again gives one of the 131 shapes. Even after any number of
+such moves, the largest group of mutually reachable records contains
+only nine, and twenty records cannot reach any other record this way.
+The 1,042-shape archive at 190 edges is also closed. In eight
+dimensions the eleven reference snakes of length 96 behave
+differently. One move produces five shapes outside that list.
+
+Allowing the ends to grow or shrink gives a direct construction
+comparison. Start at 189 edges with all 4,220 shapes from the
+previous search, and keep every intermediate snake at length 189
+or greater. Folding, recolouring and changing the ends gives 5,394
+reachable shapes, including one additional 189-edge snake. Every
+shape at 190 or 191 edges belongs to the archive. Reaching 192
+from these seeds would require a visit to 188 edges or below.
+In the eight-cube, the eleven 96-edge donors reach 36 shapes
+while keeping at least 96 edges. Four donors reach the optimum of
+98. The other seven cannot reach even 97 under these moves at
+that minimum length. Those seven include all five donors that
+attain 191 when kept intact in the nine-cube. Thus the donors
+which grow to the eight-dimensional optimum and those which
+make the successful nine-dimensional arms are different groups.
+
 \section{Remaining questions}
 A one-crossing join using any of the fifteen original long parent
 shapes as an intact arm cannot improve 191.
 The selected two-block family is excluded through width 46 for every
 crossing count. A new construction search must change a restriction.
-The parity-class comparisons exclude keeping either entire class of a
-saved seed. Changes to both classes, wider blocks and changed block
-lengths remain possible.
+Relative to every archived 191-edge snake in every placement, a longer
+snake must omit at least four of the donor's vertices on each parity.
+The remaining vertices may occur in any order. Building from wider
+blocks or changing their lengths remains possible.
 Exhausting all remaining six-coordinate models would establish only a
 source-specific requirement of seven changed histories.
 The maintained global interval is $191\le a(9)\le230$, with an
@@ -3332,11 +3476,11 @@ separated pieces of the coil, permitting both parity classes and the
 path order to change. The unrestricted 192-edge question remains open.
 The universal seven-erasure proof still awaits Lean verification.
 The written-source review of both manuscripts includes
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/302-local-arm-words/review}{line coverage and links to the finite decisions}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/322-shortening-the-retained-arm/review}{line coverage and links to the finite decisions}.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through Round 321.
+in the companion manuscript and milestones through Round 322.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in
