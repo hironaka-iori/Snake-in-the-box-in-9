@@ -1,6 +1,6 @@
 # Research handoffs
 
-The Round 298 handoff records the characterisation of all 1,173 archived snakes at 190 or 191 edges, the sharp 189-edge example and the current construction route. [Current handoff](CURRENT_STATUS.md) and [marked route](../further-research/routes/ACTIVE.md)
+The current handoff records the Round 322 containment and folded-arm results, the scope of the contributor’s upper bound and the next construction to investigate. [Current handoff](CURRENT_STATUS.md) · [Marked route](../further-research/routes/ACTIVE.md)
 
 | Earlier transfer | Contents |
 |---|---|

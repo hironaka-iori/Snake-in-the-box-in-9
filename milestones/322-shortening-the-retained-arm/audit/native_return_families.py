@@ -101,6 +101,7 @@ def main():
         viable={k for k,x in layer.items() if any(g['inherited'] is None for g in x['groups'])}
         geometries={}
         port_choices={}
+        edits={}
         for key in sorted(viable):
             for g in layer[key]['groups']:
                 if g['inherited'] is not None:
@@ -111,10 +112,16 @@ def main():
                     # set and its long component, irrespective of the port choices.
                     geometries.setdefault((tuple(r),tuple(extra)),set()).add(key)
                     port_choices[chart_key(c)]=len(c['native_tips'])
+                    donor=int(key.split('-')[0])
+                    occupied=set(c['run'])|set(c['other'])
+                    original=set(donors[donor])
+                    pair=len(original-occupied),len(occupied-original)
+                    edits.setdefault(str(pair),set()).add(key)
         data[str(ell)]=dict(total=len(layer),before_transfer=sum(bool(x['groups']) for x in layer.values()),
                             after_transfer=sorted(viable),native_geometries=len(geometries),
                             isometry_classes_with_ports=len(port_choices),
                             endpoint_colour_cases_at_192=sum(1 if n else 2 for n in port_choices.values()),
+                            edits={k:sorted(v) for k,v in edits.items()},
                             groups=[sorted(v) for v in geometries.values()])
     (HERE/'native-return-families.json').write_text(json.dumps(dict(summary=data,rows=rows,
         same_without_endpoint_colour=True),separators=(',',':'))+'\n')

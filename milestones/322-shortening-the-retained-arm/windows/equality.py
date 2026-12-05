@@ -50,8 +50,8 @@ def placements(core):
 
 
 def internal(core,cycles,both):
-    # Every original-facet site outside this full donor is forbidden. Both
-    # joining sites in the other facet must be present for an interior copy.
+    # The native occupancy is prescribed. An internal occurrence crosses
+    # at both native tips, while a free occurrence crosses at least once.
     fixed=set(core)
     tips={core[0],core[-1]}
     f=G.Formula()

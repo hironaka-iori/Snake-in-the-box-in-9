@@ -3,6 +3,7 @@ from itertools import combinations
 from pathlib import Path
 import json
 from check_constructions import signature
+from crossings import connectors,end_colour
 
 HERE=Path(__file__).resolve().parent
 M=HERE.parents[1]
@@ -41,6 +42,41 @@ def ordered(part,core):
     return p
 
 
+def short_witness(native,other,ports,colour):
+    edges=[v for v in other if len(N[v]&other)==1]
+    extra=[min(edges)]
+    while len(extra)<len(other):
+        v,=(N[extra[-1]]&other)-set(extra)
+        extra.append(v)
+    for central in (native,native[::-1]):
+        ce=central[-1]
+        if ce not in ports:
+            continue
+        first=[central[0]+256] if central[0] in ports else []
+        for tail in (extra,extra[::-1]):
+            join=tail[0]
+            terminal=tail[-1]
+            protected={terminal}|({central[0]} if first else set())
+            occupied=set(central)|set(tail)
+            allowed=(set(range(256))-occupied)|{ce,join}
+            for v in protected:
+                allowed-={v}|N[v]
+            if ce not in allowed or join not in allowed:
+                continue
+            path=next(connectors(ce,join,allowed),None)
+            if path is None:
+                continue
+            walk=first+central+[v+256 for v in path]+tail+[terminal+256]
+            raised=end_colour(walk,colour)
+            if raised:
+                assert len(set(raised))==len(raised)
+                assert all(((x^raised[i]).bit_count()==1)==(i+1==j) for j,x in enumerate(raised) for i in range(j))
+                assert {v for v in raised if v<256}==occupied
+                assert {min(x,y) for x,y in zip(raised,raised[1:]) if x^y==256}==ports
+                assert raised[0].bit_count()%2==raised[-1].bit_count()%2==colour
+                return raised
+
+
 def main():
     read=lambda f:json.loads(f.read_bytes())
     donors={r['donor_index']:r['path'] for r in read(M/'248-rooted-arm-capacity/parents.json')['rows']}
@@ -48,6 +84,7 @@ def main():
     old['central91']=read(M/'284-unrestricted-93-edge-middle/decisions.json')['central-91']['core']
     source=read(HERE/'native-return-families.json')
     result={}
+    witnesses={}
     for ref,record in source['rows'].items():
         d,i,ell=map(int,ref.split('-'))
         core=donors[d][i:i+ell+1]
@@ -61,6 +98,12 @@ def main():
             assert g['inherited'] in hits if hits else g['inherited'] is None
             for c in g['charts']:
                 expected.add((tuple(g['run']),tuple(c['other']),tuple(c['ports']),tuple(sorted(c['native_tips']))))
+                if g['inherited'] is None:
+                    colours={u.bit_count()%2 for u in c['native_tips']} or {0,1}
+                    for colour in sorted(colours):
+                        k=ref+'-'+','.join(map(str,c['other']))+'/'+','.join(map(str,c['ports']))+'-'+str(colour)
+                        p=short_witness(g['run'],set(c['other']),set(c['ports']),colour)
+                        witnesses[k]=p
         actual=set()
         for extra in subsets(free):
             selected=set(core)|extra
@@ -88,8 +131,10 @@ def main():
         assert actual==expected
         result[ref]=dict(native_subsets=1<<len(free),complete_port_configurations=len(actual))
     (HERE/'native-return-audit.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+    (HERE/'native-port-witnesses.json').write_text(json.dumps(witnesses,separators=(',',':'))+'\n')
     print(len(result),'windows;',sum(r['native_subsets'] for r in result.values()),'native subsets;',
-          sum(r['complete_port_configurations'] for r in result.values()),'matching labelled port configurations')
+          sum(r['complete_port_configurations'] for r in result.values()),'matching labelled port configurations;',
+          sum(p is not None for p in witnesses.values()),'of',len(witnesses),'endpoint-coloured configurations realised')
 
 
 if __name__=='__main__':
