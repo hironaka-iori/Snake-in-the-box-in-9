@@ -358,3 +358,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 319 | [Repeatedly regrowing and rotating reconstructed arms](319-regrowing-reconstructed-arms/README.md) |
 | 320 | [How far a long snake must shorten during arm reconstruction](320-arm-escape-depth/README.md) |
 | 321 | [How long a nine-dimensional snake can be when it contains Carlson's 98-edge snake](321-rejoining-a-severed-arm/README.md) |
+| 322 | [Shortening five successful arms, classifying their optimisers and rebuilding through a coordinate fold](322-shortening-the-retained-arm/README.md) |
