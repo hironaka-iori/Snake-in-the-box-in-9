@@ -18,6 +18,8 @@
  *   INIT: lines of Q9 vertex lists (optionally "...:" prefix); a random line and a random
  *   fold pair (a, b) are chosen; coordinates are permuted so that b becomes bit 8.
  *   Soft score: L - P * (violated conditions), env P (default 2); only exact lifts report.
+ *   When the score falls more than K (env, default 6) below the best exact length, the walk
+ *   is reset to a best exact walk (the latest of equal length is kept with probability 1/2).
  *   env A=fold direction in 0..7 after permutation (default random), env LS (default 4).
  */
 #include <stdio.h>
@@ -201,7 +203,8 @@ int main(int argc, char **argv) {
   fprintf(stderr, "init line %d L=%d fold (old %d, old %d) liftable=%d\n", pick, L, a, b, ok0);
   if (!ok0) return 1;
   FILE *fo = fopen(outf, "a");
-  int cur = softscore(), best = L;
+  int cur = softscore(), best = L, K = getenv("K") ? atoi(getenv("K")) : 6;
+  static int bw[MAXL + 2]; int bL = L; memcpy(bw, w, sizeof(int) * (L + 1)); long nreset = 0;
   clock_t t0 = clock(); long it = 0, acc = 0;
   while ((double)(clock() - t0) / CLOCKS_PER_SEC < tl) {
     it++;
@@ -212,13 +215,15 @@ int main(int argc, char **argv) {
     if (dE <= 0 || urand() < exp(-dE / T)) {
       cur = sc; acc++;
       if (ok && L > best) { best = L; fprintf(stderr, "it %ld best %d\n", it, best); }
+      if (ok && L >= best && (L > bL || (rnd() & 1))) { bL = L; memcpy(bw, w, sizeof(int) * (L + 1)); }
       if (ok && L >= rep) {
         liftable(); int n = build9();
         if (!check9(out9, n)) fprintf(stderr, "BUILD MISMATCH L=%d\n", L);
         else { fprintf(fo, "BEST edges=%d it=%ld :", n - 1, it); for (int i = 0; i < n; i++) fprintf(fo, " %d", out9[i]); fprintf(fo, "\n"); fflush(fo); }
       }
     } else { memcpy(w, sv, sizeof(int) * (svL + 1)); L = svL; reindex(); }
+    if (cur < best - K) { memcpy(w, bw, sizeof(int) * (bL + 1)); L = bL; reindex(); cur = softscore(); nreset++; }
   }
-  fprintf(stderr, "done it=%ld acc=%ld best=%d cur=%d\n", it, acc, best, cur);
+  fprintf(stderr, "done it=%ld acc=%ld resets=%ld best=%d cur=%d\n", it, acc, nreset, best, cur);
   return 0;
 }
