@@ -8,6 +8,16 @@ The five donors have 30 labelled intervals. A native vertex adjacent to an inter
 
 After transfer to earlier exclusions, eight intervals have no configurations remaining. The other 22 give 80 distinct surviving native occupancies up to the allowed symmetries, admitting 238 choices of crossing sites. In each, the main run has 91 or 92 edges and exactly one other component can carry the return. It has two or three edges. Of the 80 occupancies, 72 contain exactly these two components, seven contain one additional isolated vertex and one contains two. Two independent enumerations agree on every occupancy, crossing choice and interval membership. [Complete geometry](native/geometry-91.json) · [Independent enumeration of 2,272 labelled subsets](audit/native-subsets.json) · [Coverage counts](audit/agreement.json)
 
+## Sharp thresholds for returns
+
+At retained lengths 89 through 96, the counts of windows allowing a return are respectively 40/40, 32/35, 24/30, 12/25, 2/20, 0/15, 0/10 and 0/5. Every feasible 91-edge window first allows a return at 98 edges. Across all 110 feasible windows the universal minimum of the retained length plus seven is attained in 108. The exceptions are the 92-edge windows at offset 3 of donors 69 and 73, whose shortest paths have 100 edges. [Every shortest path and each impossible window](audit/return-existence.json)
+
+Two nonterminal returned native components require two mutually nonadjacent three-vertex paths outside the marked interval and its neighbours. No 90-edge interval has them. At 89 edges exactly nine windows permit both returns, and all nine have explicit five-crossing witnesses. [Native obstructions and witness sequences](audit/longer-returns.json)
+
+## Constructed snakes
+
+The most successful reconstruction retains the first 92 edges of donor 59, makes a nonterminal return and reaches **184 edges**, five above the previous construction in this family. Its horizontal runs have lengths 92, 19, 3 and 67, with three crossings. The first and final 91-edge intervals respectively give 182 and 179 edges. The latter placement, when its main run has exactly 91 edges, cannot preserve more than 35 consecutive edges of any of the five original opposite partners in its original alignment. [184-edge witness](construct/construction-59-0-92-323.json) · [Independent witness replay](audit/witness-replay.json) · [Restrictions on preserving the opposite partner](construct/README.md)
+
 ## Passing from a fixed length to every longer snake
 
 Orient a candidate from the main run towards its first later nonterminal native run. The intervening opposite-facet run is a snake in the eight-cube. Keep the main run, that connector, the entire returned run and the single edge leaving it. This consecutive subpath has exactly three facet crossings. If the main and returned runs have lengths $e$ and $r$, its edge length is $e+r+3+m$, where $m$ is the connector length. The eight-cube bound gives $m\leq98$. Any such subpath of at most 192 edges in a longer candidate can be extended at its two ends within the candidate to exactly 192 edges. The enlarged subpath retains the marked interval and a nonterminal return. Its complete native occupancy may change.
