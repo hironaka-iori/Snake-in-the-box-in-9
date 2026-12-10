@@ -206,7 +206,7 @@ int main(int argc, char **argv) {
     }
     fprintf(stderr, "beam best %d (t=%.1fs)\n", bestlen, omp_get_wtime() - t0);
     if (E > 0 && nc > 0 && cur[0].len >= E) {
-        int ne = ET > 0 && ET < nc ? ET : nc;
+        int ne = ET > 0 && ET < nc ? ET : nc; // ET<0: all states, with per-state log lines
         long hist[MAXL] = {0}; int solved = 0, gbest = 0; long totnodes = 0;
         #pragma omp parallel for schedule(dynamic, 1) reduction(+:solved,totnodes)
         for (int i = 0; i < ne; i++) {
@@ -216,7 +216,7 @@ int main(int argc, char **argv) {
             dfs(S);
             int ok = S->nodes <= NL; solved += ok; totnodes += S->nodes;
             #pragma omp critical(h)
-            { hist[S->best]++; if (S->best > gbest) { gbest = S->best; if (gbest > bestlen) { bestlen = gbest; memcpy(best.p, S->bp, sizeof(uint16_t) * (gbest + 1)); best.len = gbest; } } }
+            { hist[S->best]++; if (ET < 0) { fprintf(stderr, "state %d max %d nodes %ld\n", i, S->best, S->nodes); fflush(stderr); } if (S->best > gbest) { gbest = S->best; if (gbest > bestlen) { bestlen = gbest; memcpy(best.p, S->bp, sizeof(uint16_t) * (gbest + 1)); best.len = gbest; } } }
             free(S);
         }
         fprintf(stderr, "endgame on %d states: exact(within NL) %d, nodes %ld, best %d, t=%.1fs\n", ne, solved, totnodes, gbest, omp_get_wtime() - t0);
