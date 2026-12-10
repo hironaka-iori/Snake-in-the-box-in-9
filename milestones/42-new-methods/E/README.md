@@ -59,8 +59,8 @@ The beam from an empty start plateaus far below the bank: W=20k gives 173-178, W
 ## Exact results (DFS with node limit 1e12, so every count is a complete search)
 - P=120: all 140 distinct 120-edge prefixes of bank snakes (both directions; vertex set plus head) have exact
   maximum completion 191. No 120-edge bank prefix extends to 192. This took 5.9e8 nodes.
-- P=110: 134 distinct prefixes. This run had not finished after about 85 min (sharing 4 cores), so there is no
-  result (see `logs/exact_P110.err`).
+- P=110: all 134 distinct 110-edge prefixes of bank snakes (both directions) have exact maximum completion
+  191. This took 3.3e10 nodes and 23,806 s on 4 threads, sharing the cores with other runs. No 110-edge bank prefix extends to 192.
 - The non-bank 190 classes form new basins. Of the 363 classes of 190 found, 122 are not a bank 191 minus an end
   edge. Their prefixes, in both directions, after dedup, give:
 
@@ -70,7 +70,7 @@ The beam from an empty start plateaus far below the bank: W=20k gives 173-178, W
   | 140 | 122 | 3.4e6 | 78 / 44 / 0 |
   | 130 | 122 | 4.9e7 | 78 / 44 / 0 |
   | 120 | 122 | 4.3e8 | 77 / 45 / 0 |
-  | 110 | 32 of 122 solved by 03:56 (run continues; per-prefix lines in `logs/exact_new190_P110.err`) | | 26 / 6 / 0 so far |
+  | 110 | 113 | 2.9e10 | 68 / 45 / 0 |
 
   Every 191 completion recorded (at most 20 per prefix) is an archived class.
 
@@ -83,8 +83,8 @@ The beam from an empty start plateaus far below the bank: W=20k gives 173-178, W
 3. Exact endgames are cheap with the reach, parity and dead-end bound: about 3e4 nodes per prefix at depth 145,
    2e5 at 135 and 4e6 at 120. An exact suffix regrowth of 70 edges is therefore routine. A regrowth of 80 edges
    (P=110) is beyond a single 4-core machine in one hour.
-4. Exact result: no 120-edge prefix of any bank snake, in either direction, extends to a 192-edge snake. No
-   120-edge prefix of the 122 non-bank 190 classes extends to 192 either.
+4. Exact result: no 110-edge prefix of any bank snake, in either direction, extends to a 192-edge snake. No
+   110-edge prefix of the 122 non-bank 190 classes extends to 192 either (113 distinct prefixes at P=110).
 
 ## Sharded exact regrowth (for the fleet)
 - `regrow_shard.sh SET P W NW [JOBS=4]`: SET is bank, nb190 or nb189. The script runs exact DFS completion of
