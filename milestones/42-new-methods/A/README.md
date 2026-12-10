@@ -23,3 +23,18 @@ So order >= 3 screw structure is absent from the bank, i.e. a genuinely differen
   energy beta*(c-1) - |S| + mu*|{x in S: g(x) not in S}|, cube surgery on the whole g-orbit of the
   subcube, refill by whole g-orbits, then <= NS asymmetric single vertices (connectors).
   `orbloop.sh W SECS`: fleet worker over random order >= 3 classes.
+
+## Results (session end, 10 Dec 03:25 UTC). No 192 was found, and no new 191.
+- Q7 (exact SAT, all classes of order >= 3, at least 2 copies): no screw snake of 48 or 50 edges.
+  Instances: 48 edges, 1885 UNSAT, 38 UNKNOWN at 30 s; 50 edges, 1967 UNSAT, 55 UNKNOWN at 20 s.
+  46 edges is reached (check.py OK), for example perm 1,2,3,0,5,4,6 and m = 12. So screw periodicity
+  of order >= 3 costs about 2-4 edges in Q7 against a(7) = 50.
+- Q9, exact, N = 192, all 1451 classes of order >= 3, m <= 24 (at least 8 copies):
+  5587 instances; 2797 trivially UNSAT, 2734 UNSAT, 56 UNKNOWN at 60 s (almost all K = 9 with m = 22 or 24).
+  Of the 56, 27 were rerun with 300 s: 1 UNSAT, 26 still UNKNOWN. So no short-period screw 192
+  exists, apart from the K = 9 instances that remain unresolved.
+- Q9 orbsnake (soft symmetry, order >= 3), 18 runs of 10-15 min: best states had 182 vertices in
+  2 components (K = 4: 2_2_2 plus mask) and 168 vertices as one path (K = 6). No single path reached
+  187 edges, so nothing was written.
+  The bottleneck is joining the K orbit-copies, which needs K-1 asymmetric connectors.
+- Q8 check: orbsnake with K = 4 gave 94 edges in 30 s (record 98).
