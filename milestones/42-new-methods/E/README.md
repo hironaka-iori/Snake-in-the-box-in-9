@@ -85,3 +85,17 @@ The beam from an empty start plateaus far below the bank: W=20k gives 173-178, W
    (P=110) is beyond a single 4-core machine in one hour.
 4. Exact result: no 120-edge prefix of any bank snake, in either direction, extends to a 192-edge snake. No
    120-edge prefix of the 122 non-bank 190 classes extends to 192 either.
+
+## Sharded exact regrowth (for the fleet)
+- `regrow_shard.sh SET P W NW [JOBS=4]`: SET is bank, nb190 or nb189. The script runs exact DFS completion of
+  each prefix in `prefixes/SET_P.txt` whose index i satisfies i % NW == W, with JOBS single-thread processes.
+  - It appends `idx= max= nodes= secs=` per finished prefix to `logs/shard/SET_P_W_of_NW.log`, and skips
+    indices already logged when re-run.
+  - Any completion of 192 or more is verified with `src/check.py`, printed as `FOUND192 <vertices>` and appended
+    to `logs/shard/FOUND192.txt`.
+  - It builds `beam_shard` from `beam.c` if needed (gcc with OpenMP), and builds a missing prefix file with
+    `make_prefixes.py`, which is deterministic.
+- Prefix counts after dedup by (vertex set, head), at P=100/110/120: bank 123/134/140, nb190 110/113/122,
+  nb189 105/111/121.
+- `new189_canon.txt` comes from `make_nb189.py`. It holds 116 classes of 189, out of 202 found, that are not a
+  sub-path of the bank or of any 190 or 191 found here, each in both directions.
