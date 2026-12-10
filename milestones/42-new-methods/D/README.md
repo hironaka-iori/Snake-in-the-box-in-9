@@ -91,3 +91,14 @@ It ran 16 192 queries on halves of the new 190s: 15 were UNSAT and 1 timed out.
 Both are embarrassingly parallel: one (idx, axis, side) per job, single-threaded CaDiCaL.
 Expected value: an exact certificate that all archived 191s are maximal under half
 replacement. A 192 would only come out of the sweep if one exists with an archived half.
+
+## Cross-check with B, and the non-bank sweep (10 Dec, about 04:05)
+- Cross-check: B's `face_sat.py` (B/logs/face_192.txt) ran the same bank half-fixed query
+  on all 2358 instances. On the 356 instances both runs decided, the results agree (0
+  disagreements). My 7 TIMEOUTs are UNSAT in B. I stopped my bank sweep: B's model, with
+  static Q3 6-cycle cuts, is 10-100x faster.
+- New: `nonbank_sweep.py` and `sweep_shard.sh W NW [TL]` run the same 192 query on
+  non-bank 190 classes. The inputs are E/new190_canon.txt (122 classes) plus the new 190s
+  from D's walk logs. Duplicates are removed by canonical class, which leaves 127 classes,
+  x 9 axes x 2 sides = 2286 instances. The run uses B/qsat.py; most instances take 1-25 s.
+  The log is logs/nonbank_W_of_NW.txt; a SAT line is also written to FOUND192.txt.
