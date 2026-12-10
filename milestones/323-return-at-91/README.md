@@ -1,0 +1,17 @@
+# Round 323. Nonterminal returns through 91 edges of a successful arm
+
+Consider the five 96-edge paths numbered 30, 49, 59, 69 and 73, each of which attains 191 edges as one intact arm in the nine-cube. Mark a 91-edge consecutive interval of one of them, embedded in an eight-dimensional coordinate facet. A *nonterminal return* means that, after leaving the facet containing this interval, the snake revisits that facet and then leaves it again. Path reversal and cube isometries are allowed.
+
+## Native geometry
+
+The five donors have 30 labelled intervals. A native vertex adjacent to an interior vertex of the interval is unavailable unless it already belongs to the interval. The additional neighbours of its ends can extend the containing run. All other native components must avoid that run and its neighbours. A component from which the path both enters and leaves the opposite facet has at least two horizontal edges. A shorter component would either repeat the crossing edge or complete a square. Every isolated native vertex uses one of the two global endpoints.
+
+After transfer to earlier exclusions, eight intervals have no configurations remaining. The other 22 give 80 distinct surviving native occupancies up to the allowed symmetries, admitting 238 choices of crossing sites. In each, the main run has 91 or 92 edges and exactly one other component can carry the return. It has two or three edges. Of the 80 occupancies, 72 contain exactly these two components, seven contain one additional isolated vertex and one contains two. Two independent enumerations agree on every occupancy, crossing choice and interval membership. [Complete geometry](native/geometry-91.json) · [Independent enumeration of 2,272 labelled subsets](audit/native-subsets.json) · [Coverage counts](audit/agreement.json)
+
+## Passing from a fixed length to every longer snake
+
+Orient a candidate from the main run towards its first later nonterminal native run. The intervening opposite-facet run is a snake in the eight-cube. Keep the main run, that connector, the entire returned run and the single edge leaving it. This consecutive subpath has exactly three facet crossings. If the main and returned runs have lengths $e$ and $r$, its edge length is $e+r+3+m$, where $m$ is the connector length. The eight-cube bound gives $m\leq98$. Any such subpath of at most 192 edges in a longer candidate can be extended at its two ends within the candidate to exactly 192 edges. The enlarged subpath retains the marked interval and a nonterminal return. Its complete native occupancy may change.
+
+If the subpath already has more than 192 edges, its length is at most 196. Neither isolated native vertices nor additional arms survive this cropping. Endpoint parity and the distance parity of the two crossing sites give 177 remaining combinations of a two-component occupancy, length and endpoint colour. Their counts at 193, 194, 195 and 196 are respectively 63, 81, 26 and seven. These are the complete candidates to consider in addition to the exact-192 queries. [All minimal spans](native/minimal-candidates.json) · [Independent orientation and parity derivation](audit/minimal_spans.py)
+
+The unrestricted lower bound is provided by an explicit 191-edge path. The contributor’s unconditional theorem gives an upper bound of 230. Its published certificate-interface audit was inspected at its current revision. [Current theorem and build scope](audit/contributor.md)
