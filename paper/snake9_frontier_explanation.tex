@@ -3561,11 +3561,12 @@ construction of 159 edges after deletions. Across every relative
 placement, the same construction allows at most 174 edges.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/self-results.json}{Full placement decisions}.
 
-In nine dimensions, every 192-edge snake must use at least five
-vertices outside any two copies of Carlson's 98-edge snake placed in
-opposite facets. Deleting four outside vertices from a hypothetical
-snake would leave at least 189 vertices in at most five pieces. Every
-relative placement of the two parent paths fails this requirement.
+In nine dimensions, every snake with at least 192 edges must use at least
+six vertices outside any two copies of Carlson's 98-edge snake placed in
+opposite facets. With at most four outside vertices, too few vertices
+can be retained in the available path components. With five, only four
+placements pass this first check. In each of them the outside vertices
+cannot join all the required components into one path.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/OUTSIDE.md}{Proof and finite case reduction}.
 
 
