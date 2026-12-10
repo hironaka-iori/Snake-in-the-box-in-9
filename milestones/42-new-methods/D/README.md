@@ -112,3 +112,17 @@ replacement. A 192 would only come out of the sweep if one exists with an archiv
   `sweep_shard.sh W NW 600 ext`.
 - My first runtime estimate (about 55 min for 2286) was wrong. The measured rate is about
   10-20 instances per minute on 4 cores, and the 600 s timeouts dominate the time.
+
+## Timeout reruns at 3600 s (`retime.py`, 10 Dec, finished 14:32)
+
+The 60 TIMEOUT instances from the 600 s runs were rerun at 3600 s with 4 workers:
+1 from v1 (66:8:1, k=2) and 59 from the local ext run (all 190-edge sources).
+Log: `logs/retime_3600.txt`.
+
+- 56 UNSAT, 4 TIMEOUT again, 0 SAT. No 192.
+- Solve times of the UNSAT ones: 351 s to 2996 s, median about 900 s.
+- v1/66:8:1 is UNSAT.
+- Still TIMEOUT at 3600 s: ext/22:4:0 (k=1), ext/45:8:0, ext/46:8:0 and ext/47:8:1 (k=4).
+- B's one-crossing solver was not used for the k=1 cases. It decides only snakes
+  with exactly one crossing, while this query leaves k free, so an UNSAT from it
+  would not close the instance.

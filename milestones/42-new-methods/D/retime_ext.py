@@ -10,6 +10,7 @@ TL = float(sys.argv[1]); NP = int(sys.argv[2]) if len(sys.argv) > 2 else os.cpu_
 ext = [list(map(int, l.split())) for l in open(os.path.join(HERE, "inputs_ext.txt")) if l.strip()]
 jobs = []
 for lf in sorted(glob.glob(os.path.join(HERE, "logs/nonbank_ext_*_of_40.txt"))):
+    if int(os.path.basename(lf).split("_")[2]) in (37, 38, 39): continue  # B handles shards 37-39
     for l in open(lf):
         if "TIMEOUT" not in l: continue
         tag = l.split()[0]; i, ax, t = map(int, tag.split(":"))
