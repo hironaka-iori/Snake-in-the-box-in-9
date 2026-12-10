@@ -1,0 +1,12 @@
+EndpointReplay.cs(92,29): error CS0136: A local variable named 'a' cannot be declared in this scope because it would give a different meaning to 'a', which is already used in a 'parent or current' scope to denote something else
+Traceback (most recent call last):
+  File "E:\Snake-in-a-box\milestones\324-maximising-a-returning-arm\grafts\endpoint_replay.py", line 48, in <module>
+    args=ap.parse_args();main(args.source,args.limit,args.offset)
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Snake-in-a-box\milestones\324-maximising-a-returning-arm\grafts\endpoint_replay.py", line 16, in main
+    subprocess.run([CSC,'/nologo','/optimize+',f'/out:{exe}',HERE/'EndpointReplay.cs'],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hironakaiori\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '[WindowsPath('C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe'), '/nologo', '/optimize+', '/out:C:\\Users\\HIRONA~1\\AppData\\Local\\Temp\\tmpgsg_q95z\\replay.exe', WindowsPath('E:/Snake-in-a-box/milestones/324-maximising-a-returning-arm/grafts/EndpointReplay.cs')]' returned non-zero exit status 1.
