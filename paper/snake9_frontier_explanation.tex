@@ -30,15 +30,13 @@ The lower bound comes from a verified 191-edge path. The contributor's
 completed proof applies to every snake in nine dimensions. Its final
 assembly at revision \texttt{24bbb049} supplies the required local
 exclusions and share bounds. The saved audit passed. A fresh independent
-rebuild of the full proof remains pending~\cite{bound230archive}.
+rebuild of the full proof remains pending.
 
 
 The contributor's branch on 10 December 2026 continued to state the
 unconditional upper bound 230. Its Lean 4.35 audit checked 43,846
 certificate interfaces and 728 specification modules. The branch
-also states 229 under a stronger share-table assumption. The
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/b24d6f7f3efb99d50b5463f6af6542f3e76119ef/milestones/37-230-feasibility/audit230/final-audit.txt}{pinned audit}
-records the verification scope.
+also states 229 under a stronger share-table assumption.
 
 The known values $1,2,4,7,13,26,50,98$ do not determine the next term.
 Numerical continuations suggest 194, 195 or 196, without proving a recurrence.
@@ -106,10 +104,10 @@ The checked local certificates, share floors and finite potential therefore give
 \]
 so $m\le233$. Shorter paths already satisfy this bound. The saved assembly
 reuses imported objects and cloud-built certificates; their fresh independent
-rebuild remains distinct from the successful saved audit~\cite{bound233archive}.
+rebuild remains distinct from the successful saved audit.
 
 The contributor's subsequent proof at revision \texttt{478869ee}
-gave 231~\cite{bound231archive}. The 21 November 2026 assembly gives
+gave 231. The 21 November 2026 assembly gives
 230. It combines an exhaustive table of local exclusions with a bound
 on the share contributed by each window of seven consecutive centres.
 For a snake of $m\ge9$ edges, these imply
@@ -118,7 +116,7 @@ For a snake of $m\ge9$ edges, these imply
 \]
 hence $m\le230$. Shorter paths already meet the bound. The saved
 Lean audit records both required certificate collections in the
-completed proof~\cite{bound230archive}.
+completed proof.
 
 The alternative retained comparison uses $m-8$ windows. Under its own
 local-weight and state-walk hypotheses, boundary counting and telescoping give
@@ -342,7 +340,7 @@ Independent exact arithmetic audits verify these rational potentials and flows.
 Mix either point with a one-edge path, using weight $92/(q_t-2)$ on
 the larger point. The mixture has weight 94 and preserves all three
 linear families. Thus this continuous relaxation still admits the target;
-these fractional points supply no path~\cite{research220,research221}.
+these fractional points supply no path.
 
 \paragraph{Complete division by actual prefixes.}
 For a hypothetical path $q_0,\ldots,q_{93}$, each proper prefix with
@@ -390,13 +388,13 @@ cube-isometry class of this parent. This pullback is also checked in Lean.
 Later results lowered the partner ceiling at both ends of this saved
 path to 88 edges. Explicit 80-edge partners at both ends give a
 join of 179 edges, so the best single-crossing join using this parent
-lies between 179 and 187 edges~\cite{long249}.
+lies between 179 and 187 edges.
 
 Four generic results in two Lean modules support the prefix and isometry
 arguments. Complete finite coverage and numerical certificates have
 independent exact audits, with concrete model necessity reviewed separately.
 The numerical tree and coefficient arrays have no end-to-end Lean assembly.
-All evidence is retained in milestone 222~\cite{research222}.
+All evidence is retained in milestone 222.
 
 \section{Joint construction across coordinate faces}
 The initial four-crossing route places three paths in one $Q_8$ face
@@ -433,7 +431,7 @@ This exclusion has no Lean contradiction certificate. The eight- and
 twelve-omission queries are unresolved at their recorded time limits;
 neither provides an impossibility result. No longer snake has been
 obtained. The checked joining theorem and the computational records
-have separate scopes~\cite{research223}.
+have separate scopes.
 
 An endpoint-directed variant retains the old endpoint 88 internally
 and seeks endpoint 80. Since both 88 and the old crossing vertex 208
@@ -467,7 +465,7 @@ The initial search with 44-edge blocks considered 301 maximal contexts:
 flows did not resolve 16 selected retries. These results concern the
 fixed seed, fixed outside indices, endpoint 24 and four crossings.
 They give no global optimality conclusion; larger or differently
-arranged changes remain possible~\cite{research224}.
+arranged changes remain possible.
 
 \subsection{The current replacement frontier}
 Two local replacement paths construct a full snake when each is induced,
@@ -530,7 +528,7 @@ At the end of round 229, the search with unrestricted crossing count
 excluded 304 of the 315 maximal contexts. All nine earlier six-crossing
 unknowns were excluded by broader queries that had imposed no six-count
 restriction on those nine. The exact-six family was therefore covered
-without circular reasoning~\cite{research229}.
+without circular reasoning.
 
 In the eleven residual contexts, two total crossings force replacement
 allocations $(0,0)$ in four cases and $(1,0)$ in seven. Enumerating the
@@ -572,7 +570,7 @@ All eleven queries are infeasible. Together with the earlier results,
 this excludes all 315 maximal contexts and, by padding, every shorter
 replacement in the same two-block family. This remains a native
 computational exclusion with explicit seed, endpoint, anchor and
-length-preservation restrictions~\cite{research230}.
+length-preservation restrictions.
 
 \section{Reorder one colour class freely}
 Cube vertices have even or odd parity according to their number of one
@@ -604,7 +602,7 @@ one entire saved 96-vertex class. It allows a completely new order,
 new endpoints and unrestricted opposite-parity vertices. Keeping the
 96-vertex minority class is a different case: its opposite-parity
 endpoint vertices need only one neighbour in the fixed class. That case
-is addressed below~\cite{research231}.
+is addressed below.
 
 \section{Why both colour classes must change}
 Now keep a saved 96-vertex class as the minority class. An internal
@@ -626,7 +624,7 @@ omit at least one vertex of each parity relative to every saved seed.
 Keeping a whole 96-set would put it in one of the excluded cases. The
 conclusion also holds for cube-isometric copies by transforming a
 proposed candidate back to the saved coordinates. It retains the native
-finite-evidence qualification and gives no new global bound~\cite{research232}.
+finite-evidence qualification and gives no new global bound.
 There is an exact restricted optimum as well: requiring one complete
 selected colour class to equal a saved 96-set permits at most 191 edges. Alternation
 allows at most 192; that case is excluded, and the saved seed attains 191.
@@ -667,7 +665,7 @@ necessary, so this entire family has length at most $196-10=186$.
 For the saved 50- and 26-edge parents, corresponding finite covering
 arguments require at least four and three deletions respectively.
 These are restrictions on specific construction families; they do not
-give upper bounds for arbitrary snakes~\cite{research233}.
+give upper bounds for arbitrary snakes.
 
 Six new general Lean statements support the lift and local-deletion
 arguments. The whole-cube projection and counting bridges are written
@@ -694,7 +692,7 @@ For example, a vertex with only two available edges forces both into
 the proposed spanning cycle; successive forced choices may close a
 smaller cycle and prevent a single cycle through all vertices. The
 remaining 81 classes retain native infeasibility evidence. Every case
-is covered, with no 192-edge construction~\cite{research234}.
+is covered, with no 192-edge construction.
 
 This sharpens the distance from every saved seed. A candidate's
 96-vertex minority class can share at most 94 vertices with the
@@ -731,7 +729,7 @@ jointly cover $8\,410\,464\,000$ replacement descriptions. Independent
 inspection verified every model and its positive selection guards.
 The infeasibility conclusions remain native solver evidence. Four new
 Lean statements support the separate circuit-to-path argument; the
-finite contradictions are not Lean certificate replays~\cite{research235}.
+finite contradictions are not Lean certificate replays.
 
 The important consequence is that the candidate's minority class can
 now share at most 93 vertices with the corresponding saved class.
@@ -778,7 +776,7 @@ Counts outside the retained snake are essential unknowns in this formula.
 
 Six supporting statements passed Lean, while the full cube matrix was
 checked separately by exact integer arithmetic. The geometric connection
-and native exclusions have the stated separate scopes~\cite{research236}.
+and native exclusions have the stated separate scopes.
 No longer snake or new global bound was obtained. The open construction
 problem now starts with at least four minority replacements. The following round examines a complementary change on the majority
 side; unresolved four-replacement searches remain saved.
@@ -832,7 +830,7 @@ coefficients. The selection difference is $-1$, zero or one. The only
 integer solution consistent with these equations has both missing
 count changes zero. The inverse then makes the entire selection change
 zero. This actual-cube statement passed Lean after the large finite
-calculation was divided into smaller modules~\cite{research237}.
+calculation was divided into smaller modules.
 
 No longer snake was obtained. At that stage the interval was $191\le a(9)\le231$
 using the separately cited contributor theorem. The following sections develop the reconstruction argument further.
@@ -857,7 +855,7 @@ and the inverse makes the selections equal.
 The 509-count statement and its connection to the actual cube passed
 Lean. The 253-count parity specialisation is a written corollary.
 The main paper includes the short mathematical argument; the archive
-also contains the exact coefficient calculations~\cite{research238}.
+also contains the exact coefficient calculations.
 It supplies a necessary consistency condition for proposed constructions.
 It does not decide whether a selection is one connected snake.
 Two distinct selections must differ in at least four neighbour counts.
@@ -922,7 +920,7 @@ ordered descriptions, 105 cube-isometry classes of four-point sets,
 and 87 distinct distance matrices. A second enumeration checks all
 2,731,135 triples after fixing one vertex at zero and obtains exactly
 the same 87 matrices. All 7047 matrix/right-hand-side combinations have
-no nonzero integer solution~\cite{research239}.
+no nonzero integer solution.
 
 All 87 matrix implications passed Lean checking, including their
 adjugate identities and divisibility calculations. The connection from
@@ -958,7 +956,7 @@ three-bit patterns in each of the first eight coordinates. Count the
 occurrences of each pattern; even parity fixes their ninth bits.
 This describes every possible configuration with 6435 finite choices.
 Discarding repeated positions and identifying equal distance matrices
-leaves 372 matrices to consider~\cite{research240}.
+leaves 372 matrices to consider.
 
 Apply the inverse formula at the five antipodes. The unknown missing
 count differences $w$ satisfy
@@ -1037,7 +1035,7 @@ differences are $+3$ at $0,63,207,240$ and $-3$ at $15,48,192,255$.
 In particular, hiding those eight even vertices can prevent recovery
 even when the parity side is known. The explicit profile passed Lean
 checking and a separate count from the two vertex lists. The general
-lower bound is a written proof~\cite{research241}.
+lower bound is a written proof.
 
 The equality classification reduces the possible supports to six ways
 of dividing nine coordinates into four blocks. Exact integer calculations
@@ -1073,7 +1071,7 @@ Together with the saved exclusions and the finite placement census,
 this raises the minimum number of counts a 192-edge candidate must
 change relative to each saved seed to 21. The 56,406 exclusions and
 the placement census are native calculations. The two count exclusions
-have written proofs~\cite{research242}.
+have written proofs.
 
 \section{Can the published coil be opened into a longer path?}
 The published nine-dimensional coil is an induced cycle on 192
@@ -1096,7 +1094,7 @@ side, or replaced a single member by any other vertex of that parity.
 All 30,722 classes across both parities were excluded. Thus a
 192-edge path must change at least two of these minority vertices.
 These are restrictions on openings of the specified coil and its
-isometric copies~\cite{coilopening243}.
+isometric copies.
 
 \section{Using 190-edge paths as construction parents}
 The published collection contains 1,042 distinct 190-edge paths in
@@ -1106,7 +1104,7 @@ every case. Allowing the opposite class and traversal order to change
 still excluded preserving the parents' 96-vertex class as the target
 minority, across all 588 distinct labelled inputs. In that orientation
 the target must differ from every parent in at least twenty labelled
-neighbour counts~\cite{parents244}.
+neighbour counts.
 
 In the other orientation we kept both endpoints and all 96 original
 majority vertices, added any one vertex to that class and allowed the
@@ -1119,7 +1117,7 @@ ways to keep every vertex on either one side and add the extra vertex
 there. The other side could be rebuilt completely. All 187,621 choices
 failed. Thus a 192-edge path must omit at least one parent vertex of
 each parity in this orientation. The neighbour-count results then give
-at least 22 changed labelled counts~\cite{free245}.
+at least 22 changed labelled counts.
 
 There is also a restriction independent of endpoint parity. Keeping
 190 of the 191 parent vertices leaves one or two pieces of the old
@@ -1128,7 +1126,7 @@ vertices could join those pieces and extend their ends. All 199,022
 choices of a parent and a single deletion were examined. In 3,519
 cases some reconnection reached 191 edges. None reached 192. Thus
 any 192-edge target must omit at least two vertices from each recorded
-190-edge parent and introduce at least four new ones~\cite{free245}.
+190-edge parent and introduce at least four new ones.
 
 \section{Which eight-dimensional paths fit together?}
 The maximum in eight dimensions is 98 edges. The particular optimal
@@ -1152,7 +1150,7 @@ opposite eight-dimensional faces. When they meet in projection only at
 their common endpoint, one crossing produces $96+1+94=191$ edges.
 For the displayed 98-edge path, the prefix calculation initially
 bounded the one-crossing partner by 92 edges. The later direct
-bound is 88 edges~\cite{long249}. Each of the five shorter arms
+bound is 88 edges. Each of the five shorter arms
 therefore admits a partner at least six edges longer than any
 partner for the displayed optimum.
 Twenty of the 25 recorded joins contain the same \emph{pair} of
@@ -1166,7 +1164,7 @@ that could reach or exceed 192. All 378 cases were excluded. A longer
 path must change at least one middle, their relative placement, or the
 crossing pattern. In a separate search over 3,128 pairs of complete
 arms, two of the closest placements closed into the published
-192-vertex cycle~\cite{q8parents246}.
+192-vertex cycle.
 
 \section{Can a longer middle give a longer join?}
 
@@ -1186,7 +1184,7 @@ all four outer pieces and both endpoints to vary at each of the 175 sites
 still excludes a total of 192 or more edges. The extra middle edge does
 not yield a longer snake in this construction. A different 47-edge
 shape, a shorter middle that leaves more space for the outer pieces,
-or a different crossing pattern remains possible~\cite{middle247}.
+or a different crossing pattern remains possible.
 There are exactly 1,108 disjoint 47-edge partners in the fixed labelling,
 including the unique congruent mate.
 Of these, four exchange just one vertex of the mate. All four were
@@ -1218,7 +1216,7 @@ end there are none. Thus the best join from each shape has
 For the saved 98-edge parent to attain 191, it would require a
 92-edge partner. The next section gives its tighter partner bound.
 Six other recorded 96-edge shapes would each need a 95-edge partner
-to reach 192~\cite{root248}.
+to reach 192.
 
 \section{Which parent must change to reach 192?}
 
@@ -1260,7 +1258,7 @@ faces of $Q_9$.
 Among the 25 single-crossing examples of length 191, each projection
 allows only its original crossing. Adding a vertex at either end and
 allowing the crossing to move still gives no 192-edge path from
-those projections~\cite{long249}.
+those projections.
 
 \section{How much of an old arm can a new construction keep?}
 
@@ -1283,7 +1281,7 @@ exactly 25 shapes with 96 to 98 edges. Three are new, each with 96
 edges. None of the three can be joined to a 95-edge partner at either
 endpoint. All three also exclude a 94-edge partner. Among all 25
 shapes, exactly the five original 96-edge examples attain a total of
-191 edges~\cite{corner250}.
+191 edges.
 
 This limits how closely a longer construction can follow these examples.
 In a 192-edge snake that crosses between two faces just once, an arm
@@ -1298,7 +1296,7 @@ Keeping 80 consecutive edges or even 76 still gives just the same
 checked at both ends. None admits even a 94-edge partner, so none
 can improve the 191-edge example. A 192-edge single-crossing snake
 must therefore avoid all 205 of these 72-edge shapes in every arm
-of at least 96 edges~\cite{segment251}.
+of at least 96 edges.
 
 A particular example explains how the saved 98-edge path can still
 help with a shorter arm. With one of the new 96-edge arms, suppose
@@ -1307,7 +1305,7 @@ the opposite path starts at 72 and reaches 0 via 64 or 8. To reach
 at 0 forces it to visit either 1 or 73. Visiting 73 would create an
 extra edge back to 72. Visiting 1 later would create an extra edge
 back to 0. Thus 1 must come next. The full endpoint exclusions also
-cover paths beginning in other ways~\cite{segment251}.
+cover paths beginning in other ways.
 
 Partner choice matters even at a fixed endpoint. At endpoint 72 of one
 new 96-edge arm, the longest compatible segment of any of the 903
@@ -1315,7 +1313,7 @@ archived eight-dimensional donor paths has 34 edges. This includes
 every position and direction in each donor and every way to relabel
 coordinates. A separately constructed 84-edge partner fits at the
 same endpoint, yielding a verified join of $96+1+84=181$
-edges~\cite{segment251}.
+edges.
 
 Retaining 68 consecutive edges of the same references gives more
 room to change the two ends. The 212 possible middle shapes now
@@ -1323,7 +1321,7 @@ grow into 63 different long arms. Of the 35 additions, 33 have
 96 edges and two have 97 edges. Two enumerations found the same
 complete list. One grows the left end and then the right. The
 other grows the two parts separately and checks whether they
-overlap or touch when attached to the middle~\cite{short252}.
+overlap or touch when attached to the middle.
 The saved 98-edge parent and twelve other examples each produce
 exactly the same 53 long shapes in this search, including all 35
 additions. Four carefully chosen 96-edge references suffice to
@@ -1335,7 +1333,7 @@ possible crossing ends. The search ruled out 192 at 69 of those
 ends directly. At the remaining end it ruled out all seven possible
 first steps. Trimming the free end would reduce any longer join
 to 192. A previously saved example attains 191. The best explicit
-join found for an added shape has 178 edges~\cite{short252}.
+join found for an added shape has 178 edges.
 
 \section{What can repeated changes reach?}
 
@@ -1356,7 +1354,7 @@ final arms. Lowering the intermediate minimum to 97 gives 71, and
 lowering it to 96 gives 227. In each case the final arm can have
 96, 97 or 98 edges. Exactly two 97-edge shapes account for the
 increase from 53 to 71. Each contributes nine new final arms,
-with no overlap between the two sets~\cite{repeat253}.
+with no overlap between the two sets.
 
 For those 71 terminal shapes the best single-crossing join lies
 between 181 and 191 edges, even when the opposite arm can be any
@@ -1366,7 +1364,7 @@ Each of the other 18 has 96 edges. A 192-edge join would need a
 certificates exclude that partner at both ends of all 18 shapes.
 At the end of that calculation, both endpoints of 156 of the 237
 shapes remained open for a 192-edge join with an unrestricted
-opposite arm~\cite{repeat253}.
+opposite arm.
 
 \section{Keeping nearly every vertex and changing the order}
 
@@ -1388,7 +1386,7 @@ possible crossing vertex there are four available parent shapes.
 They all forbid the same 94 nonzero vertices. If an opposite path
 avoids those vertices, it fits at least one parent exactly when it
 leaves at least one vertex unused in each of two designated
-pairs~\cite{distant254}.
+pairs.
 
 Both ends of all eight shapes rule out a 95-edge partner. This
 places the maximum for these eight shapes between 181 and 191 joined
@@ -1407,7 +1405,7 @@ $48\cdot80=3840$ replacements work. Those replacements and the
 unchanged class give eight distinct 96-edge shapes. None can be
 extended by one edge at either end in the eight-dimensional cube.
 One of the four newly recorded shapes does give a 181-edge snake
-when joined across the ninth coordinate~\cite{exchange255}.
+when joined across the ninth coordinate.
 
 Repeating this change from the same arm reaches exactly 41 shapes,
 including 23 outside the previous list. Starting from any of the five
@@ -1418,7 +1416,7 @@ longest single-crossing join has 191 edges, and five of the six
 shapes attain it. Across both groups, every successful replacement
 changed exactly two coordinates of the replaced vertex. Two
 independent enumerations checked all possible replacements at each
-shape~\cite{root248,repeat253,exchange255}.
+shape.
 
 None of the 47 shapes in the two groups can gain an edge at either
 end in the eight-dimensional cube. Consider any consecutive 96
@@ -1428,13 +1426,13 @@ this segment can share at most 46 of its 48 vertices with the
 smaller class of each of the six shapes. Sharing 47 or 48 would
 put the segment in that group. If it were the whole arm, the join
 would have at most 191 edges. If it were part of a longer arm, the
-edge immediately before or after it would extend it~\cite{exchange255}.
+edge immediately before or after it would extend it.
 
 The same limit of 46 applies to the starting arm of the 41-shape
 group. Its eight immediate shapes all exclude a 95-edge partner at
 both endpoints. The endpoint certificates now cover 12 of the 41
 shapes. At the end of round 255, the other 29 still required a witness or an exclusion for
-an unrestricted partner~\cite{exchange255}.
+an unrestricted partner.
 
 We also changed the opposite arms. The 94-edge partners of the five
 attaining parents supply six sets of 48 even vertices. Keeping each
@@ -1444,7 +1442,7 @@ consecutive part of any of those shapes as a partner, the longest
 join across all 264 catalogued parents is 191, at exactly five
 endpoints. Among the 41 shapes in the other group, this collection
 gives at most 133 edges, whereas a partner outside the collection
-gives 181~\cite{root248,exchange255}.
+gives 181.
 
 \section{Replacing two of the 48 vertices}
 A 96-edge arm has 48 vertices on its smaller parity side. From each
@@ -1453,8 +1451,7 @@ two of those vertices and insert any two others of the same parity.
 All other vertices and the order may change. This gives 3,564,480 choices
 per reference. Two enumerations agreed on every completion. Three
 references give five labelled paths each and three give none. Every
-successful path belongs to the original six shapes. The data and the
-two constructions are in \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/256-two-exchange-parents}{milestone 256}.
+successful path belongs to the original six shapes.
 
 Thus even repeated two-vertex exchanges stay within those six shapes.
 In a single-crossing snake of at least 192 edges, every 96-edge window
@@ -1478,7 +1475,7 @@ least 192 must therefore differ from each of the six reference smaller
 classes on at least four of its 48 sites, under every isometry. This is
 specific to these six arms. Three exchanges from the distant reference
 produce 15 shapes, two outside its previous 41-shape component.
-The cases are listed in \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/257-three-exchange-parents}{milestone 257}.
+
 
 From the distant reference, exactly two or exactly three exchanges
 produce 29 distinct shapes in total. Both shapes outside its earlier
@@ -1499,7 +1496,6 @@ arm in a 192-edge one-crossing construction must differ from each
 reference in at least five of its 48 smaller-class sites, allowing
 every cube symmetry. Two explicit joins with the new shape reach
 174 and 167 edges.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/258-four-exchange-parents}{Round 258 constructions and exclusions}.
 
 \subsection{How far repeated changes can go}
 Starting with the six reference shapes and repeatedly replacing up to
@@ -1517,7 +1513,6 @@ No shape extends within its own face. Thus every 96-edge portion of
 either arm of a prospective 192-edge join must omit at least five
 smaller-class sites of each reference, under every cube symmetry.
 Other arms and constructions with multiple crossings remain open.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/259-four-exchange-component}{Round 259 evidence and the explicit 191-edge join}.
 
 \subsection{Partners for a second reference family}
 For 21 further 96-edge parent shapes, both endpoints had previously
@@ -1535,7 +1530,6 @@ when every other site is available to the partner. Further
 certificates allow the parent to vary and check which first steps
 remain possible.
 The two- and three-exchange shells of this second reference are now fully excluded. Its zero- and one-exchange shells were already excluded. A 96-edge segment inside either arm of a 192-edge one-crossing snake must therefore omit at least four of its 48 smaller-class sites, in every placement of this reference. The earlier family of twelve has the stronger requirement of five omissions.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/263-distant-family-certificates}{Exact scope and checked constructions}.
 
 \subsection{Keeping every other vertex}
 A 192-edge snake has 96 vertices of one parity and 97 of the other.
@@ -1568,7 +1562,6 @@ one-crossing snake with at least 192 edges. Its smaller parity class
 must omit at least two of the 48 smaller-parity sites of each of the
 41 shapes under every placement in that face. For the starting shape,
 at least four omissions are necessary.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/264-distant-component}{Ordered parity constructions and the 41-shape component}.
 
 \section{What can change near a 191-edge construction?}
 Of the 131 archived nine-dimensional snakes of length 191, exactly 25
@@ -1598,7 +1591,6 @@ A different starting arm gave a constructive gain. Its saved join had
 length 132. A new placement gave 172, and rebuilding the opposite arm
 gave 182. The 96-edge arm stayed fixed throughout this construction.
 The maximum in the full nine-cube remains open.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/265-joint-arm-regrowth}{Round 265 paths and finite enumerations}.
 
 \section{Can one whole arm of a record snake be rebuilt?}
 The 25 archived examples that cross a coordinate once join an arm of
@@ -1620,7 +1612,6 @@ An eight-dimensional path that keeps one of these shorter arms as an
 interval can grow to 95 or 96 edges in eleven or two different shapes,
 respectively, up to symmetry. None grows further. These shapes provide
 additional fixed arms for the construction search.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/266-rebuilding-one-arm}{Round 266 constructions and certificate replay}.
 
 \section{How much of a record arm can a longer snake keep?}
 Take any of the five 94-edge arms from the known one-crossing 191-edge
@@ -1644,7 +1635,6 @@ were allowed, all 102,669 reachable pairs had at most 190 joined edges.
 With this move, an improvement requires either a shorter intermediate
 partner or a different starting pair.
 For the 62 shapes of 95-edge arms drawn from 329 archived 190-edge snakes, all 124 choices of crossing endpoint also exclude length 192 with an unrestricted opposite arm. Here the entire 95-edge parent is fixed.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/267-fixed-arm-extensions}{Round 267 constructions and exact coverage}.
 
 \section{Could an archived 94-edge arm support a longer snake?}
 A 94-edge arm needs a partner of 97 edges to reach 192 after adding the
@@ -1657,7 +1647,6 @@ geometric explanation for one failed construction. All placements of its
 even in the best orientation. Every such intersection would join two
 nonconsecutive vertices of the proposed snake.
 With the 94-edge arm fixed at its archived crossing, 35 of the 329 starting snakes can reach 191, 273 have exact maximum 190, and the remaining 21 have maximum 190 or 191.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/268-archived-94-arms}{Round 268 results and explicit paths}.
 
 \section{Which parts of the archived snakes must a longer construction change?}
 Among the two archives, 373 snakes of length 190 and 25 of length 191
@@ -1670,7 +1659,6 @@ Together the endpoint calculations cover every whole arm occurring in
 these 398 examples. A one-crossing snake reaching 192 must use two
 arm shapes outside this collection. It can still contain long segments
 of the archived arms. Every 93-edge parent considered here gives at most 190, using either endpoint as the crossing. The archived examples attain 190 at all ten published endpoints.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/269-archived-93-arms}{Round 269 arm census}.
 
 \section{Which long arms can an optimal seven-dimensional snake produce?}
 The longest seven-dimensional snake has 50 edges. Cross once into a
@@ -1687,7 +1675,6 @@ Seventeen of the 97-edge shapes also occur in earlier published work.
 A further published 97-edge shape uses every coordinate at least
 twice. These arms give a separate starting family in nine dimensions.
 The nine-dimensional construction tried both endpoints of 54 shapes and reached 187 edges.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/270-optimal-seven-dimensional-arms}{Round 270 parent shapes and constructions}.
 
 \section{What did rebuilding the historical arms produce?}
 Two distinct 96-edge parents each accept a 92-edge partner, producing inequivalent 189-edge snakes. Neither occurs as a consecutive segment of the 1,173 archived paths of length 190 or 191.
@@ -1702,7 +1689,6 @@ All 108 rooted parents exclude a 192-edge join, with the opposite arm unrestrict
 arms that contain one of these shapes. A one-crossing snake of at least 192 edges cannot contain any of these 54 shapes as a consecutive segment of either arm.
 
 At Casella's archived crossing, requiring the rebuilt arm to cross the same internal coordinate once gives an exact maximum of 188 edges. Two exhaustive traversals exclude 189 and all longer joins under that restriction.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/271-rebuilt-historical-partners}{Round 271 constructions and scope}.
 
 \section{Can a 49-edge arm produce 98 edges?}
 A 98-edge snake crossing one coordinate exactly once in \(Q_8\) would need two seven-dimensional arms of lengths 49 and 48, since the alternative using a 50-edge arm was excluded earlier. Round 272 fixed 38 shapes of length 49 and allowed every opposite arm at either crossing endpoint. Their maximum is 96. Exactly 84 shapes reach it, all with a 46-edge opposite arm. Sixty-six occur nowhere as consecutive intervals in the earlier comparison collection. These are additional candidates for building a nine-dimensional snake. Other 49-edge shapes remain possible.
@@ -1772,7 +1758,6 @@ Across those donors and all 131 archived 191-edge donors the maximum
 is 191. Every coordinate and every consecutive projected interval was
 included. Thus a 192-edge construction needs a different projected order
 in every coordinate. It can still reuse short pieces of archived paths.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/286-all-crossings-of-a-projected-interval}{Paths and verification}.
 
 \subsection{Which projected sites can change?}
 In a square, a two-step path can go through either of the two other
@@ -1793,8 +1778,8 @@ Even allowing two or four more steps between one pair of consecutive
 retained sites gives no lift at all. All 77 gaps were checked for both
 choices of the retained sites. Lengthening two gaps together or changing
 a retained site gives a different construction question.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/288-alternating-projected-sites}{Alternating sites and examples}
-and \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/289-lengthening-a-projected-gap}{lengthened gaps}.
+Alternating sites and examples
+and lengthened gaps.
 
 \subsection{How much of the changed 191-edge snake can survive?}
 The changed path from donor 190-156 is the same shape, up to a cube
@@ -1815,7 +1800,6 @@ calculation leaves every individual vertex free and requires only that
 a longer snake keep at least 184 of the original 192 vertices. This
 is also impossible. Thus a longer snake must omit at least nine of the
 old vertices, however many new vertices it uses.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/291-simultaneous-projected-detours}{Specified vertices, proof records and scope}.
 
 A bound applies to all 131 archived 191-edge snakes. A longer snake
 can share at most 188 of the 192 vertices of any one of them, even
@@ -1824,7 +1808,6 @@ considered every way to omit up to three old vertices and any number
 of new vertices that could join the surviving ones into an induced path.
 For 41 of the archive shapes, comparison with the stronger nine-omission
 result raises the minimum from four omissions to at least five.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/291-simultaneous-projected-detours/archive-overlap}{Archive-wide overlap calculation}.
 
 \section{What if both ends and a middle interval may change?}
 Take any of the 131 archived 191-edge snakes. Allow its first eight
@@ -1845,7 +1828,6 @@ examples, four reach 98 when four vertices at each end and 24
 consecutive vertices in the interior may change. Each of the four
 succeeds at all 18 interval positions considered. The other seven
 exclude 98 at every one of those positions.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/292-rebuilding-a-free-block}{Full-cube decisions and eight-dimensional constructions}.
 
 Could several changes in succession eventually reach 192? If every
 intermediate snake keeps at least 191 edges and each change uses one
@@ -1855,7 +1837,6 @@ the required vertices and excluding every other completion. Starting
 from shape 191-9, exactly 117 shapes can be reached in this way.
 The result leaves open sequences that pass through a shorter snake
 or release a different set of vertices.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/293-iterated-free-block-reconstruction}{All permitted changes and their repeated application}.
 
 For the marked 191-edge path, another search frees sixteen vertices
 at each end and a block of eighty. At six of the eight chosen
@@ -1875,7 +1856,6 @@ would have a shape outside the archive. If the four donor vertices
 on each side of the resulting middle are also kept, the maximum is
 190. With the connection alone, the existence of a 191-edge
 completion remains open.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/294-wider-free-block}{Wider placements and proofs for the middle paths}.
 
 Across the six placements with two retained runs, choosing their joining
 endpoints and taking a shortest chord-free connection gives 1,190 distinct
@@ -1892,7 +1872,6 @@ Both one-vertex connections are among the 128 still open.
 For either one-vertex connection,
 keeping the first 16 vertices of an aligned donor tail on just one side
 already rules out 191 edges.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/295-short-connectors}{Shortest connections and reconstructed paths}.
 
 Take the first eight outward vertices of a tail copied from an archived
 snake aligned to the same run. Of the 192 resulting shapes, 186 rule
@@ -1933,7 +1912,6 @@ tails each depart from every eligible eight-vertex archive continuation.
 A different path through 48 reaches 182 edges and avoids the patterns
 for 191 edges. Three vertices on its left tail and seven on its right
 together rule out a 192-edge completion retaining those ten vertices.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/296-escaping-inherited-prefixes}{How far the tails must depart from the fixed donor}.
 
 \section{Changing the vertices inside one coordinate face}
 
@@ -1995,7 +1973,6 @@ also holds for the middle through 305. Take one of the 190-, 181- or
 182-edge examples through 48 and fix its occupied set on one facet
 as well as the middle. All 54 choices prevent a completion of
 191 edges or more.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/297-bridge-48}{Face reconstructions and certificates}.
 
 \section{Joining two archived facet patterns}
 
@@ -2040,7 +2017,6 @@ occupied sites have \(87,632,1201,1266,1195,627,114,29\) unordered
 pairs at distances one to eight, respectively. No catalogue pattern
 has those counts. Thus 189 edges is the greatest length at which
 one join of two catalogue patterns can introduce an outside pattern.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/298-facet-reconstruction/join/descent-witness.json}{189-edge example}.
 
 Across 64 verified 189-edge paths, 426 such facet occurrences gave
 264 different patterns up to symmetry. Joining one of these patterns
@@ -2082,7 +2058,6 @@ Cutting 64 distinct 188-edge joins supplied 437 patterns outside
 the closed catalogue. Rejoining one of them produced a 189-edge
 snake outside the 2,616. Joining any of these 437 with any partner
 among all 22,963 patterns still gives at most 189 edges.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/299-generated-facets/free/descent188}{Explicit 188-to-189 construction}.
 
 Among the 2,616 reachable 189-edge shapes, 1,434 admit no extension at either end and
 therefore cannot occur as consecutive subpaths of any longer snake.
@@ -2101,13 +2076,12 @@ For 53 of the first 264 additional facet patterns, fixing that
 pattern alone makes 189 the exact maximum, even with the other
 facet entirely free. Each has a 189-edge witness, and independent
 replay of the search trees excludes 190 edges and above.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/299-generated-facets}{Complete 189-edge enumeration and extension records}.
 
 In eight dimensions the same construction recovers a 98-edge snake
 from two 96-edge sources. In a single coordinate split, the initial
 96-edge window of Carlson's snake supplies its whole occupied zero
 facet, and the final 96-edge window supplies its whole occupied one
-facet. \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/298-facet-reconstruction}{Facet-joining records}.
+facet.
 
 \textbf{A 192-edge snake exists if and only if some 190-edge snake
 can extend at both ends.} A legal new neighbour touches just its
@@ -2178,7 +2152,6 @@ least 194 edges, and any recognised arc on it could extend to an
 induced 192-edge path. In eight dimensions the central 94-edge
 path of Carlson's 98-edge snake does have two compatible
 two-step arms, reconstructing that snake.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/300-recutting-188/tips}{Counts, exceptional 191-edge paths and coil isometries}.
 
 The catalogue can now be enlarged by admitting the 6,558 shorter
 paths in a construction tree, while allowing at most one 188-edge
@@ -2213,7 +2186,6 @@ parity free. Thus a 192-edge path must omit at least one of the
 use at least five sites outside that source. In the 189-edge
 return from the first 64 sampled shorter parents, the same
 omission holds for both 95-site colour classes separately.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/300-recutting-188/free}{Parity calculations and proof records}.
 
 Finally, split a 192-edge snake at its middle vertex. Its two
 96-edge arms are paths in the full nine-dimensional cube, rooted
@@ -2223,7 +2195,6 @@ reordering or flipping coordinates. The archive gives 4,374
 different rooted arms. Checking all 9,568,125 unordered pairs
 shows that no relative placement joins two of them into an
 induced 192-edge path.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/300-recutting-188/arms}{Unrestricted central-arm enumeration}.
 
 Even replacing one vertex of each donor arm independently, while
 keeping its other vertices in order, cannot produce a 192-edge
@@ -2246,7 +2217,6 @@ Every 192-edge snake must therefore contain a new 15-edge segment.
 If it contains no new 14-edge segment, its new 15-edge segment
 must be one of just 33 shapes. Each has an archived 14-edge prefix
 and suffix. The list gives both donor locations for every shape.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/300-recutting-188/arms/departures-15.json}{The 33 possible local departures}.
 
 \section{Joining two archived pieces at any position}
 \label{sec:all-cuts301-short}
@@ -2272,7 +2242,6 @@ construction. The eight remaining donors still give two distinct
 Carlson's optimum. Since the added edge is itself a donor segment,
 exactly three pieces from the eight donors suffice. One construction
 takes all three from donor 901, with respective lengths 18, 79 and 1.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/301-arbitrary-cut-arms}{Nine-dimensional census and eight-dimensional witnesses}.
 
 \section{Recognition from 14 edges and a comparison with eight dimensions}
 \textbf{Every 192-edge snake in \(Q_9\) must have a 14-edge segment
@@ -2282,8 +2251,6 @@ donors and coordinate permutations at each position gives exactly
 None reaches 192. If the shorter 13-edge segments still occur,
 there are just 84 possibilities for a missing 14-edge segment.
 Of these, 22 already occur in archived 190-edge snakes.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/302-local-arm-words/q9-k14.json}{Complete local enumeration}.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/302-local-arm-words/departures-14.json}{The 84 segments}.
 
 The eight-dimensional comparison shows how several shorter donors
 can supply an optimum. Remove the three 96-edge windows of
@@ -2293,7 +2260,6 @@ of the optimum. Just one of its 18-edge segments is missing from
 all eight. Exhaustively rebuilding paths from the eight donors'
 17-edge segments reaches 98, whereas using their 18-edge segments
 reaches exactly 97.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/302-local-arm-words/q8-comparison-outside.json}{Eight-dimensional comparison}.
 
 \section{Rebuilding both ends of a shorter interval}
 A 150-edge segment can come from several donors. Require only that
@@ -2305,7 +2271,6 @@ edges and none at 192. Thus \emph{every} 150-edge interval
 of a longer snake has to include a new 15-edge segment. In the
 central 150-edge interval of a 192-edge snake, this forces 22
 consecutive missing 36-edge windows.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/303-regrowing-local-arms/k15-middle150-left192-budget1300000000.json}{Complete middle and endpoint enumeration}.
 
 Consequently a 192-edge snake can share at most 149 consecutive
 edges with any of the 131 archived 191-edge snakes, even after
@@ -2321,7 +2286,6 @@ counted their starting positions. It placed the first archived
 window, enumerated both ends, and followed how the remaining
 allowance changed. The only 191-edge shapes within any of these
 allowances were the 131 archived shapes, and none reached 192.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/304-missing-windows}{Enumeration by number of missing positions}.
 
 These counts also restrict longer segments. Every 150-edge
 interval already contains a missing 40-edge window.
@@ -2341,7 +2305,6 @@ For Carlson's identified 98-edge path, the longest
 initial and final segments supplied by the eight outside donors
 are 35 and 17 edges. Retaining only two such terminal segments
 therefore leaves a minimum interior gap of 46 edges.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/304-missing-windows/three}{Bridge constructions and donor matches}.
 
 \section{What a third piece must supply}
 
@@ -2360,7 +2323,6 @@ terminal runs from the eight outside donors cover 35 and 17 edges.
 The remaining 46 edges are donor 901's segment between vertex
 positions 34 and 80. The same 98-edge snake therefore has both
 the $18+79+1$ construction above and a $35+46+17$ decomposition.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/304-missing-windows/three/q8-98-construction.json}{Vertex sequence and donor placements}.
 
 In nine dimensions, let $p$ and $s$ be the longest inherited
 initial and final runs of a hypothetical 192-edge snake. The
@@ -2372,7 +2334,6 @@ at the first of these edges and another beginning at the last.
 Each can be chosen so that deleting a single edge from either
 end makes it occur in a donor. At least three edges separate
 these two missing segments.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/305-rebuilding-the-middle/bridges}{All placements for bridges of three and four edges}.
 
 One can also place the borrowed pieces together and build both
 outer ends afresh. Suppose a 192-edge snake contains a 182-edge
@@ -2390,7 +2351,6 @@ the two outer pieces must therefore have at least 11 edges each.
 In eight dimensions the same
 method joins 79 and 18 edges from two of the eight outside
 96-edge donors, then adds one edge to reach Carlson's 98.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/305-rebuilding-the-middle/construct}{Two-piece middle constructions and endpoint extensions}.
 
 \section{Rebuilding a path after omitting three coordinates}
 
@@ -2401,7 +2361,6 @@ choices of a 180-edge interval around the join cover all those
 splits. Each interval was allowed to grow at both ends in all
 ways. Every archived 191-edge shape was recovered, and no
 longer path occurred.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/joins/coverage.json}{The five searches and the cuts they cover}.
 
 A proposed nine-dimensional snake can be specified first by its
 ordered projection to six coordinates. Record a repeated position
@@ -2441,7 +2400,6 @@ fail. Thus after aligning a 192-edge path with an archived
 191-edge path by deleting one step, the mismatching positions
 must involve at least four distinct axis labels, counting the
 old and new labels together.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/colour}{The 98-edge construction and the nine-dimensional exclusions}.
 
 There is also a reconstruction that forgets two coordinates and
 retains the numbers of crossings of the seven-dimensional base
@@ -2454,7 +2412,6 @@ connected graph of maximum degree two with the prescribed
 visits and endpoint counts. A bipartite matching bounds how
 many further edges the single visits can use among all possible
 orders of the crossings.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments}{Construction records}.
 
 In fact, for a snake of at least 190 edges, a single projected
 168-edge interval recognises membership in the 1,173-path archive.
@@ -2465,7 +2422,6 @@ of the recorded shapes. All colourings and both free ends were
 examined across 2,277,240 projected cases. Thus every one of the
 25 such intervals of a proposed 192-edge snake must differ from
 every aligned donor interval in at least four axis labels.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/colour}{Projected intervals, recolourings and extensions}.
 Rebuilding both ends after a simultaneous change of corners
 across coordinate squares gives a separate limit. At most 179
 consecutive edges of a 192-edge snake can be obtained by these
@@ -2487,7 +2443,6 @@ Thus among all snakes of length at least 189, exactly 4,925
 shapes have a 168-edge interval matching one of the final
 3,752 paths on six coordinates. A 192-edge snake would have
 to avoid every such match in all 25 of its 168-edge intervals.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/306-joining-interior-segments/closure}{The 330 new constructions and the complete closure}.
 
 Keeping 152 projected edges instead gives seven explicit
 189-edge snakes outside that entire family. From the same
@@ -2500,8 +2455,6 @@ move can therefore leave the family while retaining 164 edges.
 Retaining 165 or more cannot reach any of these seven in one
 move. The next section determines the sharp length for an escape
 to a different outside shape.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/closure/independent-thresholds.json}{Exact one-move limits}.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/306-joining-interior-segments/colour/outside-closure.json}{The seven paths}.
 
 \section{The first escape and four-coordinate reconstruction}
 Keeping 167 projected edges of a common donor gives two new 189-edge
@@ -2516,7 +2469,6 @@ old family to an outside snake of at least 189 edges. Repeated
 longer shapes. If at most one coordinate is omitted, the largest
 retained interval allowing escape is 165 edges. With two or three
 omitted coordinates, the maximum is 167.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/threshold}{Paths and complete closure}.
 
 Suppose five of the nine coordinates are recorded and four are left
 free. Every visit to the same recorded vertex must use a different
@@ -2548,7 +2500,7 @@ times, even across separate visits. Hence a 192-edge snake, which
 has 193 vertices, must reach at least 25 of the 32 projected
 vertices. All 118 possible parity-labelled path-forest types inside
 one face are listed in the
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/fibres}{local catalogue}.
+local catalogue.
 
 \section{How a 192-edge snake must differ from the records}
 Take any proposed 192-edge snake. Delete any one transition from
@@ -2566,7 +2518,6 @@ were exhausted. None gives a 192-edge snake. The analogous search
 also excludes tracing one whole turn of the published 192-edge
 coil on any five coordinates. These exclusions concern the archive
 and that particular coil; other donor paths remain possible.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/insertions}{Full searches and controls}.
 
 Allowing a fourth coordinate to change can construct paths beyond
 the reach of three-coordinate changes. Four 189-edge examples have
@@ -2577,7 +2528,6 @@ Together they distinguish the two operations at every retained
 length from 138 to 151.
 Rebuilding every 158-edge interval of these donors with four
 coordinates free and both ends free has maximum 191.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/307-escaping-the-projection-family/four}{Paths and comparisons}.
 
 \section{What happens when a forest occupies half the cube?}
 Allow several disjoint paths, with no extra edges between or within
@@ -2612,7 +2562,6 @@ sharp value is 192 edges on 256 vertices in 64 disjoint paths.
 The question of a \emph{single} 192-edge path requires connecting
 193 vertices. The paper gives explicit representatives of all six
 forests and the exact counts in every dimension.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/theory}{Six representatives and independent enumerations}.
 
 At one vertex below half occupancy there is still rigidity. In
 dimensions $n\ge6$, every such forest has exactly one missing
@@ -2640,13 +2589,11 @@ and two isolated vertices. It occurs in none of the 131 archived
 records, but a checked 165-edge snake contains it. Fixing this
 pattern therefore supplies a starting point outside the record
 family.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/theory/profiles/missing}{165-edge construction}.
 The shortest snake visiting this entire face pattern has exactly
 25 edges in $Q_9$. The four components supply twelve edges. The
 other thirteen edges connect them outside the face; the minimum
 follows by comparing all 96 orders and orientations with the
 exact connector costs.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/face-route}{A shortest realisation}.
 
 \section{Extending two rebuilt arms}
 In eight dimensions, two 96-edge donors yield a 98-edge snake
@@ -2656,7 +2603,6 @@ step of the short arm and the last step of the long arm. One further
 step at the outer end completes the 98-edge snake. Neither rebuilt
 arm occurs unchanged in the original eight donors, even after
 renaming the coordinates or reversing the paths.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/splice}{Both changed arms and the complete path}.
 
 For 133 nine-dimensional donors, the analogous construction has a
 sharp limitation. Take terminal portions of any two of these donors,
@@ -2673,14 +2619,12 @@ both outer arms freely. Every resulting path with at least
 190 edges is one of the 1,173 archived paths. The exhaustive
 search covers every starting position, every choice of four
 omitted coordinates and all 131 archived record shapes.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/arms}{Enumeration of the 150-edge projections}.
 
 The minimum number of positional disagreements also rises to four.
 Delete any one transition of a 192-edge snake and align the
 remaining 191 entries with any archived record. An exhaustive
 search ruled out agreement after changing at most three entries,
 wherever they occur and whichever coordinates they use.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/308-rebuilding-two-arms/edits}{Insertion positions and substitutions}.
 
 \section{How far a forest may fall below half occupancy}
 Call the number of missing vertices relative to half occupancy the
@@ -2716,7 +2660,6 @@ suitable neighbours to retain the path components. The resulting
 examples first fail the three guarantees at the sizes shown.
 For $n\ge s+6$ the largest guaranteed deficiency with at most
 $s-1$ vertices outside is $s(n-5)-\binom s2$.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/309-rebuilding-the-missing-face/theory}{Proofs, minimum distance and sharp examples}.
 
 The ten possible sizes from 247 to 256 can now be counted
 exactly. Choose one of the 30,548 saturated forests, remove
@@ -2726,7 +2669,6 @@ gives the maximum edge count for 76 different component counts.
 For example, a forest with 55 components has at most 192 edges:
 247 vertices and 55 components are attainable, and a larger
 forest cannot have exactly 55 components.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/309-rebuilding-the-missing-face/dense/q9-complete.json}{Complete counts and constructions}.
 
 The same theory restricts a possible 192-edge snake directly.
 Choose any coordinate and count the snake vertices on each side.
@@ -2747,7 +2689,6 @@ Thus recovering the missing pattern is compatible with a long
 shared interval, and the length of such an interval has a proved
 limit. Joining facets from the new paths to the existing catalogue
 produced sixteen distinct 187-edge shapes.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/309-rebuilding-the-missing-face/transplant}{Construction and interval bounds}.
 
 \section{How much of a record can a longer snake keep?}
 
@@ -2770,7 +2711,6 @@ decisions. None allowed a longer snake. For the sixteen
 187-edge constructions containing the prescribed five-face,
 fixing either complete 94-vertex parity class likewise forces
 the maximum length to be 187.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/parity}{Parity-class decisions and certificates}.
 
 The analogous comparison in eight dimensions separates different
 96-edge snakes. Three of eleven donors could keep either whole
@@ -2790,7 +2730,6 @@ independent finite arguments proved that no such 122-vertex
 forest exists in $Q_8$. At the remaining endpoint of 121,
 at least five internal coordinates would each split these
 vertices into sets of 60 and 61.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/theory}{Facet proof and independent replay}.
 
 The $7,7,1,1$ five-face pattern itself needs seven ambient
 dimensions. In six, the two isolated vertices force the
@@ -2801,7 +2740,6 @@ there are exactly 11,328 oriented paths of length 25 containing
 the fixed labelled face. When a consecutive piece of an
 archived 191-edge snake is required as well, the longest
 shared piece that can occur in a connected snake has 148 edges.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/transplant}{Constructions and complete overlap counts}.
 
 The archived records also give 176 different 192-edge walks that
 miss being snakes by a single chord. For one proposed repair,
@@ -2811,7 +2749,6 @@ its image. A complete calculation over all such symmetries
 found no repair of the 176 walks. The choices may change any
 number of separated pieces. A five-vertex example in $Q_3$
 does admit this repair.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/310-recombining-missing-face-snakes/trade}{Repair criterion and complete decisions}.
 
 \section{Four omissions from each parity of a record}
 
@@ -2826,7 +2763,6 @@ cases. The reconstruction of the available neighbours closed every
 case. Smaller numbers of omissions were covered in the preceding
 section. A 192-edge snake has 193 vertices, so at most 184 can belong
 to a placed donor and at least nine must be new.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/parity}{Placement maps and complete reconstruction}.
 
 The 131 known shapes themselves fall into two groups, one of 127 and
 one of four. Within each group the records can be joined by a sequence
@@ -2853,7 +2789,6 @@ has at least 27 to 32 new sites for each of these seven donors,
 depending on the donor. For the four closer donors the corresponding
 numbers are two, two, two and three. These minima include every cube
 symmetry and concern this particular 98-edge snake.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/controls}{Donor-by-donor minima and attaining placements}.
 
 \section{When a snake concentrates in one facet}
 
@@ -2876,7 +2811,6 @@ Counting both kinds of edges gives, for any path length and \(n\ge8\),
 \]
 For example, this gives 246 in a nine-dimensional facet of \(Q_{10}\)
 and 497 in a ten-dimensional facet of \(Q_{11}\).
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/311-changing-a-parity-class/theory/facet-bound.md}{Crossing count and cube edge bound}.
 
 In \(Q_9\) one further site can be excluded:
 \textbf{every snake at every length occupies at most 121 vertices
@@ -2890,7 +2824,6 @@ which must be the two ends of the entire path. Consequently all
 above them. For each possible facet set, at least eight of those
 upper vertices cannot continue. This excludes all 1,152 cases.
 Whether 121 is attainable remains open.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/311-changing-a-parity-class/theory/arbitrary122.md}{The 122-site case and independent neighbour counts}.
 
 \section{Two ways of combining old paths}
 
@@ -2903,7 +2836,6 @@ replacing part of the donor path gives a 187-edge example in each
 case. If only one consecutive interval is prescribed, the greatest
 overlap with any of the 1,042 recorded 190-edge donors is 159 edges.
 A 184-edge snake realises that interval together with the face.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/transplant}{Constructions and lower bounds on deletions}.
 
 Alternatively, choose at each position between vertices from two
 given walks. Draw an arrow \(i\to j\) if taking the second donor at
@@ -2916,7 +2848,6 @@ path. The more general statement, allowing many defective pairs,
 has a Lean proof. Among the archived one-chord walks of length 192,
 this search closed 21,870,997 two-donor placements sharing a subwalk
 that uses at least five axes.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/311-changing-a-parity-class/switches}{Constructive criterion and placement census}.
 
 \section{Can an interval be lifted to gain two edges?}
 
@@ -2939,7 +2870,6 @@ allowing two changes anywhere. The calculation covered 193,799,520
 placements. In each surviving placement it tried every admissible
 way to replace the chosen vertices, including adjacent positions
 and endpoints.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/lifts}{Construction, counts and eight-dimensional paths}.
 
 Flipping two coordinates along the interval instead adds four edges
 when both joining routes use two steps. Trying both orders of these
@@ -2948,7 +2878,6 @@ steps at either end, followed by one change anywhere, recovers a
 In \(Q_9\), all 26,764,591,680 choices for 6,558 recorded 188-edge
 donors and 3,754 recorded 189-edge donors failed to reach 192 and
 193 edges respectively.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/312-lifting-a-donor-interval/lifts/plus4-coverage.json}{Four-edge lifts and coverage}.
 
 Two consecutive changed internal vertices lie on a three-step path
 between retained vertices. These cannot be adjacent, because that
@@ -2978,7 +2907,6 @@ direction six times and has 20 edges. Its 22-edge two-axis lift uses
 no direction more than four times. Even changing an endpoint of a
 one-axis lift could remove only one occurrence of the frequent
 direction.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/312-lifting-a-donor-interval/theory/strict-q8.json}{The two paths and their direction counts}.
 
 For the nine-dimensional donors, 47,823 interval placements had
 at most three defective pairs or had one index common to all defects.
@@ -2989,7 +2917,6 @@ fixed translation between the two copies on all 47,823 walks.
 The only additional type switches four coordinates across one free
 internal vertex. Only twenty ways to join the fixed parts survived;
 neither choice of the free vertex worked in any of them.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/theory}{Translation classification and complete decisions}.
 
 Finally, consider the six closest placements between the two groups
 of 191-edge records. Keep their 130 common sites and allow every
@@ -2998,7 +2925,6 @@ from outside both donors, the maximum is exactly 191. The 7,704
 candidate pairs were all excluded. Any longer
 snake keeping those 130 sites therefore needs at least three sites
 outside the union.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/312-lifting-a-donor-interval/cross-family}{All exterior choices and exact reconstruction}.
 
 \section{How many patterns must a 191-edge snake use?}
 
@@ -3037,7 +2963,6 @@ of five layers. Completing any of its columns creates a cycle, while
 leaving a column open disconnects it. Thus at most 187 edges are
 possible on six labels. If the two omitted labels agree in at least
 one coordinate, the stronger bound is 184.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/fibres}{Six-face proof and component counts}.
 
 \section{Why a third hidden coordinate changes reconstruction}
 
@@ -3065,7 +2990,6 @@ even when the input walk has only one chord and was made by lifting
 an interval of an induced donor. If one chronological vertex may
 also move freely, two disjoint chords suffice for this decision hardness.
 The nine-dimensional cases can still be decided individually.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/313-three-coordinate-intervals/theory/graph-lifts.md}{Construction and proofs, including the exact counting result}.
 
 All 131 known 191-edge shapes can be constructed from shorter donors
 by moving an interval and allowing both connecting paths to exceed
@@ -3077,8 +3001,6 @@ connectors. In eight dimensions there is exactly
 one 92-edge donor shape that produces Carlson's 98-edge snake by a
 three-coordinate interval translation with shortest connectors and
 at most one further changed position.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/ports}{Nine-dimensional reconstructions}.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/313-three-coordinate-intervals/lifts}{Eight-dimensional reconstruction}.
 
 \section{Releasing one obstructing vertex}
 
@@ -3105,7 +3027,6 @@ For the 3,958 even donors recovered from 190-edge snakes, rebuilding
 all three gaps reached at most 184 edges when the released site
 obstructed a joining site of the moved interval. All connection
 lengths were allowed.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/314-releasing-an-arm-vertex}{Donor and target sequences, proofs and search results}.
 
 Allowing the release at any internal exterior site gives an overall
 maximum of 190 edges for those 3,958 shorter donors. Starting
@@ -3380,7 +3301,7 @@ the retained donor piece to have at most 91 edges.
 A verified example of length 171 makes the return while keeping
 the first 92 edges of donor 30. For that particular piece the
 return pattern is impossible at 191 and at 192.
-Two \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/322-shortening-the-retained-arm/fold/returns-return-seeds-52-191-166-30000.json}{179-edge examples} make the same kind of return while keeping the first 92 edges of donors 49 and 59 respectively.
+Two 179-edge examples make the same kind of return while keeping the first 92 edges of donors 49 and 59 respectively.
 
 A different construction begins with 84 consecutive edges from
 the final facet visit of 190-edge donor 895. Cross to the other
@@ -3484,8 +3405,7 @@ a universal 197-edge exclusion. Constructions can change several
 separated pieces of the coil, permitting both parity classes and the
 path order to change. The unrestricted 192-edge question remains open.
 The universal seven-erasure proof still awaits Lean verification.
-The written-source review of both manuscripts includes
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/322-shortening-the-retained-arm/review}{line coverage and links to the finite decisions}.
+
 
 \subsection*{Which 91-edge arms can make a return?}
 Select 91 consecutive edges of one of the five 96-edge arms that attain
@@ -3502,7 +3422,6 @@ the return, with two or three edges. The intervening path in the other
 eight-dimensional facet has at most 98 edges. This makes it possible
 to check all longer lengths by considering 192 edges and a finite list
 of exceptional segments of lengths 193 to 196.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/323-return-at-91}{Geometry, complete case list and decided cases}.
 
 Of the thirty 91-edge intervals, exactly 24 permit a return, and each
 first does so in a snake of 98 edges. Two separate nonterminal returns
@@ -3512,7 +3431,6 @@ explicit examples. The constructive search also gives a 184-edge path
 whose successive runs have lengths $92,19,3,67$. The other three
 edges cross between facets. All 17,020 pairs of vertices satisfy
 the induced-path condition.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/323-return-at-91/construct/construction-59-0-92-323.json}{The ordered 184-edge construction}.
 
 The last 91 edges of donor 59 also occur in a 182-edge path with
 four crossings. Checking the four possible arrangements in the original facet confines
@@ -3523,13 +3441,11 @@ the opposite facet must consist of the two pieces left by removing
 one interval from Carlson's 98-edge eight-cube path, the best possible
 length over all thirty 91-edge windows is 115. Allowing the final
 piece to stop early raises this to 123.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/324-maximising-a-returning-arm}{Verified 182-edge path and complete two-fragment calculations}.
 
 Taking the best of 460 different eight-cube donors still gives only
 125 edges with both fragments complete and 129 if the last fragment
 can stop early. Each number is attained. In the 182-edge construction
 the two opposite pieces can change independently.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/324-maximising-a-returning-arm/grafts}{Catalogue and attaining paths}.
 
 For two placed donor paths, knowing the crossing sites and the two
 endpoints determines every surviving edge, even if several separated
@@ -3538,7 +3454,6 @@ mark for a crossing and one for a global endpoint. Keep the next
 horizontal edge precisely when the running count is odd. Finally check
 that the selected edges form an induced path. This permits an
 independent reconstruction of proposed splices.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/PARITY.md}{Proof for paths and forests}.
 
 The same construction can be settled exactly one dimension lower.
 Place any two optimal 50-edge seven-dimensional snakes in opposite
@@ -3546,7 +3461,6 @@ facets of the eight-cube and delete any vertices. The longest snake
 obtainable has 90 edges. One example uses four crossings. This covers
 all 21 pairs from Palani's six shapes, up to reversal. The optimum in
 the whole eight-cube is 98.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/seven-results.json}{The 90-edge example and complete enumeration}.
 
 Four of the five successful 96-edge donors give a sharper comparison.
 Each reaches 191 with a suitable 94-edge partner, yet none can exceed
@@ -3554,12 +3468,10 @@ Each reaches 191 with a suitable 94-edge partner, yet none can exceed
 are removed from both paths. The fifth donor has ceiling 191 with
 Carlson. The reason is the minimum projected overlap across all relative
 placements.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/wide-results.json}{Five pair-specific intersection bounds}.
 
 Two copies of Carlson's 98-edge eight-cube snake give a nine-cube
 construction of 159 edges after deletions. Across every relative
 placement, the same construction allows at most 174 edges.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/self-results.json}{Full placement decisions}.
 
 In nine dimensions, every snake with at least 192 edges must use at least
 six vertices outside any two copies of Carlson's 98-edge snake placed in
@@ -3567,244 +3479,22 @@ opposite facets. With at most four outside vertices, too few vertices
 can be retained in the available path components. With five, only four
 placements pass this first check. In each of them the outside vertices
 cannot join all the required components into one path.
-\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/OUTSIDE.md}{Proof and finite case reduction}.
 
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
 in the companion manuscript and milestones through Round 325.
 The small-dimensional values appear in
-\href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
-construction is in
-\href{https://arxiv.org/html/2607.15270v3}{Orland et al., arXiv:2607.15270v3}.}
+OEIS A099155~\cite{oeis}. Orland et al. give the published 191-edge
+construction~\cite{orland}.}
 
 \begin{thebibliography}{9}
-\bibitem{bound230archive}
-Snake-in-the-box project contributors. \emph{Completed upper bound 230:
-seven-centre proof, final theorem and certificate-interface audit}.
-Contributor audit revision \texttt{24bbb0494b485e6bad9fba8f98c25c6372838934},
-21 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/24bbb0494b485e6bad9fba8f98c25c6372838934/milestones/37-230-feasibility/audit230}.
-
-\bibitem{bound231archive}
-Snake-in-the-box project contributors. \emph{Completed upper bound 231:
-final assembly and standard-axiom audit}. Contributor revision
-\texttt{478869ee1ec6ff3a10ddb6ba7a2a1d89fbb82088}, 18 November 2026.
-A fresh independent whole-proof rebuild remains pending.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/478869ee1ec6ff3a10ddb6ba7a2a1d89fbb82088/milestones/36-lean435-port/audit231}.
-
-\bibitem{bound233archive}
-Snake-in-the-box project contributors. \emph{Completed share-weighted bound
-233: final assembly, standard-axiom audit and verification limitations}.
-Contributor revision \texttt{b0521e1d14fd52c62db4cdeccc356b70a623eb82};
-audit revision \texttt{b65d30ca15441420b8f4538f671e589c2502674f},
-14 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/b0521e1d14fd52c62db4cdeccc356b70a623eb82/milestones/33-233-lean}.
-
-
-\bibitem{research220}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Subset forest bounds,
-fractional feasibility and product consistency}. Research milestone 220,
-15 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/220-subset-forest}.
-
-\bibitem{research221}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Cycle parity, exact partner bounds
-and first-step restrictions}. Research milestone 221, 15 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/221-square-parity}.
-
-\bibitem{research222}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Complete prefix certificates
-and a one-crossing ceiling for the saved parent class}.
-Research milestone 222, 15 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/222-prefix-certificates}.
-
 \bibitem{barahona1986}
 F.~Barahona and A.~R.~Mahjoub. On the cut polytope.
 \emph{Mathematical Programming} \textbf{36} (1986), 157--173.
 \url{https://www.lamsade.dauphine.fr/~mahjoub/Papers/BM86.pdf}.
 
-\bibitem{research223}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Joint four-crossing construction
-and five-component joining}. Research milestone 223, 15 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/223-coupled-four-crossings}.
-
-\bibitem{research224}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Interaction between simultaneous
-replacements and two-region construction searches}.
-Research milestone 224, 15 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/224-cross-block-reconnections}.
-
-\bibitem{research225}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Simultaneous replacement criteria,
-containment transfer and crossing-parity search}. Research milestone 225,
-15 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/225-replacement-widths}.
-
-\bibitem{research226}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Residual capacity, boundary changes
-and shared eight-dimensional replacement paths}. Research milestone 226,
-15 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/226-connected-replacement-search}.
-
-\bibitem{research227}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Fixed upper portions and exact
-lower-dimensional replacement tasks}. Research milestone 227,
-15 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/227-shared-q8-construction}.
-
-\bibitem{research228}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Two lower-dimensional replacement
-paths and the width-45 construction cover}. Research milestone 228,
-15 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/228-wider-replacement-constructions}.
-
-\bibitem{research229}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Exact projection restrictions and
-variable-crossing replacement constructions}. Research milestone 229,
-15 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/229-two-layer-construction}.
-
-\bibitem{research230}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Face visits and completion of the
-two-block construction exclusion}. Research milestone 230,
-16 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/230-two-crossing-frontier}.
-
-\bibitem{research231}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Parity-class contraction and
-Hamiltonian construction searches}. Research milestone 231,
-16 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/231-endpoint-exchanges}.
-
-\bibitem{research232}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Minority-class contraction and
-the need to change both parity classes}. Research milestone 232,
-16 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/232-minority-contraction}.
-
-\bibitem{research233}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Parity lift and deletion obstruction}.
-Research milestone 233, 16 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/233-parity-lift-construction}.
-
-\bibitem{research234}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Replacing one member of a parity class}.
-Research milestone 234, 17 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/234-single-colour-exchange}.
-
-\bibitem{research235}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Joint construction and the
-two-replacement obstruction}. Research milestone 235, 17 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/235-joint-two-exchange}.
-
-\bibitem{research236}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Larger parity exchanges and
-neighbour-count reconstruction}. Research milestone 236, 18 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/236-parity-exchange-frontier}.
-
-\bibitem{research237}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Majority exchanges and reconstruction
-with missing neighbour counts}. Research milestone 237, 18 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/237-parity-reconstruction}.
-
-\bibitem{research238}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Recovery from three missing neighbour
-counts}. Research milestone 238, 18 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/238-three-count-recovery}.
-
-\bibitem{research239}
-I.~Hironaka, T.~Ma, and S.~Zhan. \emph{Four missing neighbour counts and a
-conditional eight-count theorem}. Research milestone 239, 18 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/239-four-count-recovery}.
-
-\bibitem{research240}
-I.~Hironaka, T.~Ma and S.~Zhan, \emph{Five-count recovery and structural
-limits of the antipodal matrix method}. Research milestone 240,
-18 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/240-five-count-recovery}.
-
-\bibitem{research241}
-I.~Hironaka, T.~Ma and S.~Zhan, \emph{The exact distance between
-neighbour-count profiles in the nine-cube}. Research milestone 241,
-19 November 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/241-exact-count-distance}.
-
-\bibitem{research242}
-I.~Hironaka, T.~Ma and S.~Zhan, \emph{Direct 192-edge construction
-from the closest eight-count changes}. Research milestone 242, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/242-seed-trade-construction}.
-
-\bibitem{coilopening243}
-I.~Hironaka, T.~Ma and S.~Zhan, \emph{Opening the 192-vertex coil
-in nine dimensions}. Research milestone 243, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/243-coil-opening}.
-
-\bibitem{parents244}
-I.~Hironaka, T.~Ma and S.~Zhan, \emph{Reconstructing a 192-edge path
-from published 190-edge paths}. Research milestone 244, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/244-190-path-construction}.
-
-\bibitem{free245}
-I.~Hironaka, T.~Ma and S.~Zhan, \emph{Reconstruction from 190-edge
-parents with both endpoints free}. Research milestone 245, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/245-free-endpoint-reconstruction}.
-
-\bibitem{q8parents246}
-I.~Hironaka, T.~Ma and S.~Zhan, \emph{Comparing eight-dimensional
-parents and their nine-dimensional joins}. Research milestone 246, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/246-eight-dimensional-parents}.
-
-\bibitem{middle247}
-I.~Hironaka, T.~Ma and S.~Zhan, \emph{Disjoint middle paths in a
-nine-dimensional crossing construction}. Research milestone 247, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/247-relative-middle-placements}.
-
-\bibitem{root248}
-I.~Hironaka, T.~Ma and S.~Zhan, \emph{Extremal partners of five intact
-96-edge arms}. Research milestone 248, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/248-rooted-arm-capacity}.
-
-\bibitem{long249}
-I.~Hironaka, T.~Ma and S.~Zhan, \emph{Long parents and movable crossings}.
-Research milestone 249, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/249-long-parent-joins}.
-
-\bibitem{corner250}
-I. Hironaka, T. Ma and S. Zhan.
-\emph{One-crossing joins retaining an 84-edge segment}.
-Research milestone 250, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/250-corner-partners}.
-
-\bibitem{segment251}
-I. Hironaka, T. Ma and S. Zhan.
-\emph{One-crossing joins retaining 72 reference edges}.
-Research milestone 251, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/251-eighty-edge-segments}.
-
-\bibitem{short252}
-I. Hironaka, T. Ma and S. Zhan.
-\emph{Two-ended growth from 68-edge reference segments}.
-Research milestone 252, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/252-shorter-reference-segments}.
-
-\bibitem{repeat253}
-I. Hironaka, T. Ma and S. Zhan.
-\emph{Repeated changes retaining 68 edges}.
-Research milestone 253, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/253-repeated-segment-growth}.
-
-\bibitem{distant254}
-I. Hironaka, T. Ma and S. Zhan.
-\emph{Changing a parity class of a distant 96-edge arm}.
-Research milestone 254, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/254-distant-arm-partners}.
-
-\bibitem{exchange255}
-I. Hironaka, T. Ma and S. Zhan.
-\emph{One-vertex exchanges in the smaller parity class of a 96-edge arm}.
-Research milestone 255, 2026.
-\url{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/255-parity-exchange-arms}.
-
+\bibitem{oeis} OEIS Foundation. \emph{A099155: Maximum length of a simple path with no chords in the $n$-dimensional hypercube}. \url{https://oeis.org/A099155}. Accessed 29 October 2026.
+\bibitem{orland} P.~Orland et al. \emph{New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction}. arXiv:2607.15270v3, 30 September 2026. \url{https://arxiv.org/html/2607.15270v3}.
 \end{thebibliography}
 \end{document}
