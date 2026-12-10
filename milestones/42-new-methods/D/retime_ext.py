@@ -10,13 +10,16 @@ TL = float(sys.argv[1]); NP = int(sys.argv[2]) if len(sys.argv) > 2 else os.cpu_
 ext = [list(map(int, l.split())) for l in open(os.path.join(HERE, "inputs_ext.txt")) if l.strip()]
 jobs = []
 for lf in sorted(glob.glob(os.path.join(HERE, "logs/nonbank_ext_*_of_40.txt"))):
+    if int(os.path.basename(lf).split("_")[2]) in (37, 38, 39): continue  # B handles shards 37-39
     for l in open(lf):
         if "TIMEOUT" not in l: continue
         tag = l.split()[0]; i, ax, t = map(int, tag.split(":"))
         jobs.append((f"ext/{tag}", ext[i], ax, t, TL))
+skipf = os.path.join(HERE, "m8_timeouts.txt")  # tags covered by S1 (M8 shards 16-23)
+skip = {"ext/" + l.strip() for l in open(skipf)} if os.path.exists(skipf) else set()
 res = os.path.join(HERE, f"logs/retime_ext_{int(TL)}.txt")
 done = {l.split()[0] for l in open(res)} if os.path.exists(res) else set()
-todo = [j for j in jobs if j[0] not in done]
+todo = [j for j in jobs if j[0] not in done and j[0] not in skip]
 print(len(jobs), "timeouts,", len(todo), "to do", flush=True)
 with Pool(NP) as p:
     for msg in p.imap_unordered(nb.job, todo):
