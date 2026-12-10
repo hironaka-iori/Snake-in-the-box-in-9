@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rerun listed ext instances (tags i:ax:t from TAGFILE) with a longer limit.
-usage: retime_tags.py TAGFILE TL [WORKERS=nproc]   -> logs/retime_tags_TL.txt (resumable)"""
+usage: retime_tags.py TAGFILE TL [WORKERS=nproc] [OUT]   -> OUT (default logs/retime_tags_TL.txt, resumable)"""
 import sys, os
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -12,7 +12,7 @@ jobs = []
 for tag in open(TAGFILE).read().split():
     i, ax, t = map(int, tag.split(":"))
     jobs.append((f"ext/{tag}", ext[i], ax, t, TL))
-res = os.path.join(HERE, f"logs/retime_tags_{int(TL)}.txt")
+res = sys.argv[4] if len(sys.argv) > 4 else os.path.join(HERE, f"logs/retime_tags_{int(TL)}.txt")
 done = {l.split()[0] for l in open(res)} if os.path.exists(res) else set()
 todo = [j for j in jobs if j[0] not in done]
 print(len(jobs), "timeouts,", len(todo), "to do", flush=True)
