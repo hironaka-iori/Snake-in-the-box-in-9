@@ -38,3 +38,39 @@ binary, which has a hard `-t` limit) inside a CEGAR loop that adds lazy cycle cu
 | Q9 half_sat at target 191 (should re-find bank 191s) | SAT 191, check OK | 8-10 s |
 | Q9 face_sat at target 191 | SAT 191 | 0.1-5 s |
 | Q9 exact shadow (r=0) at target 191 | SAT 191 | 0.4 s |
+
+## Real instances (target 192 edges)
+Every SAT model is checked with `src/check.py`. **No 192 was found. No instance returned SAT.**
+
+| family | instances | UNSAT | TIMEOUT | time per instance |
+|---|---|---|---|---|
+| full one-crossing Q9 (LA = 98, 97, 96; LB >= 191-LA) | 3 | 0 | 3 | 2700 s wall each, on a shared, overloaded CPU |
+| one-crossing, one half of a bank 191 fixed (`half_sat`) | 50 | 50 | 0 | <= 19 s |
+| one facet of a bank 191 fixed, other facet free (`face_sat`) | 2358 (2351 finished at report time) | 2346 | 5 at 300 s: 127:8:1 129:8:0 130:6:0 128:6:1 +1 | mostly 0-20 s |
+| shadow neighbourhood r=1 (`shadow_sat`) | 1179 | 1179 | 0 | <= 40 s |
+| shadow neighbourhood r=2, sample of entries 0-1 | 16 | 15 | 1 (0:8, 150 s) | 18-111 s |
+
+What follows from the UNSAT results:
+- No one-crossing 192 keeps either half of any of the 25 one-crossing bank 191s. All 25 split 96 + 94.
+- No 192 agrees with any of the 131 archived 191s on a whole facet, in any of the 9 axes and on
+  either side. The exceptions are the instances listed as TIMEOUT in `logs/face_192.txt`.
+- No 192 has a projection set (shadow, along any axis) within symmetric distance 1 of an archived
+  191's shadow. This holds for every lift order and every crossing pattern.
+
+## Hardness boundary (measured)
+- The facet-fixed family (256 vertices fixed) solves in seconds. Freeing an extra Q6 inside the
+  fixed facet (320 free), or fixing only a Q7 quarter (384 free), times out at 240 s even at
+  target 191, where a solution is known to exist.
+- Fixing the facet's chosen vertices only (as a subset, the rest free): timeout at 200 s.
+- Shadow radius r: r=0 takes about 1 s, r=1 about 10 s, r=2 about 20-110 s, and r=4 times out
+  at 150 s.
+- The full one-crossing question is out of reach for this encoding: even Q8 (Q7 halves, 98)
+  gave no answer in about 1 h.
+
+## Worth scaling to about 20 machines
+- Shadow radius 2 over all 1179 (snake, axis) pairs: about 1179 x 100 s, or about 33 CPU-hours.
+  Radius 3 on a sample to see whether it stays under about 10 min. Command:
+  `python3 shadow_sat.py 192 2 600 W NW`.
+- The TIMEOUT facet instances, rerun with a longer limit.
+- The full one-crossing question needs a stronger model (cube-and-conquer over A's first
+  approximately 10 steps, plus a better connectivity encoding) before it is worth a fleet.
