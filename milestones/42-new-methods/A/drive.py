@@ -28,7 +28,7 @@ for K, perm, mask, part, pats in cases(n):
     if o < 2: continue
     mlo = -(-(N + 2) // o)
     mhi = int((N + 1) / cmin)
-    for m in range(max(mlo, 2), mhi + 1):
+    for m in range(max(mlo, 2, int(os.environ.get('MMIN', 2))), mhi + 1):
         key = f"{n}:{N}:{','.join(map(str,perm))}:{mask}:{m}"
         if key in done: continue
         tasks.append((m, K, perm, mask, key))
