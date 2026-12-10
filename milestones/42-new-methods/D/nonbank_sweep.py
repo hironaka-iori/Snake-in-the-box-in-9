@@ -5,7 +5,8 @@ Deduplicated by canonical class (src/canon.py).  Instance = (class, axis, side):
 vertex set on facet x_axis = side is fixed exactly (chosen and unchosen), the other facet is
 free, and B's exact model (B/qsat.py: CaDiCaL with static 4/6-cycle cuts and lazy cycle
 cuts) decides whether a snake with >= 192 edges exists.
-usage: nonbank_sweep.py SHARD NSHARDS [WORKERS=4] [TL=600]
+usage: nonbank_sweep.py SHARD NSHARDS [WORKERS=4] [TL=600] [SET=v1|ext]
+SET ext: the 304 further classes in inputs_ext.txt (collect_ext.py), log nonbank_ext_*.
 Log: logs/nonbank_SHARD_of_NSHARDS.txt, one line per instance; resumable."""
 import sys, os, glob, time
 from multiprocessing import Pool
@@ -55,10 +56,14 @@ if __name__ == "__main__":
     W, NW = int(sys.argv[1]), int(sys.argv[2])
     nproc = int(sys.argv[3]) if len(sys.argv) > 3 else 4
     tl = float(sys.argv[4]) if len(sys.argv) > 4 else 600
-    srcs = sources()
+    SET = sys.argv[5] if len(sys.argv) > 5 else "v1"
+    if SET == "ext":
+        srcs = [list(map(int, l.split())) for l in open(os.path.join(HERE, "inputs_ext.txt")) if l.strip()]
+    else:
+        srcs = sources()
     jobs = [(f"{i}:{ax}:{t}", s, ax, t, tl) for i, s in enumerate(srcs) for ax in range(9) for t in (0, 1)]
     os.makedirs(os.path.join(HERE, "logs"), exist_ok=True)
-    res = os.path.join(HERE, f"logs/nonbank_{W}_of_{NW}.txt")
+    res = os.path.join(HERE, f"logs/nonbank_{W}_of_{NW}.txt" if SET == "v1" else f"logs/nonbank_ext_{W}_of_{NW}.txt")
     done = {l.split()[0] for l in open(res)} if os.path.exists(res) else set()
     mine = [j for n, j in enumerate(jobs) if n % NW == W and j[0] not in done]
     print(f"{len(srcs)} classes, {len(jobs)} instances, shard {W}/{NW}: {len(mine)} to do", flush=True)
