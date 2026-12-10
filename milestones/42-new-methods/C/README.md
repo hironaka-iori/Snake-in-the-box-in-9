@@ -70,3 +70,10 @@ The region bias adds about 5 more, at roughly 10 times the playout cost.
 - Together with B's 2350 UNSAT lines, every one of the 2358 facet-fixed instances is UNSAT.
   So no 192-edge snake agrees with any archived 191 on a whole facet, in any axis and on
   either side.
+
+## Follow-up: shadow radius 3 (B's `shadow_sat.py 192 3 1200 W 40`), shards 4-7 of 40
+- 120 instances: 114 UNSAT, 6 TIMEOUT at 1200 s, 0 SAT.
+  - Timeouts: 22:7, 58:5, 53:7, 80:7, 129:6, 124:8. Their shadows are 184-190.
+- Times: median 471 s, mean 529 s; the slowest UNSAT took 1191 s. Total 63,457 CPU-s.
+- Larger shadows take longer.
+- Log: `logs/shadow_192_3_shards4-7.txt` (a copy of B's log lines for these shards).
