@@ -52,5 +52,42 @@ Every archived 191 has an axis with k <= 4. Typical sizes of the two halves:
 So the k = 7-9 sides are linear forests of up to 100 vertices, more than the 99 vertices of
 a longest Q8 snake. The bank rarely uses k = 3, 5 or 6.
 
-## Results
-See the "Status" section, which is updated at the end of the session.
+## Status (10 Dec, about 2.5 h, 4 cores): no 192
+Best verified length is 191 (check.py). Every 191 the walk produced is an archived class
+(src/canon.py comparison). Full numbers are in `summary.txt`.
+
+### Sweep: can a 192 keep one facet half of an archived 191?
+Each row is a (snake, axis, side) instance that keeps the facet-0 half F0 of an archived
+191 and asks for |V1| = 193 - |V0| exactly.
+
+| k on that axis | UNSAT | TIMEOUT | median UNSAT time |
+|---|---|---|---|
+| 3 | 3 | 2 (400 s) | 264 s |
+| 5 | 45 | 1 | 120 s |
+| 6 | 29 (sweep still running) | 0 | 51 s |
+| 7 | 172 | 4 | 32 s |
+| 9 | 104 | 0 | 23 s |
+
+UNSAT is exact. No archived 191 extends to a 192 that keeps one whole facet half on these
+353 instances; the other facet is re-solved completely, with any number of crossings.
+- This neighbourhood frees about 92-100 vertices and changes the crossing pattern freely. It
+  is far larger than window repair or radius-3 projection edits.
+- Not covered: k = 2, 4 and 8, the remaining k = 3 and k = 6 instances, and the timeouts.
+  `sweep.py` resumes where it stopped.
+- The archived halves are rigid. In several instances, asking for another 191 with the
+  same half and at least 3 changed facet-1 vertices was UNSAT.
+
+### Walk
+Over 63 steps (TL 200 s each), the walk visited:
+- 6 archived 191 classes;
+- 8 new 190 classes.
+
+It ran 16 192 queries on halves of the new 190s: 15 were UNSAT and 1 timed out.
+
+### What to scale
+- Finish the sweep for k = 2, 4 and 8, which is about 570 instances at 20-300 s each.
+- Run the walk with many seeds.
+
+Both are embarrassingly parallel: one (idx, axis, side) per job, single-threaded CaDiCaL.
+Expected value: an exact certificate that all archived 191s are maximal under half
+replacement. A 192 would only come out of the sweep if one exists with an archived half.
