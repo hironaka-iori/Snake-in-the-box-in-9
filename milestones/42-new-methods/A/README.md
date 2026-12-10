@@ -38,3 +38,11 @@ So order >= 3 screw structure is absent from the bank, i.e. a genuinely differen
   187 edges, so nothing was written.
   The bottleneck is joining the K orbit-copies, which needs K-1 asymmetric connectors.
 - Q8 check: orbsnake with K = 4 gave 94 edges in 30 s (record 98).
+
+## Follow-up exact sweep (10 Dec 03:30-06:15 UTC), N = 192. Nothing was SAT.
+- The unresolved m <= 24 instances (55 in total: 26 still UNKNOWN at 300 s, 29 never rerun),
+  rerun at 1800 s: all 26 of the first group are UNSAT, and 9 more are UNSAT; 20 were not run before
+  the stop. So the m <= 24 sweep is 5566 UNSAT and 20 UNKNOWN (K = 9, m = 24) out of 5587.
+- m = 25..48, all classes of order >= 3, 600 s per instance, ordered by m: 249 of 20792 instances
+  done, all at m = 25: 135 trivially UNSAT, 80 UNSAT, 34 UNKNOWN. The rest was not run; at this pace
+  the full m <= 48 range needs a fleet (about 20 machines x 1 day).

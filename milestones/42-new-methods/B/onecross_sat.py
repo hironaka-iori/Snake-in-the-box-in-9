@@ -158,10 +158,13 @@ def order_path(S, start, d):
     return out
 
 
-def solve(n, LA, LBmin, tl, LBmax=None, fixA=None, assumptions_extra=None, log=print, **kw):
+def solve(n, LA, LBmin, tl, LBmax=None, fixA=None, assumptions_extra=None, log=print, cube=None, **kw):
     d = n - 1
     t0 = time.time()
     pool, cls, a, b = build(d, LA, LBmin, LBmax=LBmax, fixA=fixA, **kw)
+    for (X, u, val) in (cube or []):
+        v_ = (a if X == 'a' else b)[u]
+        cls.append([v_ if val else -v_])
     from satcall import sat_call
     log(f"n={n} LA={LA} LB>={LBmin} vars={pool.top} clauses={len(cls)} build {time.time()-t0:.1f}s")
     it = 0; ncuts = 0
