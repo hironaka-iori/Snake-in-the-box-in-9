@@ -1,0 +1,23 @@
+# Round 325. What can two optimal eight-dimensional parents contribute?
+
+Place a pair of induced paths in opposite coordinate facets. Allow deletion of any vertices, including several separated parts of either path. The search asks for the longest connected induced path in the resulting host graph. It includes all relative coordinate permutations and translations, all choices of endpoints and all possible numbers of crossings. The two facets can have different donors.
+
+## Exact comparison in one lower dimension
+
+**Two optimal seven-dimensional parents give exactly 90 edges in the eight-cube.** This uses Palani's classification of the optimal seven-cube paths. Its twelve directed classes make six shapes up to isometry and reversal. All 21 unordered shape pairs and all 645,120 relative isometries per pair were included. The 13,547,520 placements exclude 91 or more edges. Two copies of Palani's row 7 reach 90, with four facet crossings. The ordered path was checked for all adjacencies and independently reconstructed from its endpoints and crossing sites. The eight-cube optimum is 98. [90-edge witness and complete ledger](seven-results.json) · [Independent placement counts and witness audit](audit/seven-boundary.json)
+
+Seventeen recorded eight-dimensional 97-edge snakes instead use a 50-edge optimal parent and a 46-edge partner, joined by one crossing. They exceed the maximum for two optimal parents by seven. Complete two-ended extensions of those 46-edge partners terminate at 46 in four cases and at 47 in the other thirteen. Thus none is an interval of a 48-edge seven-cube snake. [Parent and partner verification](audit/shorter-partner-evidence.json)
+
+## Pairing Carlson with the five successful 96-edge donors
+
+Each of donors 30, 49, 59, 69 and 73 makes a 191-edge snake with a suitable 94-edge partner. Paired with the optimal 98-edge Carlson path, their least possible projected overlaps over all isometries are respectively **9, 11, 11, 10 and 10**. A deletion-only construction with $d$ omitted sites has $195-d$ edges, and projected overlap is at most $2d+1$. Thus the mixed construction has at most 191 edges for donor 30 and at most 190 for each of the other four. For those four, choosing the longer published eight-cube partner provably lowers the best possible join. [Complete overlap histograms](wide-results.json)
+
+## Reconstruction and upper bounds for two Carlson parents
+
+For fixed endpoints and crossing projections, the horizontal edges along each donor are forced by the parity of marks in its prefixes. This also works in arbitrary host forests, by cutting one tree edge at a time. The incidence recurrence and the uniqueness implication along both parent lists were checked in Lean. The geometric reduction has a written proof. [Theorem and proof](PARITY.md) · [Lean declarations](PortParity.lean) · [Compilation and axioms](lean.json)
+
+With arbitrary deletions, two copies of Carlson's path have a verified maximum between **159 and 174**. The full placement census excludes 175 and above. The 174-edge exclusion remains incomplete. The two copies of Carlson's 98-edge eight-cube path have 10,321,920 relative placements. The three placements with minimum projected overlap six have deletion-only maxima 152, 159 and 159. The ten placements of overlap at most eight have common maximum 159. Direct extension from every starting vertex and independent reconstruction from endpoints and crossing sets agree at all ten placements. [Complete orbit search at the reported thresholds](self-results.json) · [Ten sparse placements](rare-results.json) · [Independent checks](audit/README.md)
+
+For a 192-edge target, permitting additional sites outside the two parents changes the conclusion. Deleting up to four outside sites from that snake would leave at least 189 sites of the parent union in at most five path components. All 2,651 placements that pass the overlap filter rule this out. Thus **every snake of 192 edges or more uses at least five vertices outside every such pair of placed Carlson paths**. With five outside sites the necessary forest condition survives at only four relative placements; with six it survives at eight. These counts classify a necessary condition. Connecting the components by actual outside vertices is a separate requirement. [Proof and algorithms](OUTSIDE.md) · [Independent four-outside exclusions](audit/four-outside-evidence.json) · [Five- and six-site candidate placements](outside-native.json)
+
+The complete source paths, coverage criterion, local branching rule and scope of each threshold are given in the [enumeration notes](enumeration.md). A 191-edge control reproduces a known valid join under the same search procedure. [Control and verified path](control-results.json)
