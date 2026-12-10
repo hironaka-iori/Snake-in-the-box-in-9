@@ -1,0 +1,19 @@
+# Joining the components through outside vertices
+
+Let $H$ be the union of two placed Carlson paths in opposite facets. Fix a proposed set $F$ of retained vertices of $H$, inducing $k$ path components. An outside site can occur in a completion only if it has at most two neighbours in $F$ and none of them is already internal to one of these paths. In particular, if the graph on $F$ and all individually eligible outside vertices leaves two required components disconnected, no completion containing exactly $F$ inside $H$ is possible at any outside budget.
+
+Any completion orders and orients all $k$ required components. It uses at least one outside vertex in each of its $k-1$ joining segments. With at most $A$ outside vertices, a single join can therefore use at most $A-k+2$. The [exact joiner](repair.py) enumerates all individually induced outside segments between specified component tips, the nonconflicting orders of the components, and both terminal tails. Distinct outside segments cannot share a vertex or have an edge between them. Recorded constructions undergo a separate all-pairs Hamming-distance check.
+
+## Complete enumeration at a fixed placement
+
+At a target of 192 edges the donor forest must retain at least $193-A$ sites. Consequently at most $5+A$ of the 198 donor sites can be deleted. The [enumerator](Complete.cpp) branches on a deleted vertex from the closed neighbourhood of each surviving degree-three donor vertex. Earlier sibling choices are required to remain in later branches. Once all degrees are at most two, each remaining component is a path or a cycle.
+
+For each cycle at least one of its vertices must be removed. If more than $A+1$ components remain, at least one existing component must disappear completely. Both choices are enumerated subject to the deletion budget. After reaching a legal forest, further deletions within the budget are still considered. When all $A+1$ component slots are occupied and every component is larger than the remaining deletion budget, each component must retain one nonempty interval. Any further deletion then removes at least one of its present tips. In every other case all eligible donor vertices are considered. These rules cover every forest of the required size. A branch that drops whole components in different orders can visit a forest more than once.
+
+For each feasible donor forest the endpoint calculation forms an overestimate of the graph of joins between components. It allows any walk of at most $A-k+2$ individually eligible outside vertices. A disconnected graph excludes that forest. Every surviving candidate goes to the exact joiner. Since any longer path contains a 192-edge subpath with at most the same number of outside sites, a complete exclusion at 192 applies to all longer lengths.
+
+## Independent checks
+
+The [archived positive control](control.json) removes site 314 at index 35 in the 159-edge Carlson-pair path and replaces it by outside site 426. The joiner recovers a 159-edge snake and checks all 12,720 vertex pairs. For this fixed forest the maximum under a seven-outside-site budget is 159.
+
+The [first representatives](representatives.json) at $A=5$ and $A=6$ have six and seven components respectively. The 190-site representative at $A=5$ permits just six outside sites, each with zero neighbours in the required forest. The 187-site representative at $A=6$ permits ten outside sites, of which only two touch the forest. After admitting every individually eligible outside site the original components still lie in different connected components. The [independent binary-omission ledger](../audit/five-carriers.json.gz) supplies 144 exact-quota forests for placement $(16328,130)$ at $A=5$. All 144 retain 188 donor sites and all six components of each remain mutually disconnected after admitting every eligible outside site. [Independent replay](carrier-replay.json)

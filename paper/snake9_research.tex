@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 322, 5 December 2026}
+\date{Research state after Round 325, 10 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -252,6 +252,14 @@ census, local count and share certificates, and a finite potential summed
 along every actual snake. Section~\ref{sec:bound231} records the 230 theorem and the earlier bound of 231. Section~\ref{sec:bound233} preserves the earlier completed
 233 chain, and Section~\ref{sec:upper-proof} preserves the 235 argument
 and its empty-square refinement with their original constants.
+The contributor's branch on 10 December 2026 continued to state the
+unconditional upper bound 230. Its Lean 4.35 audit checked 43,846
+certificate interfaces and 728 specification modules. The branch
+also states 229 under a stronger share-table assumption. The
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/b24d6f7f3efb99d50b5463f6af6542f3e76119ef/milestones/37-230-feasibility/audit230/final-audit.txt}{pinned audit}
+records the verification scope.
+
+
 
 \paragraph{Reading order and status.}
 The strongest conclusions can be read before the chronological development:
@@ -17270,6 +17278,247 @@ disjoint from the five that attain 191 as intact nine-cube arms.
 Each of those five belongs to a component of maximum length 96
 in this eight-cube comparison.
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/322-shortening-the-retained-arm/fold}{Folded projections, recolouring decisions and vertex sequences}.
+
+\subsection{Nonterminal returns through a 91-edge donor interval}
+\label{sec:donor91return}
+Fix one of the five 96-edge eight-cube donors numbered
+30, 49, 59, 69 and 73, and mark 91 consecutive edges in its original
+coordinate facet. Orient the nine-dimensional path so that a nonterminal
+return, if present, follows the marked run. Between that run and the
+next native component the snake follows an induced opposite-facet
+path of length $m\leq98$. A native component entered and left by
+crossings has at least two horizontal edges. A return through an isolated
+vertex repeats the crossing edge, while one horizontal edge completes
+a square with the two crossing edges.
+
+\begin{proposition}
+For donors 30, 49 and 59, the 91-edge intervals starting at edge offsets
+2 and 3, counted from zero in the recorded orientations, forbid such a
+nonterminal return at every length.
+\end{proposition}
+\begin{proof}
+For each interval first include all its vertices. An additional native
+site may not touch its interior or simultaneously meet both ends.
+Enumerate subsets of the remaining available sites, retain induced
+linear forests and identify the component carrying the marked run.
+For these six intervals no other component can be entered and left
+by distinct crossings. The unrestricted native-occupancy enumeration
+for all thirty intervals is recorded with the
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/323-return-at-91/audit}{independent geometric audit}.
+\end{proof}
+
+At target 192 and above, earlier interval exclusions further reduce
+the thirty labelled intervals to 80 distinct native occupancies and
+238 choices of crossing sites. Eight intervals need no additional
+decision. Every surviving main run has $e=91$ or $92$ edges, and
+exactly one other nonsingleton run can carry the return. It has
+$r=2$ or $3$ edges. Keep the main run, the intervening opposite-facet
+connector, the returned run and its first departure edge. This subpath
+has $e+r+3+m\leq196$ edges. If its length is at most 192, it can be
+extended inside a longer candidate to exactly 192 while retaining the
+marked interval and return. Otherwise it suffices to check a two-run
+native occupancy at length 193 through 196. Endpoint and connector
+parity leave respectively 63, 81, 26 and seven combinations of
+occupancy, length and colour in these four cases.
+The reduction concerns the five specified donors under arbitrary cube
+isometry. The opposite-facet path is unrestricted.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/323-return-at-91}{Native geometries and length decisions}.
+
+The shortest containing paths give a separate sharp comparison. For
+interval lengths $89,90,91,92,93,94,95,96$, the numbers of labelled
+intervals permitting a nonterminal return are respectively
+$40/40$, $32/35$, $24/30$, $12/25$, $2/20$, $0/15$, $0/10$ and
+$0/5$. If the retained length is $e$, the bridge has length at least
+two because the two native runs are mutually nonadjacent. The returned
+run also has at least two edges, giving a lower bound of $e+7$.
+Explicit paths attain it for 108 of the 110 feasible intervals. The
+two exceptions are the 92-edge intervals at offset 3 of donors 69
+and 73. They first admit a return at 100 edges. For fixed runs and
+orientations a shortest permissible opposite-facet connector is a
+shortest path in a subgraph of the eight-cube. Remove the mirrors of
+incompatible native vertices, the final departure site and all its
+opposite-facet neighbours before finding that connector.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/323-return-at-91/audit/return-existence.json}{Complete interval table and shortest paths}.
+
+Two separate nonterminal native runs require two mutually nonadjacent
+induced three-vertex subpaths, each disjoint from the marked run and
+its neighbours. The 35 marked windows of length 90 admit no such pair.
+Every longer donor window contains a 90-edge window, so the same
+obstruction holds there. At length 89 precisely nine of the forty
+windows permit two such returns. Five-crossing paths establish all nine
+positive cases.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/323-return-at-91/audit/longer-returns.json}{Double-return obstructions and constructions}.
+
+The first 92 edges of donor 59 occur in an explicit 184-edge
+three-crossing snake. Its consecutive horizontal run lengths are
+$92,19,3,67$. Another example with its first 91 edges has run lengths
+$91,20,3,65$ and total length 182. With the last 91 edges the
+corresponding verified length is 179. In this last placement, if the
+main run is exactly the marked interval, any of the five 94-edge
+opposite partners of the intact donor can contribute at most 35
+consecutive edges in its original alignment. The bound holds while
+all other opposite-facet sites are free. Both endpoint colours at
+length 192 and the eight longer minimal cases exclude every
+length at least 192 for the last 91-edge interval with a nonterminal
+return.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/323-return-at-91/construct}{Constructions and partner-interval bounds}.
+
+\subsection{Rebuilding the opposite facet and splicing two placed paths}
+\label{sec:portsplice325}
+
+For the last 91 edges of donor 59, permitting both tips of the main run
+to cross improves the verified returning construction from 179 to 182.
+Its five consecutive horizontal runs have lengths $2,2,50,91,33$, and
+the other four edges are crossings. In the recorded orientation the
+labelled donor interval begins at offset 57 in the nine-cube sequence.
+Allowing all opposite-facet sites and checking the four native
+occupancies excludes lengths 191 and 190. Together with the preceding
+all-length exclusion this confines the maximum for the final 91-edge
+interval and a nonterminal return to $[182,189]$.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/324-maximising-a-returning-arm/coverage.json}{Complete coverage at 190 and 191}.
+The 182-edge example with the first 91 edges of that donor has only
+three crossings in its specified coordinate. Comparing full transition
+words up to reversal and coordinate permutation distinguishes the two
+shapes.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/324-maximising-a-returning-arm/audit/final-91-witness.json}{Labelled vertices and inverse placement}.
+
+A more restricted construction puts the main and returned runs in one
+facet and uses two portions of a placed eight-cube donor in the other.
+Delete a nonempty internal interval of the opposite donor. One surviving
+portion joins the main run to the return, and the other leaves the
+return and ends the snake. Exactly three crossings must coincide with
+the prescribed native tips. Any other common projection is a chord.
+For the thirty labelled 91-edge windows, including their native
+extensions, and the 98-edge Carlson path as the opposite donor, this
+family has exact maximum 115. Also allowing the terminal fragment
+to stop early increases the exact maximum to 123. The two computations
+enumerate opposite-fragment positions and endpoint-anchored cube
+isometries independently.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/324-maximising-a-returning-arm/grafts}{Exact maxima, fragment placements and witnesses}.
+
+Over the larger catalogue of 460 opposite donors with lengths 96
+through 98, the two maxima are 125 and 129. The full endpoint scan
+covered 27,301,478,400 assignments of a labelled endpoint and isometry.
+The 125-edge example has successive horizontal run lengths
+$92,14,2,14$ and the 129-edge example has $91,26,3,6$.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/324-maximising-a-returning-arm/grafts/witness-replay.json}{Independent replay of both constructions}.
+
+For $k\geq1$ nonterminal native components in addition to a marked
+$e$-edge interval, a containing snake has at least $e+6k+1$ edges.
+Each of the $k$ runs contributes at least two horizontal and two
+crossing edges. The marked run uses at least one crossing and there
+are at least $k$ opposite-facet connectors of at least two edges each.
+For two returns and $e=89$, seven of the nine feasible windows attain
+the lower bound 102. The two final windows of donors 69 and 73 first
+attain two returns at 103. The constructions and the negative checks
+at 102 are specific to these labelled windows.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/324-maximising-a-returning-arm/shortest-double.json}{Shortest double-return paths}.
+
+\begin{theorem}[Reconstruction from crossing sites and endpoints]
+Fix two placed induced paths in opposite coordinate facets. Suppose a
+positive-length snake uses only their vertices, after arbitrary
+deletions. Its two global endpoints and its set of crossing sites
+determine every horizontal edge and hence the entire snake up to
+reversal. The same conclusion holds when the available induced graph
+in each facet is a forest.
+\end{theorem}
+\begin{proof}
+In each facet mark its global endpoints and the projections of its
+crossings, counting a site twice if it has both roles. Cut a parent at
+one of its edges, and consider the vertices on one side of the cut.
+The sum of their selected degrees modulo two is the number of global
+endpoints there modulo two. Internal horizontal edges contribute twice.
+Every crossing contributes once on this side exactly when its projection
+belongs to it. There is only one horizontal edge across the cut.
+Consequently that edge is selected exactly when the side contains an
+odd number of marks. Each whole tree must contain an even number of
+marks. The same count for every tree edge determines the entire edge
+set. The recovered graph must be a connected path and contain every
+ambient edge between its incident vertices. If both conditions hold,
+and the endpoints and crossing sites agree, it is the required snake.
+\end{proof}
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/PARITY.md}{Prefix reconstruction and deletion-block counting}.
+
+The Boolean reconstruction along a single ordered parent and the
+uniqueness implication for two parents were checked in Lean 4.19.
+The geometric incidence argument above is a written proof.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/lean.json}{Lean compilation and axiom report}.
+
+\begin{theorem}[Deleting from two optimal seven-cube parents]
+Among eight-dimensional snakes obtained solely by deleting vertices
+from two independently placed optimal seven-cube snakes in opposite
+facets, the maximum length is 90 edges, subject to the completeness of
+Palani's published classification of the optimal seven-cube parents.
+\end{theorem}
+\begin{proof}
+Palani's twelve directed classes give six up to reversal and cube
+isometry. Thus there are 21 unordered parent pairs and $7!2^7=645120$
+relative isometries per pair. Their full induced union has only
+horizontal edges between successive vertices of a donor, and crossing
+edges between identical projections. In any induced subpath a vertex
+of degree three in this union must lose itself or a neighbour.
+Recursing on these four choices is exhaustive. When every degree is at
+most two, the longest induced path is the largest of the path component
+sizes and the cycle component sizes minus one, counted in vertices.
+The native enumeration excludes every length of at least 91. Two
+copies of Palani's row 7 give an explicit path with 90 edges and four
+crossings. The exact maximum over these two-parent constructions is
+therefore eight edges below the unrestricted eight-cube optimum.
+\end{proof}
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/seven-results.json}{Placements, exclusions and 90-edge witness}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/270-optimal-seven-dimensional-arms/palani-q7.json}{Published seven-cube parent data and reversal classes}.
+
+In dimension eight, among the placements achieving each of the
+21 parent pairs' least possible overlap, the exact maximum is only
+82, attained among 82 such placements. The 90-edge example above
+uses six common projections. Minimising overlap thus reduces the
+attainable maximum in this lower-dimensional comparison.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/audit/seven-minimum-overlap.json}{Minimum-overlap placements and exact values}.
+
+Seventeen recorded 97-edge snakes in the eight-cube use one optimal
+50-edge parent and a 46-edge partner joined by one crossing. These
+constructions exceed the two-optimal-parent maximum by seven.
+Extending the shorter partner at either or both ends gives a greatest
+containing length of 46 in four cases and 47 in the other thirteen.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/audit/shorter-partner-evidence.json}{Partner extensions and the seventeen 97-edge paths}.
+
+Each of the five successful 96-edge eight-cube donors attains 191
+with a suitably placed 94-edge partner. Paired with Carlson's 98-edge
+path, the least possible projected overlaps for donors 30, 49, 59, 69
+and 73 are $9,11,11,10,10$, respectively. A deletion-only path with
+$d$ omitted sites has $195-d$ edges, and the original overlap is at
+most $2d+1$. The ceiling is therefore 191 for donor 30 and 190 for
+each of the other four. For those four the longer Carlson partner
+cannot attain the length already realised with a shorter partner.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/wide-results.json}{All-isometry overlap histograms}.
+
+For the nine-cube, when each parent is a placed copy of Carlson's
+98-edge path, an explicit path of 159 edges is available. No relative
+placement gives 175 or more edges using deletions alone. The latter
+decision covers all $8!2^8=10321920$ placements. Of these, 9,572,595
+pass the overlap filter at this threshold. Among the three placements
+with the minimum projected overlap of six, the exact individual
+maxima are 152, 159 and 159. The overlap size alone therefore does
+not determine the longest splice.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/self-results.json}{All-placement decisions}.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/audit/sparse-parity-maxima.json}{Independent sparse-placement maxima}.
+
+In the nine-cube a different question allows a snake to add vertices
+outside the two placed copies of Carlson's 98-edge path. If a
+192-edge snake uses at most $A$ outside vertices, at least $193-A$
+of its vertices remain inside the union. They induce at most $A+1$
+disjoint paths, and at most $5+A$ donor vertices are omitted.
+The two placed donors must originally intersect in projection in at most
+$2(5+A)+1$ sites. To see this, each omitted vertex removes at most one
+original crossing, and the surviving horizontal pieces contract to a
+forest on at most $5+A+2$ vertices. All 2,651 placements passing this
+filter at $A=4$ exclude a forest of the required size. A second
+calculation gives ten disjoint degree-three obstructions at 2,613
+placements and checks the remaining 38 using fixed crossing sets.
+Consequently every snake of at least 192 edges needs at least five
+sites outside every such union. The claim for longer lengths follows
+by taking a 192-edge prefix.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/325-splicing-two-eight-dimensional-snakes/audit}{Independent finite checks}.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

@@ -2,7 +2,6 @@
 import gzip
 from itertools import combinations_with_replacement,permutations
 import json
-from math import factorial
 import numpy as np
 from prefix_audit import HERE, M, induced, read, reconstruct
 from endpoint_parity import longest

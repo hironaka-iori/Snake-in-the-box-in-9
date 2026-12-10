@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 322, 5 December 2026}
+\date{Research state after Round 325, 10 December 2026}
 \begin{document}
 \maketitle
 
@@ -31,6 +31,14 @@ completed proof applies to every snake in nine dimensions. Its final
 assembly at revision \texttt{24bbb049} supplies the required local
 exclusions and share bounds. The saved audit passed. A fresh independent
 rebuild of the full proof remains pending~\cite{bound230archive}.
+
+
+The contributor's branch on 10 December 2026 continued to state the
+unconditional upper bound 230. Its Lean 4.35 audit checked 43,846
+certificate interfaces and 728 specification modules. The branch
+also states 229 under a stronger share-table assumption. The
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/b24d6f7f3efb99d50b5463f6af6542f3e76119ef/milestones/37-230-feasibility/audit230/final-audit.txt}{pinned audit}
+records the verification scope.
 
 The known values $1,2,4,7,13,26,50,98$ do not determine the next term.
 Numerical continuations suggest 194, 195 or 196, without proving a recurrence.
@@ -3479,9 +3487,91 @@ The universal seven-erasure proof still awaits Lean verification.
 The written-source review of both manuscripts includes
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/322-shortening-the-retained-arm/review}{line coverage and links to the finite decisions}.
 
+\subsection*{Which 91-edge arms can make a return?}
+Select 91 consecutive edges of one of the five 96-edge arms that attain
+191 in nine dimensions. A path making a nonterminal return must leave the
+arm's facet, visit it again, then leave it once more. For donors 30, 49
+and 59, the intervals beginning at offsets 2 and 3 rule this out at
+every length. In those six cases every placement of the extra native
+sites was checked. None supplies a separate run with two usable
+crossings.
+
+At 192 edges or more, earlier exclusions leave 80 arrangements of sites
+in the original facet. Each has exactly one short run that can carry
+the return, with two or three edges. The intervening path in the other
+eight-dimensional facet has at most 98 edges. This makes it possible
+to check all longer lengths by considering 192 edges and a finite list
+of exceptional segments of lengths 193 to 196.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/323-return-at-91}{Geometry, complete case list and decided cases}.
+
+Of the thirty 91-edge intervals, exactly 24 permit a return, and each
+first does so in a snake of 98 edges. Two separate nonterminal returns
+require the retained arm to be shorter still. None of the 35 intervals
+of length 90 permits them, whereas nine intervals of length 89 have
+explicit examples. The constructive search also gives a 184-edge path
+whose successive runs have lengths $92,19,3,67$. The other three
+edges cross between facets. All 17,020 pairs of vertices satisfy
+the induced-path condition.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/323-return-at-91/construct/construction-59-0-92-323.json}{The ordered 184-edge construction}.
+
+The last 91 edges of donor 59 also occur in a 182-edge path with
+four crossings. Checking the four possible arrangements in the original facet confines
+the maximum with this interval and a return to between 182 and 189
+edges.
+The five runs have lengths $2,2,50,91,33$. If instead
+the opposite facet must consist of the two pieces left by removing
+one interval from Carlson's 98-edge eight-cube path, the best possible
+length over all thirty 91-edge windows is 115. Allowing the final
+piece to stop early raises this to 123.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/324-maximising-a-returning-arm}{Verified 182-edge path and complete two-fragment calculations}.
+
+Taking the best of 460 different eight-cube donors still gives only
+125 edges with both fragments complete and 129 if the last fragment
+can stop early. Each number is attained. In the 182-edge construction
+the two opposite pieces can change independently.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/tree/main/milestones/324-maximising-a-returning-arm/grafts}{Catalogue and attaining paths}.
+
+For two placed donor paths, knowing the crossing sites and the two
+endpoints determines every surviving edge, even if several separated
+intervals are removed. Read each donor from one end, counting one
+mark for a crossing and one for a global endpoint. Keep the next
+horizontal edge precisely when the running count is odd. Finally check
+that the selected edges form an induced path. This permits an
+independent reconstruction of proposed splices.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/PARITY.md}{Proof for paths and forests}.
+
+The same construction can be settled exactly one dimension lower.
+Place any two optimal 50-edge seven-dimensional snakes in opposite
+facets of the eight-cube and delete any vertices. The longest snake
+obtainable has 90 edges. One example uses four crossings. This covers
+all 21 pairs from Palani's six shapes, up to reversal. The optimum in
+the whole eight-cube is 98.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/seven-results.json}{The 90-edge example and complete enumeration}.
+
+Four of the five successful 96-edge donors give a sharper comparison.
+Each reaches 191 with a suitable 94-edge partner, yet none can exceed
+190 when paired with Carlson's 98-edge path, even if arbitrary vertices
+are removed from both paths. The fifth donor has ceiling 191 with
+Carlson. The reason is the minimum projected overlap across all relative
+placements.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/wide-results.json}{Five pair-specific intersection bounds}.
+
+Two copies of Carlson's 98-edge eight-cube snake give a nine-cube
+construction of 159 edges after deletions. Across every relative
+placement, the same construction allows at most 174 edges.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/self-results.json}{Full placement decisions}.
+
+In nine dimensions, every 192-edge snake must use at least five
+vertices outside any two copies of Carlson's 98-edge snake placed in
+opposite facets. Deleting four outside vertices from a hypothetical
+snake would leave at least 189 vertices in at most five pieces. Every
+relative placement of the two parent paths fails this requirement.
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/main/milestones/325-splicing-two-eight-dimensional-snakes/OUTSIDE.md}{Proof and finite case reduction}.
+
+
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through Round 322.
+in the companion manuscript and milestones through Round 325.
 The small-dimensional values appear in
 \href{https://oeis.org/A099155}{OEIS A099155}; the published 191-edge
 construction is in

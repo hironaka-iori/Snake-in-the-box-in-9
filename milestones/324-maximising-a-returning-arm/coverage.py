@@ -1,6 +1,5 @@
 """Combine exact lengths, crossing choices and the inherited 191 upper bound."""
 from pathlib import Path
-from itertools import groupby
 import json
 
 here=Path(__file__).resolve().parent

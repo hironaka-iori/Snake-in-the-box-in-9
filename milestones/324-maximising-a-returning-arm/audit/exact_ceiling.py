@@ -16,7 +16,6 @@ def main():
     outcomes=read(HERE.parent/'exact-lengths.json')
     cumulative=read(HERE.parents[1]/'323-return-at-91/audit/coverage.json')
     assert '59-5-91' in cumulative['closed_windows']
-    reports={}
     derivations={}
     for h,mask in sets.items():
         run=mask['run']

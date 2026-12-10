@@ -4,6 +4,9 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| How much can a pair of optimal lower-dimensional snakes contribute? | [325. Whole-parent deletions, outside sites and the exact seven-to-eight-dimensional comparison](325-splicing-two-eight-dimensional-snakes/README.md) |
+| How long can the last 91 edges of donor 59 survive in a returning snake? | [324. A 182-edge path, an upper bound of 189 and two-fragment limits](324-maximising-a-returning-arm/README.md) |
+| When do two returns become possible? | [323. Sharp 89/90 threshold and a 184-edge single-return construction](323-return-at-91/README.md) |
 | What survives when one or two edges are removed from a successful 96-edge arm, and which 191-edge snakes contain it intact? | [322. Exact containment maxima and all 25 intact-arm optimisers](322-shortening-the-retained-arm/README.md) |
 | Can a 192-edge snake contain the whole optimal Carlson snake? | [321. Explicit lower bound and unrestricted containment exclusion](321-rejoining-a-severed-arm/README.md) |
 | How far must an endpoint-and-pivot construction descend, and which 96-edge snakes reach the eight-dimensional optimum? | [320. Complete reachable sets and transfers](320-arm-escape-depth/README.md) |

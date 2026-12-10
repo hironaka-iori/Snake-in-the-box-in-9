@@ -2,7 +2,6 @@
 from collections import Counter
 from functools import cache
 import gzip
-from hashlib import sha256
 from itertools import combinations
 import json
 from math import comb, factorial
@@ -124,11 +123,12 @@ def ledger_evidence(ledger):
         assert 0<=prefix<=cap and sum(hist.values())==prefix*cube
         # Each full translation group sends each site in B to each site in A once.
         assert sum(i*v for i,v in hist.items())==prefix*len(a)*len(b)
-        ceiling=min(8 if key.endswith('|100') and r['a']==r['b']=='donor-20' else 256,
+        floor=r.get('minimum_full_overlap',1)
+        ceiling=min(r.get('maximum_full_overlap',8 if key.endswith('|100') and r['a']==r['b']=='donor-20' else 256),
                     2*(len(a)+len(b)-1-r['target'])+1)
-        assert r['candidate_frames']==sum(v for i,v in hist.items() if 1<=i<=ceiling)
+        assert r['candidate_frames']==sum(v for i,v in hist.items() if floor<=i<=ceiling)
         ev=dict(permutations=prefix,placements=prefix*cube,total_permutations=cap,
-                tested_overlap_ceiling=ceiling,frames=r['candidate_frames'],positive=r['successful_frames'],
+                tested_overlap_floor=floor,tested_overlap_ceiling=ceiling,frames=r['candidate_frames'],positive=r['successful_frames'],
                 fully_enumerated=prefix==cap)
         assert 0<=r['successful_frames']<=r['candidate_frames']
         if prefix==cap:

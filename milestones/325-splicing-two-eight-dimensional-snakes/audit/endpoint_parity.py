@@ -3,7 +3,6 @@ from collections import Counter
 import gzip
 from itertools import combinations
 import json
-from pathlib import Path
 from time import perf_counter
 from prefix_audit import HERE, induced, read, relative_permutation
 

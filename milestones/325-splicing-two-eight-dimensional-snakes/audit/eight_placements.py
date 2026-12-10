@@ -1,9 +1,7 @@
 """Independently reproduce every Carlson-pair permutation's candidate counts."""
-from collections import Counter
 import gzip
 from itertools import islice,permutations
 import json
-from math import factorial
 import numpy as np
 from prefix_audit import HERE, read
 
