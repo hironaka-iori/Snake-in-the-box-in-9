@@ -58,3 +58,16 @@ Vertex-set SAT with degree constraints, lazy cycle cuts and a cap on light-axis 
 Q7 snake (50 edges) in 40 s. In Q9, two runs: 193 vertices with <= 12 crossings on 3 light axes, and with <= 24 on 4. Both ran
 niced for about 2 h, and the first SAT call never returned before `timeout` killed them, so no output. The Q9 vertex-set model is too weak
 as it stands.
+
+## Exact per-light-word SAT (wordsat.py, word_shard.sh, mkwords.py): NOT ready for the fleet
+- `wordsat.py WORD V` fixes the light axes (0-3) and the word's light multigraph c. It requires exact
+  per-Q4-edge crossing counts and exact per-fibre component counts, has an end at vertex 0, and removes cycles lazily.
+  SAT: a snake with that light structure. UNSAT: none exists for c.
+- `mkwords.py` writes words.txt: the 45 distinct bank multigraphs (from 52 bank words), then 6,496 radius-1
+  edit neighbours. That is 6,541 classes up to the B4 action and reversal. The full word space (Q4 walks of 19-24 steps) is NOT
+  enumerable; this is a restricted family.
+- Timing (10 Dec, 04:01-04:23, 1 core each): bank word 0 at V=192 (191 edges), the soundness case that
+  must be SAT; bank word 1 at V=192; bank word 0 at V=193. **All three were killed at 1300 s without an answer.**
+  Even the known-SAT case does not solve, so the model is too weak as it stands. Don't shard it before it can at least re-find
+  a bank 191 quickly. Possible fixes (untested): seed phases from the bank snake, add symmetry breaking on the heavy Q5,
+  or use a segment-based model (precomputed Q5 snakes per fibre) instead of the vertex set.

@@ -61,3 +61,12 @@ The region bias adds about 5 more, at roughly 10 times the playout cost.
 - Not recommended for a 20-machine scale-up in this form.
 - If pursued, the most plausible upgrade is seeding the NRPA policy, or the NMCS prefix, from
   structured partial snakes, but that is no longer a fresh start.
+
+## Follow-up: open facet-fixed 192 instances from B, rerun at 3600 s (`face_long.py`)
+- B's model (`../B/qsat.py` solve, CaDiCaL), target 192 edges, 3600 s limit, 4 in parallel.
+- At rerun time B's `logs/face_192.txt` had 2356 of 2358 lines: 6 TIMEOUT (at 300 s) and 2 never run.
+- All 8 open instances are **UNSAT**, in 211-1843 s each (`logs/face_192_long.txt`):
+  127:8:1, 129:8:0, 130:6:0, 128:6:1, 130:8:0, 129:8:1, 130:6:1, 130:8:1.
+- Together with B's 2350 UNSAT lines, every one of the 2358 facet-fixed instances is UNSAT.
+  So no 192-edge snake agrees with any archived 191 on a whole facet, in any axis and on
+  either side.
