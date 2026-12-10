@@ -74,3 +74,22 @@ What follows from the UNSAT results:
 - The TIMEOUT facet instances, rerun with a longer limit.
 - The full one-crossing question needs a stronger model (cube-and-conquer over A's first
   approximately 10 steps, plus a better connectivity encoding) before it is worth a fleet.
+
+## Cube-and-conquer for the full one-crossing question (`onecross_cubes.py`, `onecross_shard.sh`)
+- A cube fixes LA (98, 97 or 96) and the first KA+1 vertices of A and the first KB+1 vertices of B.
+- Sym{2..7} is broken by the first-appearance order of coordinates in the concatenated prefix
+  transitions, so the lex-leader constraints are off in this mode.
+- Cube counts (all three LA values): K=2,2: 12; 3,3: 66; 4,4: 795; 5,5: 13806; 6,6: 341268;
+  8,6: 9476205.
+- Calibration on Q7 (OC_N=7, OC_LAS=26,25, OC_T=49, K=3,3, 44 cubes):
+  - every LA=26 cube is UNSAT;
+  - two LA=25 cubes are SAT, with 50-edge snakes that pass check;
+  - no cube took more than 21 s.
+  This agrees with the monolithic model.
+- Q9, K=5,5: 4 random cubes (2201, 9325, 12513, 13144) all TIMEOUT at 1200 s
+  (`logs/onecross_cubes/calib_N9_K5_5.txt`). That is at least 13806 x 20 min, more than 4,600
+  CPU-hours, and it is not known whether any cube finishes at all. Fixing 5 steps of each
+  ~95-step half barely constrains the problem.
+  - Do not fleet this as it stands.
+  - It needs a stronger model first, for example a counting bound on |A| + |B| inside
+    subcubes, or a better connectivity encoding.
