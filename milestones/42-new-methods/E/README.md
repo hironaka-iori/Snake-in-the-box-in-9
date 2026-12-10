@@ -42,7 +42,7 @@ The beam from an empty start plateaus far below the bank: W=20k gives 173-178, W
   ceiling.
 - Production (`prod.sh`, 9 completed runs with W=20k and E=145): P=60-90 gives 180-188, P=120 with lam=10 gives
   186, P=130 with lam=3 gives 189, and P=110 with K=40, lam=0.3 gives 191 (bank). Stronger divergence from the
-  bank gives monotonically shorter snakes.
+  bank generally gives shorter snakes (not strictly monotone over these few runs).
 - Endgame handoff depth (P=120, W=10k, K=32, lam=1). All 10k states are solved exactly at each depth:
 
   | E | DFS nodes | time (2 threads) | best |
@@ -59,7 +59,7 @@ The beam from an empty start plateaus far below the bank: W=20k gives 173-178, W
 ## Exact results (DFS with node limit 1e12, so every count is a complete search)
 - P=120: all 140 distinct 120-edge prefixes of bank snakes (both directions; vertex set plus head) have exact
   maximum completion 191. No 120-edge bank prefix extends to 192. This took 5.9e8 nodes.
-- P=110: 134 distinct prefixes. This run had not finished after more than 60 min on 4 threads, so there is no
+- P=110: 134 distinct prefixes. This run had not finished after about 85 min (sharing 4 cores), so there is no
   result (see `logs/exact_P110.err`).
 - The non-bank 190 classes form new basins. Of the 363 classes of 190 found, 122 are not a bank 191 minus an end
   edge. Their prefixes, in both directions, after dedup, give:
@@ -69,7 +69,8 @@ The beam from an empty start plateaus far below the bank: W=20k gives 173-178, W
   | 150 | 126 | 2.0e5 | 82 / 44 / 0 |
   | 140 | 122 | 3.4e6 | 78 / 44 / 0 |
   | 130 | 122 | 4.9e7 | 78 / 44 / 0 |
-  | 120 | 122 | see `logs/exact_new190_P120.err` | |
+  | 120 | 122 | 4.3e8 | 77 / 45 / 0 |
+  | 110 | 32 of 122 solved by 03:56 (run continues; per-prefix lines in `logs/exact_new190_P110.err`) | | 26 / 6 / 0 so far |
 
   Every 191 completion recorded (at most 20 per prefix) is an archived class.
 
@@ -83,4 +84,18 @@ The beam from an empty start plateaus far below the bank: W=20k gives 173-178, W
    2e5 at 135 and 4e6 at 120. An exact suffix regrowth of 70 edges is therefore routine. A regrowth of 80 edges
    (P=110) is beyond a single 4-core machine in one hour.
 4. Exact result: no 120-edge prefix of any bank snake, in either direction, extends to a 192-edge snake. No
-   130-edge prefix of the 122 non-bank 190 classes extends to 192 either.
+   120-edge prefix of the 122 non-bank 190 classes extends to 192 either.
+
+## Sharded exact regrowth (for the fleet)
+- `regrow_shard.sh SET P W NW [JOBS=4]`: SET is bank, nb190 or nb189. The script runs exact DFS completion of
+  each prefix in `prefixes/SET_P.txt` whose index i satisfies i % NW == W, with JOBS single-thread processes.
+  - It appends `idx= max= nodes= secs=` per finished prefix to `logs/shard/SET_P_W_of_NW.log`, and skips
+    indices already logged when re-run.
+  - Any completion of 192 or more is verified with `src/check.py`, printed as `FOUND192 <vertices>` and appended
+    to `logs/shard/FOUND192.txt`.
+  - It builds `beam_shard` from `beam.c` if needed (gcc with OpenMP), and builds a missing prefix file with
+    `make_prefixes.py`, which is deterministic.
+- Prefix counts after dedup by (vertex set, head), at P=100/110/120: bank 123/134/140, nb190 110/113/122,
+  nb189 105/111/121.
+- `new189_canon.txt` comes from `make_nb189.py`. It holds 116 classes of 189, out of 202 found, that are not a
+  sub-path of the bank or of any 190 or 191 found here, each in both directions.

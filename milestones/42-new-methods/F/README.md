@@ -27,3 +27,34 @@ BEST lines are written only when the penalty is zero.
 Config K/L: A 4/36 and B 4/44 forbid both families. C 3/24 forbids any Q6xQ3 or Q5xQ4.
 D 4/30 forbids Q5xQ4 but allows Q6xQ3. E 4/26 forbids only Q5xQ4, with the floor just above the bank range.
 All other settings are as in the fleet's `plain` variant (10-min runs, b=4/5, T=0.65/0.90).
+
+## Results (10 Dec, 01:38-03:58, 4 cores, 600 s runs; every BEST line checked by src/check.py 9, 0 failures)
+| cfg | constraint | runs | best verified | structure of the best snakes |
+|---|---|---|---|---|
+| A | sum of 4 smallest >= 36 | 14 | 188 | mixed: one axis very heavy (48-53) and the rest spread out, or Q6xQ3 |
+| B | sum of 4 smallest >= 44 | 5 | 184 (from END lines, below the -r 186 log threshold, so not written out or checked) | - |
+| C | sum of 3 smallest >= 24 | 14 | 187 | one axis very heavy (49-54) |
+| D | sum of 4 smallest >= 30 | 14 | 190 | non-product (1,8,10,19,20,20,27,31,54) and Q6xQ3 |
+| E | sum of 4 smallest >= 26 | 9 | 190 | all top-5 are Q6xQ3 |
+
+The unconstrained plain annealer in this repo reached 191 in 99 of 157 such 10-min runs (results/search_summary.txt).
+**No 191 and no 192 appeared under any constraint.** Every logged snake (>= 185 edges) is a non-bank class, which is
+automatic, since none satisfies the bank invariant.
+
+## Interpretation (inference, not proof)
+- Length is lost as soon as the Q5xQ4 product is forbidden: in the same 10-min budget the best drops from 191
+  to 190 (E, D), 188 (A) and 187 (C). The annealer presses on the constraint boundary: the best A snakes have
+  the sum of the 4 smallest axis counts at 36-42, against a floor of 36. When Q5xQ4 is forbidden it falls straight into Q6xQ3 (E).
+- This explains the stickiness. A long snake in Q9 is assembled from near-maximum snakes in the fibres of
+  a heavy subcube (Q5: 14 vertices, Q6: 27), joined by a short light word. Cube-surgery moves of dimension 2-4
+  edit within fibres. They cannot change the light word without breaking several 13-14-vertex fibre snakes at
+  once, so every fleet method keeps re-deriving the same 53 + 1 light words.
+- A 192 inside Q5xQ4 needs 16 fibres averaging more than 12 vertices, with very few hub fibres. Outside the product families,
+  only "one very heavy axis" snakes came within reach (190), which suggests a Q8 x Q1-like split. That case is the
+  open one-crossing / two-facet question already listed in the brief.
+
+## Exact SAT probe (prodsat.py): no result
+Vertex-set SAT with degree constraints, lazy cycle cuts and a cap on light-axis crossings. It finds an optimal
+Q7 snake (50 edges) in 40 s. In Q9, two runs: 193 vertices with <= 12 crossings on 3 light axes, and with <= 24 on 4. Both ran
+niced for about 2 h, and the first SAT call never returned before `timeout` killed them, so no output. The Q9 vertex-set model is too weak
+as it stands.
