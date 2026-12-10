@@ -112,19 +112,17 @@ def order(S, n):
 def solve(n, L, fixed, tl, extra=None, log=None, Lmax=None):
     t0 = time.time()
     pool, cls, s = build(n, L, fixed, extra, Lmax=Lmax)
-    S = Cadical195(bootstrap_with=cls)
+    from satcall import sat_call
     if log: log(f"vars={pool.top} clauses={len(cls)} fixed={len(fixed)} build={time.time()-t0:.1f}s")
-    timer = threading.Timer(max(1.0, tl - (time.time() - t0)), S.interrupt)
-    timer.start()
     it = cuts = 0
     try:
         while True:
             it += 1
-            r = S.solve_limited(expect_interrupt=True)
-            if r is None: return "TIMEOUT", None, it, cuts
-            if r is False: return "UNSAT", None, it, cuts
-            m = S.get_model()
-            ch = [u for u in s if m[s[u] - 1] > 0]
+            rem = tl - (time.time() - t0)
+            if rem <= 1: return "TIMEOUT", None, it, cuts
+            st, tv = sat_call(cls, pool.top, rem)
+            if st != "SAT": return st, None, it, cuts
+            ch = [u for u in s if s[u] in tv]
             comps = components(ch, n)
             if len(comps) == 1:
                 p = order(ch, n)
@@ -133,6 +131,6 @@ def solve(n, L, fixed, tl, extra=None, log=None, Lmax=None):
             for c in comps:
                 if all(sum((u ^ (1 << i)) in set(c) for i in range(n)) == 2 for u in c):
                     cl = [-s[u] for u in c if u not in fixed]
-                    S.add_clause(cl); cuts += 1
+                    cls.append(cl); cuts += 1
     finally:
-        timer.cancel(); S.delete()
+        pass
