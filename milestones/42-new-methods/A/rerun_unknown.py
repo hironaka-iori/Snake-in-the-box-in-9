@@ -9,7 +9,7 @@ done = set()
 if os.path.exists(outlog):
     done = {json.loads(l)["key"] for l in open(outlog)}
 tasks = [json.loads(l) for l in open(inlog)]
-tasks = [r for r in tasks if r["st"] == "UNKNOWN" and r["key"] not in done]
+tasks = [r for r in tasks if r["st"] == "UNKNOWN" and r["key"] not in done]  # input order kept
 def run(r):
     n, N, perm, mask, m = r["key"].split(":")
     st, seq = solve(int(n), int(N), [int(x) for x in perm.split(",")], int(mask), int(m), to)
