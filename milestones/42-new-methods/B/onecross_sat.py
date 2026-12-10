@@ -162,21 +162,17 @@ def solve(n, LA, LBmin, tl, LBmax=None, fixA=None, assumptions_extra=None, log=p
     d = n - 1
     t0 = time.time()
     pool, cls, a, b = build(d, LA, LBmin, LBmax=LBmax, fixA=fixA, **kw)
-    s = Cadical195(bootstrap_with=cls)
+    from satcall import sat_call
     log(f"n={n} LA={LA} LB>={LBmin} vars={pool.top} clauses={len(cls)} build {time.time()-t0:.1f}s")
-    timer = threading.Timer(max(1, tl - (time.time() - t0)), s.interrupt)
-    timer.start()
     it = 0; ncuts = 0
-    assum = assumptions_extra or []
     try:
         while True:
             it += 1
-            r = s.solve_limited(assumptions=assum, expect_interrupt=True)
-            if r is None:
-                return "TIMEOUT", None, it, ncuts
-            if r is False:
-                return "UNSAT", None, it, ncuts
-            model = set(l for l in s.get_model() if l > 0)
+            rem = tl - (time.time() - t0)
+            if rem <= 1: return "TIMEOUT", None, it, ncuts
+            st, model = sat_call(cls, pool.top, rem)
+            if st == "TIMEOUT": return "TIMEOUT", None, it, ncuts
+            if st == "UNSAT": return "UNSAT", None, it, ncuts
             A = [0] + [u for u in a if a[u] in model]
             B = [0] + [u for u in b if b[u] in model]
             added = 0
@@ -185,7 +181,7 @@ def solve(n, LA, LBmin, tl, LBmax=None, fixA=None, assumptions_extra=None, log=p
                     if 0 in comp: continue
                     # cycle component (all degree 2): forbid it in both sets
                     for Y in (a, b):
-                        s.add_clause([-Y[u] for u in comp]); added += 1
+                        cls.append([-Y[u] for u in comp]); added += 1
             ncuts += added
             if not added:
                 pa = order_path(A, 0, d); pb = order_path(B, 0, d)
@@ -193,7 +189,7 @@ def solve(n, LA, LBmin, tl, LBmax=None, fixA=None, assumptions_extra=None, log=p
                 q = [u for u in pa[::-1]] + [u | (1 << d) for u in pb]
                 return "SAT", q, it, ncuts
     finally:
-        timer.cancel()
+        pass
 
 
 if __name__ == "__main__":
