@@ -3,7 +3,7 @@
 # CFG: A k4L36  B k4L44  C k3L24  D k4L30
 cd "$(dirname "$0")"; mkdir -p logs
 CFG=$1; DEAD=${DEADLINE:-0}
-case $CFG in A) K=4;L=36;; B) K=4;L=44;; C) K=3;L=24;; D) K=4;L=30;; E) K=5;L=60;; esac
+case $CFG in A) K=4;L=36;; B) K=4;L=44;; C) K=3;L=24;; D) K=4;L=30;; E) K=4;L=26;; esac
 i=0
 while [ ! -f STOP ]; do
   [ $DEAD -gt 0 ] && [ $(date +%s) -gt $DEAD ] && break

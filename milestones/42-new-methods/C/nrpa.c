@@ -20,7 +20,7 @@
 #define TBITS 16
 #define TSIZE (1<<TBITS)
 static int N, V, MODE=0, K=3, DEADPRUNE=1, REPORT=190, ITER=100, LEVEL=3;
-static double ALPHA=1.0, BETA=0.0, GAMMA=0.0;
+static int NMCS=0; static double ALPHA=1.0, BETA=0.0, GAMMA=0.0;
 static uint64_t rng;
 static inline uint64_t rnd(void){ rng^=rng<<13; rng^=rng>>7; rng^=rng<<17; return rng; }
 static inline double urand(void){ return (rnd()>>11)*(1.0/9007199254740992.0); }
@@ -42,6 +42,24 @@ static double *POLBASE; /* not used */
 static inline double polw(const double*pol,const int*c){ double s=pol[c[0]]; if(c[1]>=0) s+=pol[V*N + c[1]]; return s; }
 /* playout state */
 static int visited[MAXV], forb[MAXV];
+static uint64_t blk[MAXV/64]; /* blocked = visited or forbidden */
+static inline void setblk(int x){ blk[x>>6]|=1ULL<<(x&63); }
+static const uint64_t MSK[6]={0x5555555555555555ULL,0x3333333333333333ULL,0x0F0F0F0F0F0F0F0FULL,0x00FF00FF00FF00FFULL,0x0000FFFF0000FFFFULL,0x00000000FFFFFFFFULL};
+static int region_bits(int w, const uint64_t*bl){
+  int W=(V+63)/64; uint64_t R[MAXV/64], NR[MAXV/64]; memset(R,0,sizeof(uint64_t)*W); R[w>>6]=1ULL<<(w&63);
+  uint64_t lastmask = (V>=64)? ~0ULL : ((1ULL<<V)-1);
+  for(;;){
+    for(int i=0;i<W;i++) NR[i]=R[i];
+    for(int d=0;d<N;d++){
+      if(d<6){ int sh=1<<d; for(int i=0;i<W;i++){ uint64_t x=R[i]; NR[i]|=((x&MSK[d])<<sh)|((x>>sh)&MSK[d]); } }
+      else { int st=1<<(d-6); for(int i=0;i<W;i++) NR[i]|=R[i^st]; }
+    }
+    int ch=0;
+    for(int i=0;i<W;i++){ uint64_t y=(NR[i]&~bl[i])|R[i]; if(V<64) y&=lastmask; if(y!=R[i]){ch=1; R[i]=y;} }
+    if(!ch) break;
+  }
+  int c=0; for(int i=0;i<W;i++) c+=__builtin_popcountll(R[i]); return c;
+}
 static int region_size(int w, int stamp){
   static int seen[MAXV], st[MAXV]; static int gen=0; gen++;
   int sp=0, cnt=0; st[sp++]=w; seen[w]=gen;
@@ -61,11 +79,12 @@ static void report(const unsigned char*dir,int len){
   if(seenh[slot]==h) return; seenh[slot]=h;
   int v=0; fprintf(lfp,"SNAKE %d :",len); fprintf(lfp," 0"); for(i=0;i<len;i++){ v^=1<<dir[i]; fprintf(lfp," %d",v);} fprintf(lfp,"\n"); fflush(lfp);
 }
+static const unsigned char*PRE=0; static int PLEN=0; static int LEGAL[MAXN], NLEGAL=-1;
 static void playout(const double*pol, Seq*s){
-  memset(visited,0,sizeof(int)*V); memset(forb,0,sizeof(int)*V);
-  int v=0; visited[0]=1; int len=0;
+  memset(visited,0,sizeof(int)*V); memset(forb,0,sizeof(int)*V); memset(blk,0,sizeof(blk));
+  int v=0; visited[0]=1; setblk(0); int len=0;
   /* fixed prefix 0,1 */
-  for(int p=0;p<2;p++){ int d=p; int w=v^(1<<d); for(int e=0;e<N;e++){int x=v^(1<<e); if(x!=w) forb[x]++;} v=w; visited[v]=1; s->dir[len]=d; s->nleg[len]=0; len++; }
+  for(int p=0;p<2;p++){ int d=p; int w=v^(1<<d); for(int e=0;e<N;e++){int x=v^(1<<e); if(x!=w){ forb[x]++; setblk(x);} } v=w; visited[v]=1; setblk(v); s->dir[len]=d; s->nleg[len]=0; len++; }
   int cand[MAXN], cc[MAXN][2]; double wt[MAXN];
   for(;;){
     int nc=0;
@@ -81,6 +100,10 @@ static void playout(const double*pol, Seq*s){
         live[i]=ok; nlive+=ok; }
       if(nlive>0 && nlive<nc){ int m=0; for(int i=0;i<nc;i++) if(live[i]) cand[m++]=cand[i]; nc=m; }
     }
+    if(len==PLEN && NLEGAL==-2){ NLEGAL=nc; for(int i=0;i<nc;i++) LEGAL[i]=cand[i]; break; }
+    if(len<PLEN){ int d=PRE[len], w=v^(1<<d); s->nleg[len]=0;
+      for(int e=0;e<N;e++){int x=v^(1<<e); if(x!=w){ forb[x]++; setblk(x);} }
+      v=w; visited[v]=1; setblk(v); s->dir[len++]=d; continue; }
     double z=0, mx=-1e300;
     for(int i=0;i<nc;i++){ codes_of(v,s->dir,len,cand[i],cc[i]); wt[i]=polw(pol,cc[i]); }
     if(GAMMA!=0 && nc>1){
@@ -89,10 +112,10 @@ static void playout(const double*pol, Seq*s){
         wt[i]+=GAMMA*t; }
     }
     if(BETA>0 && nc>1){
+      uint64_t bl[MAXV/64]; memcpy(bl,blk,sizeof(blk));
+      for(int e=0;e<N;e++){ int x=v^(1<<e); bl[x>>6]|=1ULL<<(x&63); } /* after leaving v all its neighbours are blocked */
       for(int i=0;i<nc;i++){ int w=v^(1<<cand[i]);
-        for(int e=0;e<N;e++){int x=v^(1<<e); if(x!=w) forb[x]++;} visited[w]=1;
-        int r=region_size(w,0);
-        visited[w]=0; for(int e=0;e<N;e++){int x=v^(1<<e); if(x!=w) forb[x]--;}
+        int r=region_bits(w,bl); /* w itself counted (it is in bl but seeded) */
         wt[i]+=BETA*log((double)r); }
     }
     for(int i=0;i<nc;i++) if(wt[i]>mx) mx=wt[i];
@@ -101,9 +124,10 @@ static void playout(const double*pol, Seq*s){
     s->nleg[len]=nc; for(int i=0;i<nc;i++){ s->legc[len][2*i]=cc[i][0]; s->legc[len][2*i+1]=cc[i][1]; }
     s->chosen[len][0]=cc[k][0]; s->chosen[len][1]=cc[k][1];
     int d=cand[k], w=v^(1<<d);
-    for(int e=0;e<N;e++){int x=v^(1<<e); if(x!=w) forb[x]++;}
-    v=w; visited[v]=1; s->dir[len++]=d;
+    for(int e=0;e<N;e++){int x=v^(1<<e); if(x!=w){ forb[x]++; setblk(x);} }
+    v=w; visited[v]=1; setblk(v); s->dir[len++]=d;
   }
+  if(NLEGAL==-2){ NLEGAL=0; s->len=len; return; }
   s->len=len; nplayouts++;
   if(len>=REPORT) report(s->dir,len);
   if(len>bestlen){ bestlen=len; memcpy(bestdir,s->dir,len);
@@ -135,6 +159,25 @@ static int nrpa(int level, double*pol, Seq*out){
   }
   memcpy(out,best,sizeof(Seq)); return best->len;
 }
+/* NMCS (Cazenave 2009) over the same heuristic playout with a zero policy */
+static double *ZPOL;
+static void legal_after(const unsigned char*pre,int plen, Seq*tmp){ PRE=pre; PLEN=plen; NLEGAL=-2; playout(ZPOL,tmp); PRE=0; PLEN=0; }
+static int nmcs(int level, unsigned char*pre, int plen, Seq*best){
+  /* best: in/out best complete sequence extending pre */
+  Seq*tmp=malloc(sizeof(Seq)); best->len=-1;
+  for(;;){
+    legal_after(pre,plen,tmp); int nl=NLEGAL; int lg[MAXN]; for(int i=0;i<nl;i++) lg[i]=LEGAL[i]; NLEGAL=-1;
+    if(nl==0){ if(plen>best->len){ best->len=plen; memcpy(best->dir,pre,plen);} break; }
+    for(int i=0;i<nl;i++){
+      pre[plen]=lg[i];
+      if(level<=1){ PRE=pre; PLEN=plen+1; playout(ZPOL,tmp); PRE=0; PLEN=0; }
+      else nmcs(level-1,pre,plen+1,tmp);
+      if(tmp->len>best->len){ best->len=tmp->len; memcpy(best->dir,tmp->dir,tmp->len); }
+    }
+    pre[plen]=best->dir[plen]; plen++;
+  }
+  free(tmp); return best->len;
+}
 int main(int argc,char**argv){
   N=9; uint64_t seed=time(NULL); double tlim=1e18; const char*lp="nrpa.log";
   for(int i=1;i<argc;i++){
@@ -143,7 +186,7 @@ int main(int argc,char**argv){
     else if(!strcmp(argv[i],"-k"))K=atoi(argv[++i]); else if(!strcmp(argv[i],"-d"))DEADPRUNE=atoi(argv[++i]);
     else if(!strcmp(argv[i],"-b"))BETA=atof(argv[++i]); else if(!strcmp(argv[i],"-g"))GAMMA=atof(argv[++i]); else if(!strcmp(argv[i],"-a"))ALPHA=atof(argv[++i]);
     else if(!strcmp(argv[i],"-s"))seed=strtoull(argv[++i],0,10); else if(!strcmp(argv[i],"-r"))REPORT=atoi(argv[++i]);
-    else if(!strcmp(argv[i],"-t"))tlim=atof(argv[++i]); else if(!strcmp(argv[i],"-o"))lp=argv[++i];
+    else if(!strcmp(argv[i],"-t"))tlim=atof(argv[++i]); else if(!strcmp(argv[i],"-o"))lp=argv[++i]; else if(!strcmp(argv[i],"-m"))NMCS=atoi(argv[++i]);
   }
   V=1<<N; rng=seed*2654435761ULL+88172645463325252ULL; for(int i=0;i<10;i++)rnd();
   ncodes = V*N + ((MODE==1||MODE==2)? 0:0) + TSIZE; /* table: [0,V*N) vertex codes, then hashed */
@@ -151,7 +194,10 @@ int main(int argc,char**argv){
   lfp=fopen(lp,"a"); fprintf(lfp,"# n=%d level=%d iter=%d mode=%d K=%d dead=%d beta=%g gamma=%g alpha=%g seed=%llu\n",N,LEVEL,ITER,MODE,K,DEADPRUNE,BETA,GAMMA,ALPHA,(unsigned long long)seed); fflush(lfp);
   for(int l=0;l<8;l++){ polstack[l]=malloc(sizeof(double)*ncodes); oldstack[l]=malloc(sizeof(double)*ncodes); seqstack[l]=malloc(sizeof(Seq)); tmpstack[l]=malloc(sizeof(Seq)); }
   double*pol=calloc(ncodes,sizeof(double)); Seq*out=malloc(sizeof(Seq));
-  int run=0;
+  int run=0; ZPOL=calloc(ncodes,sizeof(double));
+  if(NMCS){ unsigned char pre[MAXLEN]; pre[0]=0; pre[1]=1;
+    while((double)clock()/CLOCKS_PER_SEC < tlim){ int sc=nmcs(LEVEL,pre,2,out); run++;
+      fprintf(lfp,"RUN %d nmcs level=%d score=%d best=%d t=%.1f playouts=%lld\n",run,LEVEL,sc,bestlen,(double)clock()/CLOCKS_PER_SEC,nplayouts); fflush(lfp);} return 0; }
   while((double)clock()/CLOCKS_PER_SEC < tlim){
     memset(pol,0,sizeof(double)*ncodes);
     int sc=nrpa(LEVEL,pol,out); run++;
