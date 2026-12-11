@@ -1,3 +1,3 @@
-# Next double-return construction
+# Moving a return port
 
-Use the donor-aligned 190-edge snake at index 883. Keep the 47-edge donor interval (positions 23–70) and rebuild the opposite paths around the 34- and 13-edge returns. Investigate how far the native tips must move for 191 or 192 edges. [Ordered starting sequence](../../milestones/327-releasing-a-tip-for-two-returns/nearby/matches.json)
+Start from the 190-edge snake with the 47-edge main arm and the 191-edge snake retaining 35 donor edges. Keep the main arm and the other native components. Move a return tip by changing one native site and optimise all opposite vertices. If one move is insufficient, permit a sequence of native exchanges while keeping both returned runs. [Eight-dimensional example](../../milestones/328-rebuilding-a-near-record-double-return/comparison/README.md)

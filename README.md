@@ -6,6 +6,8 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+**Three placed native intervals of 47, 34 and 12 edges have exact containment maximum 191.** Requiring the two outer intervals to belong to nonterminal returns lowers the exact maximum to 190. A two-deletion, three-addition construction attains 191 and recovers an archived record. [Both witnesses and exact proofs](milestones/328-rebuilding-a-near-record-double-return/README.md)
+
 A 190-edge construction retains 47 edges of donor 59 with two nonterminal returns. Among the two 88-edge subwindows of its marked arm, one excludes all paths of at least 191 edges with two returns. The other leaves only six native occupations at 192. [Near-record starting sequence and proof](milestones/327-releasing-a-tip-for-two-returns/README.md)
 
 **Two nonterminal returns around the first 89 edges of donor 59 give at most 190 edges.** A 177-edge construction uses two two-edge returns. Lengthening one return gives 180. [Constructions and checked exclusion](milestones/326-rebuilding-two-connectors/README.md)

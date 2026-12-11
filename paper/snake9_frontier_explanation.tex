@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 327, 11 December 2026}
+\date{Research state after Round 328, 11 December 2026}
 \begin{document}
 \maketitle
 
@@ -3514,6 +3514,20 @@ A verified 190-edge snake retains donor positions 23 through 70 and
 has returned runs of 34 and 13 edges. This 47-edge interval is the
 longest such match among 5,394 archived snakes of 189 to 191 edges.
 It gives a starting path two edges short of the target.
+
+\subsection*{How a 190-edge path gains one edge}
+Fix the 47-edge donor interval from the 190-edge construction, together
+with its returned runs of 34 and 13 edges. Even after releasing any one
+of the four return tips, the maximum is 190 while both runs must be
+entered and left by crossings.
+
+Release vertex 36 from the 13-edge run and allow the ends of the path
+to move into the native facet. The exact maximum is then 191, even
+with every other site in both facets available. Removing 36 and 436
+and adding 420, 432 and 440 produces a 191-edge path. Its first and
+last runs are the remaining 12-edge piece and the 34-edge piece. The
+path is equivalent to archived class 37. Two parity cases exclude
+every longer path through the three retained intervals.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained

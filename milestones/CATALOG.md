@@ -364,3 +364,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 325 | [Deleting from two optimal parents and adding outside vertices](325-splicing-two-eight-dimensional-snakes/README.md) |
 | 326 | [Rebuilding two opposite-facet connectors and bounding the double-return arm](326-rebuilding-two-connectors/README.md) |
 | 327 | [Releasing one tip, restricting two returns and matching near-record snakes](327-releasing-a-tip-for-two-returns/README.md) |
+| 328 | [The 190-to-191 transition and exact containment maxima](328-rebuilding-a-near-record-double-return/README.md) |

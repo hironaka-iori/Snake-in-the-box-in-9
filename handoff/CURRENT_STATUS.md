@@ -1,5 +1,7 @@
 # Current research handoff
 
+**Round 328.** The donor-aligned 190-edge path gains one edge when the two returned native components become terminal. The three placed intervals of 47, 34 and 12 edges have exact unrestricted containment maximum 191; requiring both returns to remain nonterminal gives exact maximum 190. The 191-edge witness matches archive class 37. [Constructions and both exact bounds](../milestones/328-rebuilding-a-near-record-double-return/README.md)
+
 **Round 327.** Of the two 88-edge subintervals of the marked donor-59 arm, the shifted one has ceiling 190 under two nonterminal returns. In the initial subinterval six native occupations survive at 192, only one with two two-edge returns. The 5,394-shape archive supplies a 190-edge path retaining 47 donor edges and returned runs of 34 and 13 edges. [Constructions, checks and remaining cases](../milestones/327-releasing-a-tip-for-two-returns/README.md)
 
 **Round 326.** Every snake through the first 89 edges of eight-cube donor 59 with two other nonterminal native runs has at most 190 edges. Two short returns give a verified 177 edges. Lengthening one return gives 180. The unrestricted bounds remain \(191\leq a(9)\leq230\). Continue on the initial 88 edges with site 43 occupied. [Proofs and ordered constructions](../milestones/326-rebuilding-two-connectors/README.md) · [Contributor update](../milestones/326-rebuilding-two-connectors/collaborators.md)
