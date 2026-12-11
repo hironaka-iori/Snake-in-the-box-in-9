@@ -62,21 +62,36 @@ static void mput(u64 key,int v){u64 hs=(key*0x9E3779B97F4A7C15ULL)>>(64-MC); whi
 int KMAX=9; char cachefile[256];
 static void loadcache(){ FILE*f=fopen(cachefile,"r"); if(!f)return; unsigned long long k; int v; while(fscanf(f,"%llu %d",&k,&v)==2) mput(k,v); fclose(f);}
 static void savecache(u64 k,int v){ FILE*f=fopen(cachefile,"a"); if(!f)return; fprintf(f,"%llu %d\n",(unsigned long long)k,v); fclose(f);}
+double blkdeadline=0, WLIM=0; int blkabort=0; long ninexact=0;
 int nfix=0; u32 fixm[64]; int fixe[64], fixs0=0;
 // ---- search context ----
 #define MAXK 40
-typedef struct{ int N; int H[MAXK]; char rel[MAXK][MAXK]; short M[MAXK][MAXK]; u32 Fs[MAXK+1][MAXK]; int sumv,best; int cur[MAXK]; int bestc[MAXK];
+typedef struct{ int N; int H[MAXK]; char rel[MAXK][MAXK]; short M[MAXK][MAXK]; u32 Fs[MAXK+1][MAXK]; int sumv,best; int cur[MAXK]; int bestc[MAXK]; int pf[64]; int rtot[64];
   int stride,rank; long nodes; int found; int target; int usefix; } Ctx;
+int LFt[MAXK+2]; // LF_r(Q_h): max induced linear forest with <= r paths (h=5: 14,14,15,16,16,...)
 static int bound(Ctx*c,int from,u32*F){
   int N=c->N; int ub[MAXK]; for(int j=from;j<N;j++) ub[j]=ubF(F[j]);
   int dp[MAXK+1]; dp[from]=0;
-  for(int b=from;b<N;b++){ int s=0, bestv=1<<29;
-    for(int a=b;a>=from;a--){ s+=ub[a]; int cost=s; if(c->M[a][b]>=0&&c->M[a][b]<cost)cost=c->M[a][b]; int v=dp[a]+cost; if(v<bestv)bestv=v; }
+  int cnt[64], su[64];
+  for(int b=from;b<N;b++){ int s=0, bestv=1<<29, G=0;
+    memset(cnt,0,sizeof cnt); memset(su,0,sizeof su);
+    for(int a=b;a>=from;a--){ s+=ub[a]; int f=c->H[a];
+      int old = cnt[f]? (su[f]<LFt[cnt[f]]?su[f]:LFt[cnt[f]]) : 0;
+      cnt[f]++; su[f]+=ub[a]; int nw = su[f]<LFt[cnt[f]]?su[f]:LFt[cnt[f]];
+      G += nw-old;
+      int cost=s; if(G<cost)cost=G; if(c->M[a][b]>=0&&c->M[a][b]<cost)cost=c->M[a][b]; int v=dp[a]+cost; if(v<bestv)bestv=v;
+    }
     dp[b+1]=bestv; }
-  return dp[N];
+  // global per-fibre bound: placed + future in fibre f <= LF[rtot_f]
+  int G2=0; int done[64]={0};
+  for(int j=from;j<N;j++){ int f=c->H[j]; if(done[f])continue; done[f]=1; int sf=0; for(int t=j;t<N;t++) if(c->H[t]==f) sf+=ub[t];
+    int cap=LFt[c->rtot[f]]-c->pf[f]; G2 += sf<cap?sf:cap; }
+  return dp[N]<G2?dp[N]:G2;
 }
+long NODELIM=0; int aborted=0; double wstart;
 static void dfs(Ctx*c,int i,int s){
-  c->nodes++;
+  c->nodes++; if(aborted||blkabort) return;
+  if(blkdeadline>0 && (c->nodes&255)==0 && (double)clock()/CLOCKS_PER_SEC > blkdeadline){ blkabort=1; return; } if(NODELIM && c->usefix==2 && (c->nodes&255)==0 && (double)clock()/CLOCKS_PER_SEC - wstart > NODELIM){ aborted=1; return; }
   int N=c->N;
   if(i==N){ if(c->sumv>c->best){ c->best=c->sumv; memcpy(c->bestc,c->cur,sizeof c->cur); c->found=1; } return; }
   int rest = (i+1<N)? bound(c,i+1,c->Fs[i]) : 0;
@@ -93,9 +108,9 @@ static void dfs(Ctx*c,int i,int s){
       else if(r==1){ if(!nbd){nb=nbhd(p->mask);nbd=1;} f|=nb; }
       FN[j]=f; }
     if(i+1<N && (FN[i+1]>>p->end&1)) continue;
-    int r2 = (i+1<N)? bound(c,i+1,FN):0;
+    c->pf[c->H[i]]+=p->len; int r2 = (i+1<N)? bound(c,i+1,FN):0; c->pf[c->H[i]]-=p->len;
     if(c->sumv+p->len+r2<=c->best) continue;
-    c->cur[i]=k; c->sumv+=p->len; dfs(c,i+1,p->end); c->sumv-=p->len;
+    c->cur[i]=k; c->sumv+=p->len; c->pf[c->H[i]]+=p->len; dfs(c,i+1,p->end); c->sumv-=p->len; c->pf[c->H[i]]-=p->len;
     if(c->target && c->best>=c->target) return;
   }
 }
@@ -106,7 +121,7 @@ static void fillM(Ctx*c){
 static void setup(Ctx*c,const int*Hs,int k){
   memset(c,0,sizeof(Ctx)); c->N=k; memcpy(c->H,Hs,k*sizeof(int));
   for(int a=0;a<k;a++)for(int b=0;b<k;b++){ int d=__builtin_popcount(Hs[a]^Hs[b]); c->rel[a][b]= a==b?0 : d==0?1 : d==1?2 : 0; }
-  fillM(c); c->stride=1;
+  fillM(c); c->stride=1; for(int a=0;a<k;a++) c->rtot[Hs[a]]++;
 }
 double T0;
 static int blockmax(const int*Hs,int k);
@@ -119,8 +134,12 @@ static int blockmax(const int*Hs,int k){ // exact max of window (k<=KMAX)
   ensure_sub(Hs,k);
   Ctx*c=malloc(sizeof(Ctx)); setup(c,Hs,k);
   u32 F0[MAXK]={0}; int ub0=bound(c,0,F0); int r=0;
-  if(getenv("BBMODE")){ c->best=0; c->target=0; dfs(c,0,0); r=c->best; }
-  else for(int t=ub0;t>0;t--){ c->best=t-1; c->target=t; c->found=0; dfs(c,0,0); if(c->found){r=c->best;break;} }
+  // windows are only ever used as UPPER bounds: on time-out at target t (t+1 already refuted), store t
+  double savedl=blkdeadline; int savea=blkabort; blkdeadline = WLIM>0 ? (double)clock()/CLOCKS_PER_SEC + WLIM : 0; blkabort=0;
+  for(int t=ub0;t>0;t--){ c->best=t-1; c->target=t; c->found=0; dfs(c,0,0);
+    if(c->found){r=c->best;break;}
+    if(blkabort){ r=t; ninexact++; FILE*f=fopen("logs/windows_inexact.txt","a"); if(f){ fprintf(f,"%llu %d k=%d\n",(unsigned long long)key,t,k); fclose(f);} break; } }
+  blkdeadline=savedl; blkabort=savea;
   free(c); return r;
 }
 static void printsol(Ctx*c){
@@ -135,8 +154,9 @@ static int decide(const int*Hs,int k,int V,const char*tag){
   if(k<=KMAX){ int mm=mget(canonkey(Hs,k)); if(mm>=0 && mm<V){ printf("UNSAT %s V=%d cached_max=%d\n",tag,V,mm); free(c); return 0; } }
   u32 F0[MAXK]={0}; int ub0=bound(c,0,F0);
   if(ub0<V){ printf("UNSAT %s V=%d rootbound=%d\n",tag,V,ub0); fflush(stdout); free(c); return 0; }
-  c->best=V-1; c->target=V; c->usefix=1; dfs(c,0,fixs0);
+  c->best=V-1; c->target=V; c->usefix=NODELIM?2:1; aborted=0; wstart=(double)clock()/CLOCKS_PER_SEC; dfs(c,0,fixs0);
   if(c->found) printsol(c);
+  if(aborted && !c->found){ printf("TIMEOUT %s V=%d rootbound=%d nodes=%ld (time limit)\n",tag,V,ub0,c->nodes); fflush(stdout); aborted=0; free(c); return 0; }
   printf("%s %s V=%d rootbound=%d nodes=%ld t=%.1f\n",c->found?"SAT":"UNSAT",tag,V,ub0,c->nodes,(double)clock()/CLOCKS_PER_SEC-T0); fflush(stdout);
   int f=c->found; free(c); return f;
 }
@@ -165,6 +185,7 @@ static void enumw(int k,int nl){ // k = segments placed (word letters = k-1)
     wcount++; if(wcount%shards!=shard) return;
     wsurv++;
     char tag[128]; char ws[MAXK+1]; for(int t=0;t<L;t++)ws[t]='0'+wd[t]; ws[L]=0; sprintf(tag,"word=%s ub=%d",ws,ub);
+    if(getenv("SKIPHAM")){ int seen[64]={0},d=0; for(int t=0;t<=L;t++){ if(!seen[Hw[t]])d++; seen[Hw[t]]=1; } if(d==L+1 && d==(1<<m)){ printf("HAM %s\n",tag); fflush(stdout); return; } }
     if(getenv("COUNTONLY")){ if(getenv("PRINTW")) printf("SURV %s\n",tag); }
     else if(decide(Hw,L+1,V,tag)) wsat++;
     return;
@@ -186,9 +207,21 @@ int main(int argc,char**argv){
   for(int v=0;v<(1<<h);v++){NB[v]=0;for(int i=0;i<h;i++)NB[v]|=1u<<(v^(1<<i));}
   for(int s=0;s<(1<<h);s++){gen(s,s,1u<<s,0,1); qsort(pl[s],pn[s],sizeof(P),cmpP);}
   ck=calloc(1u<<CB,4); cv=calloc(1u<<CB,1); mkey=calloc(1u<<MC,8); mval=calloc(1u<<MC,2);
+  if(getenv("WLIM")) WLIM=atof(getenv("WLIM"));
+  if(getenv("NODELIM")) NODELIM=atol(getenv("NODELIM"));
   if(getenv("FIX")){ char*q=getenv("FIX"); fixs0=strtol(q,&q,10); while(*q==','){ q++; fixm[nfix]=strtoul(q,&q,10); q++; fixe[nfix]=strtol(q,&q,10); nfix++; } }
   if(getenv("LIPTEST")) return liptest_main();
+  for(int r=0;r<=MAXK+1;r++) LFt[r]= r*MAXP;
+  if(h==5 && !getenv("NOLF")){ int t5[]={0,14,14,15,16}; for(int r=0;r<=MAXK+1;r++) LFt[r]= r<5? t5[r] : 16; }
   loadcache(); T0=(double)clock()/CLOCKS_PER_SEC;
+  if(!strcmp(argv[4],"-w")){ // precompute all canonical windows with r segments, sharded
+    int r=atoi(argv[5]); int sh=atoi(argv[6]), sd=atoi(argv[7]); int wl[MAXK]; int Hs[MAXK]; long tot=1, cnt=0; for(int t=0;t<r-1;t++)tot*=m;
+    for(long code=0;code<tot;code++){ long cc=code; int nl=0,ok=1; Hs[0]=0;
+      for(int t=0;t<r-1;t++){ wl[t]=cc%m; cc/=m; if(wl[t]>nl){ok=0;break;} if(wl[t]==nl)nl++; Hs[t+1]=Hs[t]^(1<<wl[t]); }
+      if(!ok)continue; u64 kk=canonkey(Hs,r); if(kk!=canonkey(Hs,r))continue; cnt++; if(cnt%sh!=sd)continue;
+      loadcache(); if(mget(kk)>=0)continue; int v=blockmax(Hs,r); mput(kk,v); savecache(kk,v);
+      fprintf(stderr,"r=%d word#%ld max=%d t=%.0f\n",r,cnt,v,(double)clock()/CLOCKS_PER_SEC-T0); }
+    printf("WDONE r=%d shard=%d/%d\n",r,sd,sh); return 0; }
   if(strcmp(argv[4],"-e")){
     char*w=argv[4]; int k=strlen(w)+1; int Hs[MAXK]; Hs[0]=0; for(int t=0;t<k-1;t++) Hs[t+1]=Hs[t]^(1<<(w[t]-'0'));
     char tag[128]; sprintf(tag,"word=%s",w); decide(Hs,k,V,tag);
