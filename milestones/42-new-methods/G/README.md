@@ -36,6 +36,8 @@ at the same Q5 point. For i < j the induced-path conditions of the Q9 snake are 
    With the first 19 segments of bank #0 fixed, the search wrongly answered UNSAT. Fixed, and `LIPTEST=1 ./chainw 5 4 0 0`
    compares `lip` with a brute-force scan of all enumerated paths on 200 000 random forbidden sets: 0 mismatches.
    All results from before the fix were discarded (moved to `logs/invalid_lipbug/`, do not use).
+   Two later engineering bugs did not affect soundness. Time limits were not checked inside candidate loops, and the `ubF`
+   hash cache could fill up, after which its probe loop spun forever. Both are fixed. They only caused hangs, not wrong answers.
 2. **Graduated bank re-find** (`bankgrad.sh IDX 192`): fix the first k segments of bank snake IDX (light word and
    segment masks from `bankseed.py`), and the search must find >= 192 vertices on that word. Results are in `logs/bankgrad_*.txt`.
 3. **Calibration, single segment per fibre** (Hamiltonian fibre order). Every SAT output passes `src/check.py`:
@@ -65,6 +67,12 @@ W1..W5 = 14, 26, 39, 52, 64. (Consecutive segments lose: two segments joined by 
 
 ### L = 15, single segment per fibre (Hamiltonian fibre order; `run_single.sh`, `logs/single_V193.txt`)
 131 Hamiltonian paths of Q4 up to Aut(Q4) x reversal (`hampaths.py`, 91392 directed paths). Status: see log.
+
+### Window precompute (`run_windows.sh`, KMAX=9)
+All canonical light words of 6..9 segments (31, 107, 379, 1451 words) get an exact maximum, or a proven upper bound
+when the exact solve exceeds WLIM CPU seconds. The window search refutes targets ub0, ub0-1, ... in turn. On time-out at
+target t, t+1 has already been refuted, so `max <= t` is stored. Such windows are listed in `logs/windows_inexact.txt`. Windows are
+only ever used as upper bounds, so this is sound.
 
 ### L = 15, all words (`run_enum.sh 15`, `logs/enum_L15_V193_*.txt`)
 263 316 canonical words survive the 5-window bound. Each is decided exactly. Hamiltonian words are tagged HAM and left to the
