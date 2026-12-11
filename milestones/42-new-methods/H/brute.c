@@ -5,7 +5,7 @@
 #include <stdint.h>
 typedef unsigned __int128 u128; // up to 7 dims -> 128 vertices
 static int D,L,N,NV; static u128 nbm[128];
-#define HS (1<<22)
+#define HS (1<<25)
 static char *keys[HS]; static int val[HS];
 static char word[256]; static int wl=0;
 static unsigned long hsh(const char*s,int n){unsigned long h=1469598103934665603UL;for(int i=0;i<n;i++){h^=s[i];h*=1099511628211UL;}return h;}

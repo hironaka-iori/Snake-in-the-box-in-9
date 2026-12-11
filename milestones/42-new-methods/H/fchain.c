@@ -323,7 +323,7 @@ int main(int argc, char **argv) {
   nlo = (V + M - 1) / M;
   // fibre caps (computed by forest6.c; c beyond the table -> trivial bound NV)
   for (int c = 0; c <= MAXS; c++) FC[c] = NV;
-  { const char *t = getenv("FCAP"); static const char *def4 = "8,8,8,8,8,8", *def5 = "14,14,15,16,16,16", *def6 = "27,28,28,28,29";
+  { const char *t = getenv("FCAP"); static const char *def4 = "8,8,8,8,8,8", *def5 = "14,14,15,16,16,16", *def6 = "27,28,28,28,29,30,31,32";
     if (!t) t = D == 4 ? def4 : D == 5 ? def5 : D == 6 ? def6 : "";
     int c = 1; char *q; while (*t) { long x = strtol(t, &q, 10); if (q == t) break; FC[c++] = (int)x; t = q; if (*t == ',') t++; } }
   NF = 1 << L;
