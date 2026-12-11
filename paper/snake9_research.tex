@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 325, 10 December 2026}
+\date{Research state after Round 326, 11 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -252,7 +252,7 @@ census, local count and share certificates, and a finite potential summed
 along every actual snake. Section~\ref{sec:bound231} records the 230 theorem and the earlier bound of 231. Section~\ref{sec:bound233} preserves the earlier completed
 233 chain, and Section~\ref{sec:upper-proof} preserves the 235 argument
 and its empty-square refinement with their original constants.
-The contributor's branch on 10 December 2026 continued to state the
+The contributor's branch on 11 December 2026 continued to state the
 unconditional upper bound 230. Its Lean 4.35 audit checked 43,846
 certificate interfaces and 728 specification modules. The branch
 also states 229 under a stronger share-table assumption.
@@ -17332,6 +17332,67 @@ between components is disconnected, even allowing separate choices of
 the two deletions for each join. Consequently every snake of at least
 192 edges needs at least six sites outside every such union. For longer
 snakes take the first 192 edges.
+
+\subsection{Two nonterminal returns around the first 89 edges of donor 59}
+\label{sec:two-connectors326}
+\begin{theorem}\label{thm:two-connectors326}
+Fix an isometric image of the initial 89-edge interval of catalogue donor 59
+in a coordinate facet of $\Q_9$. Suppose that at least two other runs
+in this facet are each entered and left by a crossing. The maximum
+length of such a snake lies between 180 and 190 edges inclusive.
+Two returned runs of exactly two edges each allow at least 177 edges.
+\end{theorem}
+\begin{proof}
+Work in the original donor coordinates. A native vertex outside the
+marked arm cannot touch any of its 88 internal vertices. Exactly ten
+sites satisfy this condition. Inspect all $2^{10}$ subsets, retaining
+only induced linear forests with at least two other components of at
+least three vertices each. A two-vertex returned run would close a
+square with the two opposite crossing vertices. The marked run has no
+extension in any surviving set. One returned path is $(45,47,63)$.
+The other is $(36,52,60)$, $(52,60,56)$ or $(36,52,60,56)$.
+For each choice only the isolated vertex 42 can be added.
+Up to reversing the entire snake, the three sets without 42 allow 40
+orders, orientations and crossing choices each. The other three allow
+64 each. Explicit opposite-facet connections realise all 312 choices.
+
+For each of these six occupied sets, assign a Boolean variable to
+each opposite-facet site other than a mirror of a native internal
+vertex. Require both ends of each returned run to cross and at least
+one end of the marked run to cross. If 42 is present it must cross and
+is a global endpoint. Enforce degree one or two at every selected
+site, with exactly two global endpoints. A snake of at least 191 edges
+contains at least 96 vertices of each parity. Impose these two lower
+bounds. Each induced cycle gives a valid clause forbidding simultaneous
+selection of all its opposite-facet sites. Six independently checked
+refutations of the resulting propositional formulas exclude all such
+paths. The crossing order, connector lengths, endpoints and total length
+above the threshold are free.
+
+For the lower bound, regrow both ends after changing the two connectors,
+then select opposite-facet vertices jointly while retaining part of
+the resulting path. A 177-edge construction has horizontal run lengths
+$6,89,10,2,6,2,56$ with six crossings. Direct comparison of every pair
+in the ordered sequence verifies inducedness. With the three-edge return
+and singleton 42 a second construction has 180 edges. Its horizontal
+run lengths are $0,9,89,61,2,6,3,3$, with seven crossings. All 181
+vertices are distinct and exactly 180 of their 16,290 unordered pairs
+are adjacent, each in consecutive positions.
+\end{proof}
+
+The effect of fixing the two return lengths can be measured in $\Q_6$. A run in a five-dimensional facet
+can have at most six edges if two other runs are each entered and
+left. To verify this, translate its first vertex to zero and name
+coordinates in order of first use. Extend the run one edge at a time,
+requiring room for two disjoint, mutually nonadjacent three-vertex
+paths outside its closed neighbourhood. At length six there are 29
+choices of normalised ordered run and unordered returned triples.
+For each, enumerate the legal extensions in the opposite facet and
+the remaining native sites. With both returned runs of exactly two
+edges, the maximum is 25. It falls to 24 if the main run is between
+the returns. The maxima with two, one or zero geodesic connectors are
+25, 24 and 23 respectively. Allowing one returned run three edges
+gives a 26-edge construction, attaining the six-cube optimum.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 325, 10 December 2026}
+\date{Research state after Round 326, 11 December 2026}
 \begin{document}
 \maketitle
 
@@ -33,7 +33,7 @@ exclusions and share bounds. The saved audit passed. A fresh independent
 rebuild of the full proof remains pending.
 
 
-The contributor's branch on 10 December 2026 continued to state the
+The contributor's branch on 11 December 2026 continued to state the
 unconditional upper bound 230. Its Lean 4.35 audit checked 43,846
 certificate interfaces and 728 specification modules. The branch
 also states 229 under a stronger share-table assumption.
@@ -3481,9 +3481,29 @@ placements pass this first check. In each of them the outside vertices
 cannot join all the required components into one path.
 
 
+\subsection*{Two returns around an 89-edge arm}
+Fix the first 89 edges of donor 59 in one facet. Require the snake
+to enter and leave two further runs in that facet. An explicit path
+with 177 edges has horizontal run lengths $6,89,10,2,6,2,56$ joined
+by six crossings. Allowing one return three edges and including vertex
+42 as a native endpoint gives 180 edges. Across all choices of the connecting paths
+and both endpoints, the total length is at most 190. Only ten further
+sites in the original facet avoid the internal vertices of the arm
+and their neighbours. Requiring two returns leaves six possible
+occupied sets. For each set a checked finite calculation excludes
+every path containing 96 vertices of each parity, as would be
+necessary at 191 edges or more.
+
+In the six-cube the distinction between return lengths is sharp. The
+longest native run compatible with two returns has six edges. Keeping
+such a run and taking two returns of two edges each gives at most 25
+edges. To attain 25, both connectors must be shortest paths between
+their endpoints and the main run must lie before or after both returns.
+Lengthening one return to three edges permits 26, the six-cube optimum.
+
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
-in the companion manuscript and milestones through Round 325.
+in the companion manuscript, including its section on two nonterminal returns.
 The small-dimensional values appear in
 OEIS A099155~\cite{oeis}. Orland et al. give the published 191-edge
 construction~\cite{orland}.}

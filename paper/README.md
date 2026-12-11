@@ -1,13 +1,13 @@
 # Manuscripts
 
-Iori Hironaka, Tommy Ma and Steven Zhan maintain the full paper and its short explanation. The editions compiled on 10 December 2026 cover Rounds 323–325 and contain 328 and 51 pages respectively. The unrestricted interval is $191\leq a(9)\leq230$. [Latest mathematical results](../milestones/325-splicing-two-eight-dimensional-snakes/README.md) · [Typesetting and source receipts](bibliography-build.json)
+Iori Hironaka, Tommy Ma and Steven Zhan maintain the full paper and its short explanation. The editions compiled on 11 December 2026 cover Round 326 and contain 329 and 51 pages respectively. The unrestricted interval is $191\leq a(9)\leq230$. [Latest mathematical results](../milestones/326-rebuilding-two-connectors/README.md) · [Typesetting and source receipts](../milestones/326-rebuilding-two-connectors/manuscripts.json)
 
 The manuscript bibliographies list external sources. Refer to results proved in these papers by section, theorem or appendix.
 
 | Document | Current results | Source |
 |---|---|---|
-| [Short explanation (PDF)](pdf/snake9_frontier_explanation.pdf) | [Sharp thresholds for returns](pdf/snake9_frontier_explanation.pdf#page=50) · [The chosen 91-edge interval](pdf/snake9_frontier_explanation.pdf#page=50) · [Two optimal parents](pdf/snake9_frontier_explanation.pdf#page=50) · [Outside vertices](pdf/snake9_frontier_explanation.pdf#page=50) | [LaTeX source](snake9_frontier_explanation.tex) |
-| [Full research paper (PDF)](pdf/snake9_research.pdf) | [Sharp thresholds for returns](pdf/snake9_research.pdf#page=252) · [The chosen 91-edge interval](pdf/snake9_research.pdf#page=253) · [Two optimal parents](pdf/snake9_research.pdf#page=254) · [Outside vertices](pdf/snake9_research.pdf#page=255) | [LaTeX source](snake9_research.tex) |
+| [Short explanation (PDF)](pdf/snake9_frontier_explanation.pdf) | [Double-return arm](pdf/snake9_frontier_explanation.pdf#page=51) · [Sharp thresholds for returns](pdf/snake9_frontier_explanation.pdf#page=50) · [The chosen 91-edge interval](pdf/snake9_frontier_explanation.pdf#page=50) · [Two optimal parents](pdf/snake9_frontier_explanation.pdf#page=50) · [Outside vertices](pdf/snake9_frontier_explanation.pdf#page=50) | [LaTeX source](snake9_frontier_explanation.tex) |
+| [Full research paper (PDF)](pdf/snake9_research.pdf) | [Double-return arm](pdf/snake9_research.pdf#page=255) · [Sharp thresholds for returns](pdf/snake9_research.pdf#page=252) · [The chosen 91-edge interval](pdf/snake9_research.pdf#page=253) · [Two optimal parents](pdf/snake9_research.pdf#page=254) · [Outside vertices](pdf/snake9_research.pdf#page=255) | [LaTeX source](snake9_research.tex) |
 
 ## Earlier results
 

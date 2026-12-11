@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| How long can two returns survive the first 89 edges of donor 59? | [326. A 177-edge short-return construction, a 180-edge mixed return and a 190-edge ceiling](326-rebuilding-two-connectors/README.md) |
 | How much can a pair of optimal lower-dimensional snakes contribute? | [325. Whole-parent deletions, outside sites and the exact seven-to-eight-dimensional comparison](325-splicing-two-eight-dimensional-snakes/README.md) |
 | How long can the last 91 edges of donor 59 survive in a returning snake? | [324. A 182-edge path, an upper bound of 189 and two-fragment limits](324-maximising-a-returning-arm/README.md) |
 | When do two returns become possible? | [323. Sharp 89/90 threshold and a 184-edge single-return construction](323-return-at-91/README.md) |
