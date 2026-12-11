@@ -43,7 +43,7 @@ if __name__ == "__main__":
     if os.path.exists(res):
         done = {l.split()[0] for l in open(res) if l.strip()}
     for j, (k, ax) in enumerate(jobs):
-        if j % nw != w: continue
+        if (k * 9 + ax) % nw != w: continue  # global job index, so a k-range run keeps the full-range shard assignment
         tag = f"{k}:{ax}"
         if tag in done: continue
         t0 = time.time()
