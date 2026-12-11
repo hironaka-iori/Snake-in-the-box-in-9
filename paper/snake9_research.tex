@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 330, 11 December 2026}
+\date{Research state after Round 331, 11 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -17711,6 +17711,99 @@ six-edge second return. With a gain of one edge, the two ends of a
 returned run cannot both stay fixed, by bipartiteness. A 97-edge
 parent reaches 98 by moving its return tip from 80 to 82 and
 replacing opposite vertex 16 by 0.
+
+\subsection{Reconstructing both returns from the opposite facet}
+\label{sec:two-compartments331}
+Fix the 12-edge native arm from 34 to 36 and the 35-edge native arm
+from 201 to 133 in Section~\ref{sec:marked330}. A separate native
+component can use only sites at distance at least two from both arms.
+
+\begin{proposition}\label{prop:returns331}
+The 77 available native sites induce two connected components, of
+orders 18 and 59. Their longest induced paths have 13 and 35 edges.
+Up to reversal, there is one longest path on the 18 sites and there
+are 858 on the 59 sites. Every one of the 858 can be placed alongside
+the unique 13-edge return in the native facet.
+\end{proposition}
+\begin{proof}
+Delete the two arms and all their neighbours from the labelled
+eight-cube. The remaining components have 23 and 110 edges, with no
+edge between them. Starting at each site, extend the tip to each unused
+neighbour that is adjacent to no earlier site of the path. Every ordered
+induced path is obtained once from its first vertex. Including paths of
+length zero, this gives 1,656 and 248,594,857 ordered paths respectively.
+An independent count retains the current tip and the reachable allowed
+sites. On leaving a tip, delete all its neighbours from the allowable
+sites for subsequent steps. Summing over the possible next tips gives
+the same maximum lengths and the same number of globally longest paths
+from each starting site. Dividing the total counts of longest paths by two gives the stated
+unoriented counts.
+\end{proof}
+
+Join two longest paths in the 59-site component when one can replace
+one occupied site by another, keeping the other 35. Comparing all
+pairs of supports gives 1,862 such exchanges and 15 connected
+components. The earlier 348 placements form one whole component.
+Among the other 510, the fewest replacements needed to obtain an
+earlier support are two for 194 placements, three for 196, four for
+84 and five for 36. These distances count replacements directly,
+without requiring the intermediate sets to be longest paths.
+One new placement retains both longer-return tips, 26 and 75, but
+makes native site 116 interior. Its mirror 372 must be removed from
+the opposite set of archive record 18. A placement in another new
+component has tips 26 and 116, both with occupied mirrors in the
+archive, and requires the removal of opposite site 344.
+
+With both returns at their maximum lengths, there are exactly two
+possible extensions at the tips of the marked arms. Adding 42 at tip 34
+is possible for all 858 placements. Adding 193 at tip 201, with or
+without the addition of 42, is possible for exactly 24 placements.
+They form six whole exchange components outside the earlier 348.
+Indeed, 42 removes no site from either available component, whereas
+193 forbids site 65 of the larger component. The 24 compatible longest
+paths are precisely those avoiding 65. Checking all four tips after
+each extension gives no further extension.
+
+\begin{proposition}\label{prop:far-first331}
+Fix the opposite occupation $F$ and the two marked native arms. Seek
+exactly two further native components, each a nonterminal return with
+distinct tips, one in each available component. For any feasible choice
+of crossings, the two longest compatible returns can be chosen
+independently. If they have $r$ and $s$ edges and the arms together
+have $m$ vertices, the longest completion with those crossings has
+$|F|+m+r+s+1$ edges.
+\end{proposition}
+\begin{proof}
+The opposite occupation must induce disjoint paths, allowing single
+vertices. Each marked arm meets the opposite facet at one or both tips.
+Assign two distinct tips to each return, whose mirrors are occupied
+opposite vertices of degree at most one. Each occupied mirror of a
+marked arm must also be a tip of the arm with opposite degree at most
+one. Contract each of the four native paths and each opposite path.
+The crossings must join these components into one path. If the fixed
+arms supply $h$ crossings and $F$ has $c$ components, the contracted
+path has $h+4$ edges and $4+c$ vertices, so $c=h+1$. This test
+uses only the chosen tips and the opposite paths. Within each native
+component keep the two chosen tips and forbid all other sites with
+occupied opposite mirrors. A longest induced path between the tips
+in one component puts no restriction on the other component. Conversely,
+these two paths and the crossings realise the prescribed connected path
+without chords. Counting their vertices and subtracting one gives the
+formula.
+\end{proof}
+
+Allow both returns to have arbitrary positive lengths in their
+respective components. Among opposite sets obtained from the aligned
+191-edge archive record 18 of Proposition~\ref{prop:shortcut330} by
+deleting at most three sites and adding at most three, retaining 42
+gives exact maximum 191. Requiring both 42 and 193 gives no completion
+in the same neighbourhood. In each case the enumeration visits
+21,553,476 opposite occupations before checking the crossings. With
+neither extension, at most two deletions and two additions around
+record 18 give maximum 189. Under the same two-edit limits on each
+side around the opposite set of the 189-edge construction, the maximum
+is 189 with the original arms and 191 with 42. All these limits concern
+the specified opposite neighbourhoods.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

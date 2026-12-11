@@ -6,6 +6,8 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+Fixing the marked 12-edge and 35-edge native arms leaves two compartments with longest returns of 13 and 35 edges. The longer compartment admits 858 maximum placements. Of the 510 outside the earlier exchange component, 24 permit the second marked arm to grow at site 193. [Native placement theorem and opposite-facet reconstruction](milestones/331-rebuilding-the-longer-return/README.md)
+
 **A 189-edge snake realises the 13-edge short return.** Its exact native occupation permits no longer completion, even with every other opposite-facet site free and both designated returns nonterminal. Adding native site 42 gives a 191-edge example with the same four marked intervals. [Ordered constructions and proofs](milestones/330-lengthening-two-returns/README.md) · [Active route](further-research/routes/ACTIVE.md)
 
 A 192-edge snake obtained by exchanging vertices within the two returns of either studied near-record parent must omit at least seven original opposite-facet vertices. This covers all 505 native occupations from the 190-edge parent and all 1,044 from the 191-edge parent. [Exchanges and exact scope](milestones/329-moving-a-return-port/README.md) · [Round 329 handoff](milestones/329-moving-a-return-port/PAUSED.md)

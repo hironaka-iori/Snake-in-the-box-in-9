@@ -367,3 +367,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 328 | [The 190-to-191 transition and exact containment maxima](328-rebuilding-a-near-record-double-return/README.md) |
 | 329 | [Changing the crossings of two native returns](329-moving-a-return-port/README.md) |
 | 330 | [Lengthening the short return in a 191-edge parent](330-lengthening-two-returns/README.md) |
+| 331 | [Rebuilding two returns in separate native compartments](331-rebuilding-the-longer-return/README.md) |

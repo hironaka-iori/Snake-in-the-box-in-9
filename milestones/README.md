@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| How can the two nonterminal returns be rebuilt outside the earlier 348 placements? | [331. Two native compartments and 858 longest placements](331-rebuilding-the-longer-return/README.md) |
 | How long can the marked 13-edge return survive in this placement? | [330. A verified 189-edge snake and its exact maximum](330-lengthening-two-returns/README.md) |
 | How many opposite vertices must change when two returns move? | [329. Complete native exchange families and necessary opposite-facet omissions](329-moving-a-return-port/README.md) |
 | What changes when the returns of a 190-edge path can become terminal? | [328. Exact maxima of 190 and 191 for the same three placed intervals](328-rebuilding-a-near-record-double-return/README.md) |

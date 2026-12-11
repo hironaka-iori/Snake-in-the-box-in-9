@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 330, 11 December 2026}
+\date{Research state after Round 331, 11 December 2026}
 \begin{document}
 \maketitle
 
@@ -3592,6 +3592,29 @@ In eight dimensions, replacing $88,89,91$ by $88,72,73,75,91$ inside
 a return raises one path from 96 to 98 edges without changing either
 crossing. An increase of one edge in a return requires at least one new
 tip because the colours of the two tips determine its length parity.
+
+\subsection*{Which longer returns are available?}
+Keep the marked 12-edge and 35-edge native arms. Removing these arms
+and all sites adjacent to them leaves two separate regions, of 18 and
+59 sites. The first has a unique longest path of 13 edges, up to
+reversal. The second has 858 longest paths of 35 edges. Any of those
+858 can coexist with the short return in the native facet. The old
+348 placements form one connected group under single-site replacements.
+The other 510 form fourteen groups.
+
+All 858 placements allow the 12-edge arm to grow by adding site 42.
+Exactly 24, in six of the new groups, also allow the marked 35-edge
+arm to grow at tip 201 by adding 193. This second extension forbids
+site 65 in the larger region. The archived 191-edge construction
+has 65 and therefore requires a different longer return to use 193.
+
+Once the opposite vertices and the crossings are prescribed, the
+longest native returns between the chosen tips can be found separately
+in the two regions. Rebuilding both returns in this way around the
+191-edge archive path, with at most three opposite vertices removed
+and three added, gives maximum 191 when the first arm retains 42.
+Adding 193 as well prevents any completion within the same limits.
+The opposite facet outside this neighbourhood remains open.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
