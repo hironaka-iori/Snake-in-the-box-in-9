@@ -9,7 +9,7 @@ while true; do
   python3 - <<'P'
 tf='retag_b_tags.txt'
 tags=[t for t in open(tf).read().replace('\n',',').split(',') if t.strip()]
-owned={t for l in open('retag_sets.txt') if l.strip() and not l.startswith(('#','set8')) and len(l.split())>2 for t in l.split()[2].split(',')}
+owned={t for l in open('retag_sets.txt') if l.strip() and not l.startswith(('#','set8')) for f in l.split()[2:] for t in f.split(',') if ':' in t}
 for l in open('logs/shadow_192_4.txt'):
     x=l.split()
     if len(x)>3 and x[2]=='r=4' and x[3]=='TIMEOUT':
