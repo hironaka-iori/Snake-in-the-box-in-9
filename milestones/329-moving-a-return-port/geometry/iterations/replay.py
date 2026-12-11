@@ -107,8 +107,10 @@ def replay(name, source):
         ('both_tip_pairs',[i for i,r in enumerate(states) if all(x!=y for x,y in zip(r['ports'],states[0]['ports']))])):
         least=min(ranks[i][0] for i in allowed)
         ties=[i for i in allowed if ranks[i][0]==least]
+        levels=sorted({ranks[i][0] for i in allowed})
         ranking[kind]=dict(count=len(allowed),minimum_drops=least,minimum_additions=least+gap,
-                           shortest_representative=min(ties,key=lambda i:(dist[i],i)),state_ids=ties)
+                           shortest_representative=min(ties,key=lambda i:(dist[i],i)),state_ids=ties,
+                           ids_by_minimum_drops={k:[i for i in allowed if ranks[i][0]==k] for k in levels})
     fibres=Counter(m[1] for m in masks)
     return dict(vertices=len(states),undirected_edges=sum(map(len,edges))//2,by_depth=dict(sorted(Counter(dist.values()).items())),
                 distinct_pair_ports=len({tuple(map(tuple,r['ports'])) for r in states}),
@@ -122,4 +124,5 @@ if __name__=='__main__':
     summary={k:replay(k,originals[k]) for k in ('near190-any','records-any')}
     (HERE/'replay.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8',newline='\n')
     for k,s in summary.items():
-        print(k,s['vertices'],s['undirected_edges'],s['length_192_port_bounds'])
+        print(k,s['vertices'],s['undirected_edges'],
+              {key:row['minimum_drops'] for key,row in s['length_192_port_bounds'].items()})
