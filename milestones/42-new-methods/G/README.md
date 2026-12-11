@@ -65,6 +65,12 @@ W1..W5 = 14, 26, 39, 52, 64. (Consecutive segments lose: two segments joined by 
 `./chainw 5 4 193 -e L` with KMAX=5 leaves **0 words for every L = 1..14** (`logs/enum_L1-14_V193.txt`).
 **No 192-edge snake in Q9 has some 4 axes crossed <= 14 times in total.**
 
+**Audit / reproduction:** `./audit_L14.sh` recompiles `chainw.c` and rebuilds W2..W5 from an empty cache. It then
+enumerates L = 1..14 and prints `words=0` for each. Checked on 11 Dec: W5=64 in 27 s. With `NOLF=1` (no LF_r cap), the
+cache came out byte-identical after sorting.
+How the claim follows: `enumw` prunes a prefix when DP(windows of the prefix) + min-partition of the remaining segments into
+windows of size <= KMAX, each costing W_size, is < V. For L = 14 (15 segments) the root already gives 3 x W5 = 192 < 193.
+
 ### L = 15, single segment per fibre (Hamiltonian fibre order; `run_single.sh`, `logs/single_V193.txt`)
 131 Hamiltonian paths of Q4 up to Aut(Q4) x reversal (`hampaths.py`, 91392 directed paths). Status: see log.
 
@@ -75,5 +81,8 @@ target t, t+1 has already been refuted, so `max <= t` is stored. Such windows ar
 only ever used as upper bounds, so this is sound.
 
 ### L = 15, all words (`run_enum.sh 15`, `logs/enum_L15_V193_*.txt`)
+First pass, KMAX=9, 10 s CPU limit per word: 9 552 canonical words survive the prefix bound. Of these, 9 076 are UNSAT,
+378 are TIMEOUT (second pass: `run_timeouts.sh 15`) and 98 are HAM (covered by `run_single.sh`), with 0 SAT.
+W6..W9 (upper bounds) = 77, 90, 102, 114.
 263 316 canonical words survive the 5-window bound. Each is decided exactly. Hamiltonian words are tagged HAM and left to the
 single-segment sweep. Words over the per-word CPU limit are tagged TIMEOUT and re-run without a limit.
