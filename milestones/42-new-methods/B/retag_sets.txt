@@ -16,4 +16,12 @@ set8 B 106:6 (+ any new TIMEOUTs from B shards 0-2 hi)
 set9a B2 - 8:5,58:6,58:7,63:4,67:7,76:7,74:5,78:8,103:5
 set9b B2 - 103:6,82:6,113:5,111:5,9:5,81:8,7:5,90:8,70:5
 set8+ B - 106:7 (after 106:6)
-unassigned - 91:5
+set8 B - 91:5 (started 23:05 UTC Dec 11)
+set10 M9 - 109:5,113:6,120:8,31:8,36:3 (log _retag_m9.txt)
+set11 M9 - 5:5 at TL 43200 (log _retag_m9_long.txt)
+set12 D - 67:5,80:8,89:7,98:6 (log _retag_d3.txt)
+set13 E - 104:5 (log _retag_e.txt)
+set14 E - 120:6,106:8,102:5,85:8,89:8,90:5 (tails of set6a-d, run first by E; S2 will reach them last) (log _retag_e2.txt)
+note - 80:8,89:7,98:6 are in both set6 (S2, late) and set12 (D)
+set15 S0 - 112:5,112:6 (log _retag_s0.txt)
+unassigned -
