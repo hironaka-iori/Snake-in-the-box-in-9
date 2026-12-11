@@ -39,12 +39,14 @@ static void lipdfs(int v,u32 used,u32 blk,int len,u32 A){
 }
 static int lip(u32 A){ lipbest=0; u32 r=A; while(r){int v=__builtin_ctz(r); r&=r-1; lipdfs(v,1u<<v,0,1,A); if(lipbest>=MAXP)break;} return lipbest; }
 #define CB 24
-u32 *ck; unsigned char *cv;
+u32 *ck; unsigned char *cv; unsigned ufill=0;
 static int ubF(u32 F){
   if(!F) return MAXP;
   u64 hs=((u64)F*0x9E3779B97F4A7C15ULL)>>(64-CB);
   while(cv[hs]){ if(ck[hs]==F) return cv[hs]-1; hs=(hs+1)&((1u<<CB)-1);}
-  int r=lip(~F&QMASK); ck[hs]=F;cv[hs]=r+1; return r;
+  int r=lip(~F&QMASK);
+  if(++ufill > (3u<<(CB-2))){ memset(cv,0,1u<<CB); ufill=1; hs=((u64)F*0x9E3779B97F4A7C15ULL)>>(64-CB); } // keep load < 75%
+  ck[hs]=F;cv[hs]=r+1; return r;
 }
 // ---- window max cache keyed by canonical word ----
 #define MC 22
@@ -67,7 +69,7 @@ int nfix=0; u32 fixm[64]; int fixe[64], fixs0=0;
 // ---- search context ----
 #define MAXK 40
 typedef struct{ int N; int H[MAXK]; char rel[MAXK][MAXK]; short M[MAXK][MAXK]; u32 Fs[MAXK+1][MAXK]; int sumv,best; int cur[MAXK]; int bestc[MAXK]; int pf[64]; int rtot[64];
-  int stride,rank; long nodes; int found; int target; int usefix; } Ctx;
+  int stride,rank; long nodes, iters; int found; int target; int usefix; } Ctx;
 int LFt[MAXK+2]; // LF_r(Q_h): max induced linear forest with <= r paths (h=5: 14,14,15,16,16,...)
 static int bound(Ctx*c,int from,u32*F){
   int N=c->N; int ub[MAXK]; for(int j=from;j<N;j++) ub[j]=ubF(F[j]);
@@ -99,6 +101,10 @@ static void dfs(Ctx*c,int i,int s){
   u32 F=c->Fs[i][i];
   P*L=pl[s]; int n=pn[s];
   for(int k=0;k<n;k++){ P*p=&L[k]; if(p->len<need)break; if(p->mask&F)continue;
+    if(((++c->iters)&63)==0){ double now=(double)clock()/CLOCKS_PER_SEC;
+      if(blkdeadline>0 && now>blkdeadline){ blkabort=1; return; }
+      if(NODELIM && c->usefix==2 && now-wstart>NODELIM){ aborted=1; return; } }
+    if(aborted||blkabort) return;
     if(c->usefix && i<nfix){ if(p->mask!=fixm[i]||p->end!=fixe[i]) continue; }
     else if(i==0){ if(k%c->stride!=c->rank) continue;
       int nxt=0,ok=1; for(int t=0;t<p->len-1;t++){ if(p->tr[t]>nxt){ok=0;break;} if(p->tr[t]==nxt)nxt++; } if(!ok)continue; }
