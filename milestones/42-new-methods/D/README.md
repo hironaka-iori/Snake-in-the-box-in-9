@@ -102,3 +102,27 @@ replacement. A 192 would only come out of the sweep if one exists with an archiv
   from D's walk logs. Duplicates are removed by canonical class, which leaves 127 classes,
   x 9 axes x 2 sides = 2286 instances. The run uses B/qsat.py; most instances take 1-25 s.
   The log is logs/nonbank_W_of_NW.txt; a SAT line is also written to FOUND192.txt.
+
+## Non-bank sweep results (10 Dec, 07:10)
+- First set: 127 classes x 18 = 2286 instances, all done. 2285 UNSAT and 1 TIMEOUT at
+  600 s (66:8:1, k=2), with no SAT.
+- Extended set (inputs_ext.txt, 304 classes: 109 of 190, 175 of 189, 20 of 188): 483 of
+  5472 done so far, 445 UNSAT and 38 TIMEOUT, no SAT. The timeouts are on axes with k = 1-5. The 190 instances average about
+  90 s, so the rest needs about 10+ h on 4 cores. This is the part worth sharding:
+  `sweep_shard.sh W NW 600 ext`.
+- My first runtime estimate (about 55 min for 2286) was wrong. The measured rate is about
+  10-20 instances per minute on 4 cores, and the 600 s timeouts dominate the time.
+
+## Timeout reruns at 3600 s (`retime.py`, 10 Dec, finished 14:32)
+
+The 60 TIMEOUT instances from the 600 s runs were rerun at 3600 s with 4 workers:
+1 from v1 (66:8:1, k=2) and 59 from the local ext run (all 190-edge sources).
+Log: `logs/retime_3600.txt`.
+
+- 56 UNSAT, 4 TIMEOUT again, 0 SAT. No 192.
+- Solve times of the UNSAT ones: 351 s to 2996 s, median about 900 s.
+- v1/66:8:1 is UNSAT.
+- Still TIMEOUT at 3600 s: ext/22:4:0 (k=1), ext/45:8:0, ext/46:8:0 and ext/47:8:1 (k=4).
+- B's one-crossing solver was not used for the k=1 cases. It decides only snakes
+  with exactly one crossing, while this query leaves k free, so an UNSAT from it
+  would not close the instance.
