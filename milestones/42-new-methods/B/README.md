@@ -93,3 +93,9 @@ What follows from the UNSAT results:
   - Do not fleet this as it stands.
   - It needs a stronger model first, for example a counting bound on |A| + |B| inside
     subcubes, or a better connectivity encoding.
+
+## Note: k-range shard mapping (fixed in 9a2456ac)
+Before 9a2456ac, a run `shadow_sat.py L R TL W NW a:b` took the jobs whose index inside the range was
+W mod NW. For 66:131 that is full-range shard (W + 34) mod 40 (66*9 = 594 = 34 mod 40); the commit
+message of 9a2456ac says W+14, which is wrong. Result lines are keyed by tag, so they stay valid; the
+r=4 sweep ends with a retag pass over every tag missing from the merged log.
