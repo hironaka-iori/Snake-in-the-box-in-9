@@ -37,3 +37,26 @@ Bitmask DFS over segments (uint64 masks over Q6).
   0012100102 and passes check.py (logs/calib_q7_V51.txt; 7 words with long 0-runs timed out at 60 s).
 - Bank 127 (word 010200001012, Q6 x Q3): with its first 5, 7 or 9 segments fixed (`FIXFILE`), the
   engine re-finds a valid 191 (check.py OK); with 5 fixed in 18 s.
+
+## Results (V = 193 vertices = 192 edges; every SAT answer would be checked with src/check.py)
+### One segment per fibre (Hamiltonian light words; the case is exactly these 3 words up to symmetry)
+All 3 words are palindromes up to relabelling, so positions S = 0..3 of the first maximal segment suffice.
+Driver `run_oneseg.sh` (units word x S x shard/100), log `logs/oneseg_V193.txt` (snapshots in logs/snap).
+Word 0121012 is run by the coordinator (`logs/snap/oneseg_V193_coord.txt`).
+- 0102010: S=3 and S=2 complete, UNSAT. S=1 99/100 shards UNSAT at 17:51 UTC on 11 Dec. S=0 in progress.
+- 0102101: queued.
+Cost is heavy-tailed: shards take from about 1 min to more than 3 h; S=0 and S=1 dominate.
+
+### Window neighbourhoods of the 44 known Q6xQ3 snakes (`lns.py`, `lns2.py`, seeds `q6q3_seeds.txt`)
+Seeds: the 4 bank 191s, plus 15 x 190, 23 x 189 and 2 x 188 from F's non-bank pool (filter: 3 smallest axis counts sum <= 16).
+An instance keeps every segment outside a window of W consecutive segments (paths and fibres)
+and decides exactly whether the window can be refilled so that the snake has 192 edges.
+- W=4, window light sub-word free with 1, 3 or 5 moves: 30,015 instances, all UNSAT, 0 timeouts.
+- W=5, free sub-word with 2, 4 or 6 moves: 81,189 instances, 81,138 UNSAT, 0 SAT, 51 TIMEOUT at 600 s
+  (listed in logs/snap/lns2_W5_timeouts.txt).
+- W=6 and W=7 with the original light word: in progress.
+- Check: at V=192 (191 edges), every bank window is re-found, and only with its original sub-word.
+
+### Not decided
+Light words that revisit fibres, in general. The global bound (fibre caps, pair bounds) allows
+about 208 vertices, so exhausting these words with this engine is not feasible.
