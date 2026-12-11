@@ -99,3 +99,16 @@ The beam from an empty start plateaus far below the bank: W=20k gives 173-178, W
   nb189 105/111/121.
 - `new189_canon.txt` comes from `make_nb189.py`. It holds 116 classes of 189, out of 202 found, that are not a
   sub-path of the bank or of any 190 or 191 found here, each in both directions.
+
+## Split regrowth (restartable heavy prefixes)
+
+`regrow_split.sh SET P IDX [K=6] [CAP=1e9] [JOBS=1]` runs the same exact suffix regrowth as
+`regrow_shard.sh` for one prefix, but split into pieces: `split_prefix.py` extends the prefix by K edges
+in every way the endgame DFS would branch (snake rule, lowest-unused-coordinate symmetry break, duplicate
+vertex set + head + used-coordinate count dropped), and each piece runs the DFS with `B0=191`, which prunes
+every branch that cannot reach 192 edges from the start. A piece that exceeds CAP nodes is split again.
+Pieces are logged in `logs/split/SET_P_IDX/done.txt`, so a container restart costs at most the pieces in
+flight. When all pieces are exact, `idx=IDX max=M ... split` goes to `logs/shard/SET_P_split.log`;
+`max=191` there means "no completion of >= 192 edges" (with B0=191 a smaller true maximum also prints 191).
+Check on bank P=100 idx 46: unsplit DFS 53.0M nodes (B0=0) / 32.03M nodes (B0=191); split K=4, CAP=2e6:
+190 exact pieces, 32.03M nodes in total, max 191, matching the unsplit run.
