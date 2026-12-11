@@ -1,5 +1,7 @@
 """Summarise only replayed exclusions in the labelled native families."""
+import argparse
 from collections import defaultdict
+from hashlib import sha256
 import gzip
 from membership import HERE,ITERATIONS,family
 import json
@@ -41,3 +43,18 @@ for label in ('near190-any','records-any'):
 for label,t in out.items():
     print(label,len(t['excludes_192']),[(k,b['first_open_deletion_lower_bound'],b['first_open_states'])
                                         for k,b in t['remaining_bands'].items()])
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--checkpoint',action='store_true')
+    args=ap.parse_args()
+    if args.checkpoint:
+        dest=HERE/'checkpoints'
+        dest.mkdir(exist_ok=True)
+        old={r['proof'] for f in dest.glob('*.json') for r in json.loads(f.read_bytes())}
+        fresh=[r for r in ledger if r['status']=='excluded' and r['proof'] not in old]
+        if fresh:
+            payload=(json.dumps(fresh,separators=(',',':'))+'\n').encode('utf-8')
+            name='certificates-'+sha256(payload).hexdigest()[:16]+'.json'
+            (dest/name).write_bytes(payload)
+            print(name,len(fresh),sum((HERE/'proofs'/r['proof']).stat().st_size for r in fresh))

@@ -13,8 +13,9 @@ from reconnect import G, formula, interval, read, rebuild, save
 from hashlib import sha256
 
 def prepare(row, minimum, colour):
-    path=row['ordered_vertices']
-    pieces=[list(g) for _,g in groupby(path,lambda v:v>>8)]
+    pieces=row.get('runs')
+    if pieces is None:
+        pieces=[list(g) for _,g in groupby(row['ordered_vertices'],lambda v:v>>8)]
     options=[]
     for move in row['moves']:
         runs=[move['replacement'] if i==move['run_index'] else p

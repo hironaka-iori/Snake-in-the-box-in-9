@@ -14,6 +14,7 @@ ap.add_argument('--seconds',type=int,default=15)
 ap.add_argument('--until',required=True)
 ap.add_argument('--seed',type=int,default=329)
 ap.add_argument('--kind',choices=['both_tip_pairs','both_supports'],default='both_tip_pairs')
+ap.add_argument('--priority-ids',nargs='+',type=int,default=[])
 args=ap.parse_args()
 args.family,args.short,args.minimum,args.component_cuts='records-any','all',192,True
 ledger=HERE/'results.json'
@@ -45,9 +46,10 @@ with TemporaryDirectory() as tmp:
     tools=rebuild.masks.compilers(scratch)
     def priority(item):
         ids=item[1]
+        preferred=not set(args.priority_ids).intersection(ids)
         if args.level=='all':
-            return (len(ids),-min(cost[i] for i in ids),ids)
-        return (-len(ids),0,ids)
+            return (preferred,len(ids),-min(cost[i] for i in ids),ids)
+        return (preferred,-len(ids),0,ids)
     for _,group in sorted(groups.items(),key=priority):
         if (until-datetime.now(timezone.utc)).total_seconds()<args.seconds+17:
             break
