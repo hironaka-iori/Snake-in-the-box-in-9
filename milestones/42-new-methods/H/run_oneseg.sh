@@ -1,0 +1,11 @@
+#!/bin/bash
+# Exhaustive one-segment-per-fibre (Hamiltonian light word) decision in Q6 x Q3 at V vertices.
+# Units: word x S (position of the first maximal segment) x shard (of NSH). Resumable.
+# usage: setsid nohup ./run_oneseg.sh V NSH P > /dev/null 2>&1 &
+cd "$(dirname "$0")"
+V=${1:-193}; NSH=${2:-100}; P=${3:-4}
+LOG=logs/oneseg_V${V}.txt; touch $LOG
+for w in 0102010 0102101 0121012; do for S in 0 1 2 3 4 5 6 7; do for k in $(seq 0 $((NSH-1))); do
+  echo "$w $S $k"; done; done; done | while read w S k; do
+  grep -q "word=$w V=$V S=$S shard=$k/$NSH " $LOG || echo "$w $S $k"; done | \
+  xargs -P $P -L 1 bash -c 'r=$(./fchain 6 3 $0 '"$V"' $1 $2 '"$NSH"' 1000); echo "$r" | grep -E "^(SOL|DONE)" >> '"$LOG"
