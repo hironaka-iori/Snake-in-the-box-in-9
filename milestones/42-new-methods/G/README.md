@@ -1,0 +1,47 @@
+# G: exact fibre-chain search in the Q5 x Q4 product family
+
+Status: work in progress. Tables are filled in as runs finish. **No 192 found.**
+
+## Model
+Coordinates (u, f): u in Q5 (heavy, 5 bits), f in Q4 (light, 4 bits). A snake in this family is a walk
+over fibres H[0], H[1], ..., H[K-1] (consecutive fibres are Q4-adjacent, repeats allowed). Segment S_k is
+an induced path of Q5 placed in fibre H[k], and the walk takes one light move from end(S_k) to start(S_{k+1})
+at the same Q5 point. For i < j the induced-path conditions of the Q9 snake are exactly:
+
+| relation of H[i], H[j] | condition |
+|---|---|
+| equal | S_j avoids the closed Q5-neighbourhood of S_i |
+| Q4-adjacent, j = i+1 | end(S_i) = start(S_j) and S_i ∩ S_j = {that point} |
+| Q4-adjacent, j > i+1 | S_i ∩ S_j = ∅ |
+| distance >= 2 | none |
+
+(Q9 vertices (x,f), (y,g) are adjacent iff f=g and x~y, or x=y and f~g.) Vertices = Σ|S_k|, and edges = vertices - 1.
+`bankadmit.py` checks that all 127 Q5xQ4 bank snakes satisfy exactly these rules (0 rejected).
+
+## Solver: `chainw.c` (fixed light word)
+- All induced paths of Q5 are enumerated per start point as (uint32 mask, end, transitions). There are 41186 per start, 14 vertices max.
+- DFS places S_0, S_1, ... in order. The forbidden mask of each later position is updated with AND/OR only.
+- Symmetry: Aut(Q5) is broken by fixing start(S_0)=0 and requiring S_0's transitions in first-use order. Aut(Q4) and
+  reversal are broken on the word side (canonical words / Hamiltonian-path representatives).
+- Bound: a DP over partitions of the unplaced positions into consecutive windows. A window costs
+  min(M(window), Σ per-position bound). M(window) is the exact maximum of that window solved alone
+  (start free), and it depends only on the window's light word up to relabelling and reversal. It is computed recursively by the
+  same search and cached in `blocks_h5.txt` (key = canonical word). The per-position bound is the longest induced path
+  of Q5 inside the currently allowed set (`lip`, cached).
+- `chain2.c` is the earlier single-segment version (Hamiltonian path input). `chainw.c` supersedes it.
+
+## Soundness checks
+1. **Bug found by the bank re-find test (fixed).** The first `lip()` removed each processed start vertex from the
+   allowed set, which also dropped paths through that vertex as an interior point. This made the bound unsound.
+   With the first 19 segments of bank #0 fixed, the search wrongly answered UNSAT. Fixed, and `LIPTEST=1 ./chainw 5 4 0 0`
+   compares `lip` with a brute-force scan of all enumerated paths on 200 000 random forbidden sets: 0 mismatches.
+   All results from before the fix were discarded (moved to `logs/invalid_lipbug/`, do not use).
+2. **Graduated bank re-find** (`bankgrad.sh IDX 192`): fix the first k segments of bank snake IDX (light word and
+   segment masks from `bankseed.py`), and the search must find >= 192 vertices on that word. Results are in `logs/bankgrad_*.txt`.
+3. **Calibration, single segment per fibre** (Hamiltonian fibre order). Every SAT output passes `src/check.py`:
+   - Q5xQ2 (Q7): max 50 vertices = 49 edges (a(7) = 50). The older plain DFS `chain1.c` (no window bounds) gives the same.
+   - Q5xQ3 (Q8): max 95 vertices = 94 edges on each of the 3 Hamiltonian paths of Q3 (a(8) = 98).
+   So single-segment chains fall short of the known maxima, as the bank's hub fibres also suggest.
+
+## Results
+(filled in below as runs complete)
