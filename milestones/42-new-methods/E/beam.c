@@ -3,6 +3,8 @@
 // Usage: ./beam key=value ...  (see defaults in main)
 //  n=9 W=20000 E=175 NL=2000000 K=16 lam=0 a=1 b=0 noise=0 seed=1 target=192 report=191
 //  bank=bank_tr.txt out=out.txt ET=0 (0 = endgame on every beam state)
+//  B0=0: initial best of each endgame DFS. B0=191 prunes every branch that cannot reach 192 from the start;
+//  the reported max is then 191 unless a completion of >= 192 edges exists.
 // Score of a child = a*free + b*reachbound - lam*pen + noise*N(0,1), where
 //  free = #vertices neither on the path nor adjacent to it,
 //  reachbound = parity bound on the component reachable from the head,
@@ -19,7 +21,7 @@
 
 #define MAXV 512
 #define MAXL 260
-static int n = 9, NV, W = 20000, E = 175, K = 16, target = 192, report = 191, ET = 0;
+static int B0 = 0; static int n = 9, NV, W = 20000, E = 175, K = 16, target = 192, report = 191, ET = 0;
 static long NL = 2000000;
 static double lam = 0, A = 1, B = 0, noise = 0;
 static unsigned long seed = 1;
@@ -122,7 +124,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(k, "a")) A = atof(v); else if (!strcmp(k, "b")) B = atof(v); else if (!strcmp(k, "noise")) noise = atof(v);
         else if (!strcmp(k, "seed")) seed = atol(v); else if (!strcmp(k, "target")) target = atoi(v); else if (!strcmp(k, "report")) report = atoi(v);
         else if (!strcmp(k, "bank")) bankf = v; else if (!strcmp(k, "out")) outf = v; else if (!strcmp(k, "ET")) ET = atoi(v);
-        else if (!strcmp(k, "init")) initf = v; else if (!strcmp(k, "P")) P = atoi(v);
+        else if (!strcmp(k, "init")) initf = v; else if (!strcmp(k, "P")) P = atoi(v); else if (!strcmp(k, "B0")) B0 = atoi(v);
         else { fprintf(stderr, "unknown %s\n", k); return 1; }
     }
     NV = 1 << n; fout = fopen(outf, "a");
@@ -212,7 +214,7 @@ int main(int argc, char **argv) {
         for (int i = 0; i < ne; i++) {
             DFS *S = malloc(sizeof(DFS)); State *s = &cur[i];
             buildnb(s, S->nb, S->onp); memcpy(S->p, s->p, sizeof(uint16_t) * (s->len + 1)); S->len = s->len; S->nused = s->nused;
-            S->nodes = 0; S->best = 0; S->nrec = 0;
+            S->nodes = 0; S->best = B0; S->nrec = 0;
             dfs(S);
             int ok = S->nodes <= NL; solved += ok; totnodes += S->nodes;
             #pragma omp critical(h)
