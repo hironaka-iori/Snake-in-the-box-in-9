@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare fchain against brute-force per-word maxima: fchain at V=max must find a snake (checked),
 at V=max+1 must find none.  usage: selftest.py D L brutefile [limit]"""
-import sys, subprocess, random
+import sys, subprocess, random, os
 sys.path.insert(0, '../../40-lower-bound-search/src')
 from check import check
 D, L, f = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
@@ -12,7 +12,7 @@ bad = 0
 for w, m in rows:
     m = int(m)
     for V, want in ((m, True), (m + 1, False)):
-        out = subprocess.run(['./fchain', str(D), str(L), w, str(V), '-1'], capture_output=True, text=True).stdout
+        out = subprocess.run([os.environ.get('FCH', './fchain'), str(D), str(L), w, str(V), '-1'], capture_output=True, text=True).stdout
         sols = [list(map(int, l.split()[1:])) for l in out.splitlines() if l.startswith('SOL')]
         ok = bool(sols) == want
         if sols:
