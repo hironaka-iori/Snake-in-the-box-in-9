@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 331, 11 December 2026}
+\date{Research state after Round 332, 11 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -17804,6 +17804,133 @@ record 18 give maximum 189. Under the same two-edit limits on each
 side around the opposite set of the 189-edge construction, the maximum
 is 189 with the original arms and 191 with 42. All these limits concern
 the specified opposite neighbourhoods.
+
+\subsection{Extending the marked arm through vertex 193}
+\label{sec:square332}
+Use the 858 longer-return placements of
+Proposition~\ref{prop:returns331}. Number them from zero in the order
+of the labelled catalogue. Throughout this section the native occupation
+consists of the two specified arms and one nonterminal return in each
+available component. Both return tips cross to the opposite facet.
+
+\begin{theorem}\label{thm:extension193}
+Extend the marked 35-edge arm at 201 by adding 193. With the unique
+13-edge return and any of the 24 compatible 35-edge longer returns,
+every snake has at most 191 edges. This holds with or without the
+extension by 42 at 34. The opposite occupation, component order and
+global endpoints are free.
+\end{theorem}
+\begin{proof}
+For each of the 24 placements, 34 is the only occupied native
+neighbour of 42 before that extension. None of the four compulsory
+return-tip labels is a neighbour of 42. Consider the square
+$34,42,298,290$, where 290 and 298 are the opposite mirrors of 34
+and 42. If neither mirror occurs, append 42 at the global endpoint
+34. If both occur, replace 290 in the segment $(34,290,298)$ by 42.
+If 290 alone occurs and is a global endpoint, replace it by 42.
+
+If 298 alone occurs, orient the path $(x_0,\ldots,x_n)$ with
+$x_0=34$ and write $x_j=298$. Delete $x_{j-1}$, reverse the
+preceding segment, and concatenate
+\[
+ (x_{j-2},\ldots,x_0,42,x_j,\ldots,x_n).
+\]
+The deleted site is opposite and has its native label adjacent to 42,
+so it is not a compulsory return crossing. The only neighbours of 42
+in the new path are 34 and 298. All other adjacencies are inherited
+from the two retained segments. In each of these cases the resulting
+path contains the extra native site 42, preserves both returns and
+has at least the original length.
+
+Checked refutations at the threshold of 192 cover all 24 exact native
+occupations containing both 42 and 193. Of the 24 containing 193
+alone, twelve have direct refutations. For the remaining twelve the
+square argument leaves only the case with 290 present and nonterminal
+and 298 absent. A checked refutation in that case completes each
+exclusion. The decision requires at least 192 edges.
+\end{proof}
+
+In the four-cube the prefix reversal above carries
+$(0,2,6,14,12,13,9,11)$ to $(12,14,6,2,0,1,9,11)$. With 0 the
+marked native tip, 1 free and adjacent only to 0 in the native
+occupation, 34 labelled paths up to reversal have the exceptional
+configuration with 8 internal and 9 absent.
+
+Retain 42 and omit 193. The longer-return placements 378 and 383 each
+exclude 192 edges and above with the opposite facet free. For placement
+378 the exact maximum is 187, by a checked 187-edge path and a
+refutation at 188. An initial construction for placement 383 attains 179 edges. With both extensions,
+placements 410 and 690 also attain 179 edges. These three lower bounds
+come from separate ordered paths.
+
+\begin{proposition}\label{prop:archive332}
+Take any of the 2,076 distinct opposite occupations obtained by
+aligning a complete nonterminal facet run in an archived 191-edge
+snake with the marked 13-edge return. Keep either, both or neither
+of the extensions by 42 and 193. The maximum among these cases is
+191 even when both nonterminal returns have arbitrary positive lengths
+and arbitrary tips in their respective native components.
+\end{proposition}
+\begin{proof}
+Of the 131 archived 191-edge snakes~\cite{orland,data}, 127 contain the
+required run. Both orientations and every compatible coordinate
+isometry give 4,974 alignments and 2,076 distinct opposite sets.
+The two fixed arms together have 49 sites before extensions.
+The two return paths have at most 14 and 36 sites by
+Proposition~\ref{prop:returns331}. Of the $4\cdot 2{,}076=8{,}304$
+pairs of an opposite set and an extension choice, 6,738 have too few
+sites to reach 193 vertices. A fixed native interior site already has
+two occupied neighbours, so its opposite mirror is forbidden. This
+excludes another 1,564 pairs. In the final two pairs the occupied mirror of fixed tip 42 or 36
+already has two opposite neighbours, so its compulsory crossing would
+give it degree three. Four checked 191-edge paths attain
+the bound with 42 and without 193. Their longer-return placements
+are 392 in archive records 18, 41 and 79, and 569 in record 100.
+\end{proof}
+
+The 2,076 aligned opposite occupations contain 930 distinct connected
+path components up to reversal in the labelled facet. Allow either
+outer tail to be any contiguous interval from one such component, and
+each of the three internal opposite connectors to consist of one such
+interval or two joined by a single cube edge. Choose these pieces
+independently, allowing pieces from different archive records. Either
+outer tail can be empty when its native arm may be terminal. Enumerate
+all orders and orientations of the four native runs, rejecting
+overlapping pieces and any nonconsecutive cube adjacency. With 42 alone
+and the 510 longer returns outside the earlier exchange component, the
+exact maximum in this family is 185. With neither extension and all 858
+longer returns, the exact maximum is 189. Both designated returns have
+their maximum native lengths in these two enumerations.
+
+Alternatively, start with any of the four 191-edge paths in
+Proposition~\ref{prop:archive332}, retain its ordering, all native
+runs except the longer return, both outer tails and two internal
+opposite connectors. Replace the longer return by any of the 510
+outside placements in either orientation, and rebuild the remaining
+connector by an arbitrary induced opposite path between its ports.
+Trying all three choices of connector gives exactly 72 ordered
+completions per archived path, four attaining 185 in each case.
+Placement 383 attains 181. From the parent with opposite support 507,
+placements 563 and 565 attain 185 by replacing the connector from
+331 to 298, preserving those from 457 to 417 and 434 to 378. They give
+explicit starting paths for releasing a second internal connector.
+
+The union of all 2,076 aligned opposite sets omits 49 of the 256
+opposite sites. Of the 858 maximum longer-return placements, 448
+require a crossing outside this union, including 306 of the 510 new
+placements and 142 of the earlier 348. All 24 placements compatible
+with 193 have such a missing crossing. Ten require opposite site 268,
+four require 333 and ten require 364. These are the mirrors of native
+tips 12, 77 and 108 respectively. No subset of the union can supply
+the required crossings for any of these 24 placements.
+
+For opposite support 507, retain 42 and omit 193 and allow both native
+returns to have arbitrary positive lengths. Among opposite occupations
+obtained by omitting at most three original sites and inserting at
+most three new ones, the exact maximum is 191. Applying
+Proposition~\ref{prop:far-first331} examines 16,378,654 opposite
+occupations after the degree and native-interior restrictions. The
+aligned 191-edge parent attains the bound.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

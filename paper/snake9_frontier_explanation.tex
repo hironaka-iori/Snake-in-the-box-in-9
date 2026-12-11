@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 331, 11 December 2026}
+\date{Research state after Round 332, 11 December 2026}
 \begin{document}
 \maketitle
 
@@ -3615,6 +3615,52 @@ in the two regions. Rebuilding both returns in this way around the
 and three added, gives maximum 191 when the first arm retains 42.
 Adding 193 as well prevents any completion within the same limits.
 The opposite facet outside this neighbourhood remains open.
+
+\subsection*{When the marked arm extends through 193}
+All 24 longer returns that leave room for 193 have a ceiling of
+191 edges once that site is added to the marked arm. This covers
+all opposite vertices, both global endpoints and either choice about
+adding 42 to the other arm. On the square with native sites 34 and 42
+and opposite sites 290 and 298, one can usually add 42 while
+preserving the length or gaining an edge. The remaining case has
+290 internal and 298 absent. Separate checked exclusions cover it.
+
+Keeping 42 and omitting 193 gives an exact maximum of 187 for one
+longer return, placement 378. A 187-edge construction attains it and
+a separate exclusion covers 188 and above. An initial example for placement 383 attains 179.
+Two of the 24 placements with both arm extensions also attain 179.
+
+The archive provides another way to choose opposite vertices. Among
+131 archived 191-edge snakes, 127 have a complete facet run matching
+the short return. Aligning it in all possible ways gives 2,076
+distinct opposite occupations. The maximum over those unchanged
+opposite occupations and all four arm-extension choices is 191, even
+when the two native returns may shorten or move in their respective
+regions. Four 191-edge constructions with 42 attain the bound.
+
+Taking opposite pieces from different archive snakes gives more
+freedom. Let each outer tail be an interval of one archived opposite
+path. Make each internal connector from one such interval or two
+joined by a single edge, trying all orders of the four native runs.
+Among the 510 new placements with 42 alone, this gives exact maximum
+185. With neither arm extension and all 858 placements, it gives 189.
+Both returns are at their maximum native lengths in these comparisons.
+
+One can instead keep both tails and two internal connectors of a
+191-edge parent. Moving its longer return to any outside placement
+and rebuilding the third connector without an archive restriction gives
+72 completions for each of the four parents, with maximum 185 in each.
+Placement 383 reaches 181 this way. Starting from opposite support 507,
+placements 563 and 565 reach 185 and leave two complete connectors
+available for further changes.
+
+Even the union of all the aligned opposite occupations misses a
+required crossing for every one of the 24 placements compatible with
+193. Ten need opposite site 268, four need 333 and ten need 364.
+No selection of sites from the union can supply these crossings.
+Around opposite support 507 with 42 alone, removing at most three old
+sites and adding at most three new ones gives exact maximum 191,
+even when both native returns can take any positive length.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained

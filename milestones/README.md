@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| Can the marked 35-edge arm grow through site 193 in a 192-edge snake? | [332. All 48 exact native occupations excluded; a 187-edge maximum in a different placement](332-escaping-the-native-exchange-component/README.md) |
 | How can the two nonterminal returns be rebuilt outside the earlier 348 placements? | [331. Two native compartments and 858 longest placements](331-rebuilding-the-longer-return/README.md) |
 | How long can the marked 13-edge return survive in this placement? | [330. A verified 189-edge snake and its exact maximum](330-lengthening-two-returns/README.md) |
 | How many opposite vertices must change when two returns move? | [329. Complete native exchange families and necessary opposite-facet omissions](329-moving-a-return-port/README.md) |

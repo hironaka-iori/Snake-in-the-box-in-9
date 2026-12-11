@@ -75,6 +75,13 @@ def main():
                                    nonterminal=0<j<len(runs)-1,long_id=lid))
             result.update(native_runs=native,isometric_191_record=bank.get(word(p)))
             index=next((r[k] for k in ('long','index','long_index') if k in r),None)
+            if file.name=='bounded-witness-191-946e86ba69b7.json':
+                F=int(read(HERE/'far-alignments.json.gz')[507]['far_hex'],16)
+                actual_F=sum(1<<(v-256) for v in p if v>=256)
+                assert (F&~actual_F).bit_count()<=3 and (actual_F&~F).bit_count()<=3
+                result.update(actual_far_losses=(F&~actual_F).bit_count(),actual_far_gains=(actual_F&~F).bit_count())
+                r={**r,'arms':[42]}
+                index=569
             if index is not None:
                 requested=(r.get('arms',r.get('extensions')) if 'extension' not in r else
                            {'42':[42],'193':[193],'both':[42,193],'none':[]}[r['extension']])
@@ -88,7 +95,7 @@ def main():
                     assert set(expected[2:])<=internal
                     result.update(exact_native_components=True,requested_extensions=requested,long_id=index)
             out[item]=result
-    (HERE/'witness-replay.json').write_text(json.dumps(out,indent=1)+'\n')
+    (HERE/'witness-replay.json').write_text(json.dumps(out,indent=1)+'\n',encoding='utf8',newline='\n')
     print('Q9',[(k,r['edges']) for k,r in out.items() if r['dimension']==9],
           'lower-dimensional examples',sum(r['dimension']<9 for r in out.values()))
 
