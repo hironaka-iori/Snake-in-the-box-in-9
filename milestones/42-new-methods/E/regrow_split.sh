@@ -14,6 +14,7 @@
 # Any completion of >= 192 edges is checked with src/check.py and appended to logs/shard/FOUND192.txt.
 set -u
 SET=$1; P=$2; IDX=$3; K=${4:-6}; CAP=${5:-1000000000}; JOBS=${6:-1}
+CAP=$(awk -v c="$CAP" 'BEGIN{printf "%.0f", c}')  # accept 1e9-style values; the -gt test below needs an integer
 D="$(cd "$(dirname "$0")" && pwd)"; cd "$D"
 BIN="$D/beam_split"
 if [ ! -x "$BIN" ] || [ beam.c -nt "$BIN" ]; then gcc -O3 -march=native -fopenmp -o "$BIN.tmp.$$" beam.c -lm && mv "$BIN.tmp.$$" "$BIN"; fi
