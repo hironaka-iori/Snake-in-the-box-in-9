@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 329, 11 December 2026}
+\date{Research state after Round 330, 11 December 2026}
 \begin{document}
 \maketitle
 
@@ -3574,6 +3574,24 @@ along specified coordinates. At revision \texttt{61ecdf48}, the
 log reports 92 exclusions and 23 timeouts when at most four projected
 sites may differ, all crossing positions are free, and the target is
 at least 192 edges.
+
+\subsection*{Recovering a near-record with the 13-edge return}
+An archived 191-edge snake contains all four marked native intervals
+and one extra native vertex, 42. Its longer return uses tips 26 and 75.
+Replace the segment $34,42,298,362,354$ by $34,290,354$. The resulting
+189-edge path has exactly the prescribed native sites and keeps both
+designated returns internal. Keep the opposite connectors from 417 to
+457 and from 389 to 292, the native traversal and its outer crossings.
+The maximum is 189 even when the third connector and both outer tails
+are rebuilt. A separate refutation shows that 189 is also the
+maximum when all three connectors and both ends are free, provided the
+native occupation is exact and both designated returns remain internal.
+The earlier 174-edge placement also excludes every length from 192 upwards.
+
+In eight dimensions, replacing $88,89,91$ by $88,72,73,75,91$ inside
+a return raises one path from 96 to 98 edges without changing either
+crossing. An increase of one edge in a return requires at least one new
+tip because the colours of the two tips determine its length parity.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained

@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 329, 11 December 2026}
+\date{Research state after Round 330, 11 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -17650,6 +17650,67 @@ most four, allows all crossing positions and seeks at least 192
 edges. Its merged log reports 92 infeasible member--axis choices
 and 23 timeouts. These are reported solver decisions. The unrestricted
 upper-bound proof reviewed earlier is unchanged at that revision.
+
+\subsection{A 189-edge construction with the 13-edge return}
+\label{sec:marked330}
+Use the four native runs of Section~\ref{sec:returns329}. The 13-edge
+short return has tips 161 and 178. Among the 348 longer returns, choose
+the one with tips 26 and 75 in the original 191-edge parent. The other
+two native runs have 35 and 12 edges.
+\begin{proposition}\label{prop:shortcut330}
+There is a 189-edge snake with precisely these four native components.
+Adding a single native site, 42, permits a 191-edge snake containing
+all four prescribed intervals. Both designated returns remain
+nonterminal in both constructions.
+\end{proposition}
+\begin{proof}
+In the archive of Orland and co-authors~\cite{orland}, apply the
+coordinate images $(3,1,4,0,2,7,5,6,8)$ to record 18 and translate
+by 384. This path has all 99 prescribed native sites and exactly one
+additional native site, 42. Replace the segment
+$(34,42,298,362,354)$ by $(34,290,354)$. The new path has 190 distinct
+vertices. Their 17,955 unordered pairs have precisely the 189
+consecutive adjacencies, and the crossings at 26, 75, 161 and 178
+remain. The isometric 191-edge parent passes the same check on all
+18,336 pairs.
+\end{proof}
+Keeping the opposite connectors from 417 to 457 and from 389 to 292,
+the native traversal and its outer crossings gives exact maximum 189 when
+the replaced connector and both outer tails are free. Enumerate induced
+paths between the two ports of the released connector, avoiding all
+other compulsory sites and their forbidden neighbours. There are 139
+feasible connectors before the outer tails grow. Extending both tails
+and checking all interconnections gives 110,222 ordered completions.
+Exactly one attains 189. This restriction motivates rebuilding more than
+one connector at once.
+
+For the native occupation of Proposition~\ref{prop:shortcut330}, the
+exact maximum is 189 even with all connectors, outer ends and component
+orders free, provided both designated returns cross at both tips.
+With every other opposite vertex available, a checked refutation at
+190 edges excludes all larger lengths as well.
+
+Of the 348 exact native occupations with the 13-edge short return, 40
+exclude every length of at least 192 when both designated returns cross
+at both ends. Including this placement, checked refutations cover 33 choices beyond
+the seven in Section~\ref{sec:returns329}. These decisions allow all
+other opposite vertices and both global ends. In particular, all five
+placements with longer-return tips 26 and 114 are covered. The marked
+174-edge example has these tips. Removing at most two opposite sites
+and rebuilding gives an explicit example of length 175 in its placement.
+
+The short return is an optimum five-cube path. Of the four optimum
+five-cube shapes, only this one occurs as a complete nonterminal
+13-edge facet run spanning five axes in the 131 archived 191-edge
+snakes or the 1,042 archived 190-edge snakes. It occurs 829 and 5,012
+times respectively. In the eight-cube, a 96-edge path reaches
+Carlson's optimum of 98 by replacing the subpath
+$(88,89,91)$ of a returned run by $(88,72,73,75,91)$. All opposite
+vertices and crossing sites remain fixed, as do a 24-edge arm and a
+six-edge second return. With a gain of one edge, the two ends of a
+returned run cannot both stay fixed, by bipartiteness. A 97-edge
+parent reaches 98 by moving its return tip from 80 to 82 and
+replacing opposite vertex 16 by 0.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

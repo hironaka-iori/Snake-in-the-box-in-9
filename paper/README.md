@@ -1,6 +1,6 @@
 # Manuscripts
 
-Iori Hironaka, Tommy Ma and Steven Zhan maintain the full paper and its short explanation. The editions compiled on 11 December 2026 cover Round 329 and contain 332 and 52 pages respectively. The unrestricted interval is $191\leq a(9)\leq230$. [Latest mathematical results](../milestones/329-moving-a-return-port/README.md) · [Typesetting and source receipts](../milestones/329-moving-a-return-port/manuscripts.json)
+Iori Hironaka, Tommy Ma and Steven Zhan maintain the full paper and its short explanation. The editions compiled on 11 December 2026 cover Round 330 and contain 333 and 52 pages respectively. The unrestricted interval is $191\leq a(9)\leq230$. [Latest mathematical results](../milestones/330-lengthening-two-returns/README.md) · [Typesetting and source receipts](../milestones/330-lengthening-two-returns/manuscripts.json)
 
 The manuscript bibliographies list external sources. Refer to results proved in these papers by section, theorem or appendix.
 
