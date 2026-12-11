@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 326, 11 December 2026}
+\date{Research state after Round 327, 11 December 2026}
 \begin{document}
 \maketitle
 
@@ -3500,6 +3500,20 @@ such a run and taking two returns of two edges each gives at most 25
 edges. To attain 25, both connectors must be shortest paths between
 their endpoints and the main run must lie before or after both returns.
 Lengthening one return to three edges permits 26, the six-cube optimum.
+
+\subsection*{Releasing an endpoint}
+Removing the first or last edge of the 89-edge arm has different
+consequences. With two nonterminal returns, the 88-edge interval
+beginning at donor position one permits at most 190 edges. For the
+initial 88 edges, only six possible occupied sets in the donor facet
+remain at a target of 192. Exactly one has two returns of two edges
+each. Its returns are $42,43,47$ and $56,60,62$.
+
+A shorter part of the same arm occurs in a much longer construction.
+A verified 190-edge snake retains donor positions 23 through 70 and
+has returned runs of 34 and 13 edges. This 47-edge interval is the
+longest such match among 5,394 archived snakes of 189 to 191 edges.
+It gives a starting path two edges short of the target.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained

@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 326, 11 December 2026}
+\date{Research state after Round 327, 11 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -17393,6 +17393,61 @@ edges, the maximum is 25. It falls to 24 if the main run is between
 the returns. The maxima with two, one or zero geodesic connectors are
 25, 24 and 23 respectively. Allowing one returned run three edges
 gives a 26-edge construction, attaining the six-cube optimum.
+
+\subsection{Releasing one endpoint of the double-return arm}
+\label{sec:released-tip327}
+\begin{theorem}\label{thm:released-tip327}
+Number the vertices of donor 59 from zero. Suppose that a snake of at
+least 192 edges retains one of the two 88-edge subintervals of vertices
+0 through 89 and has two other nonterminal runs in the same facet.
+The retained subinterval must begin at vertex zero. At most six native
+occupations are possible. If both returns have two edges, the only
+remaining native occupation consists of the arm and the paths
+$(42,43,47)$ and $(56,60,62)$ in the donor coordinates.
+\end{theorem}
+\begin{proof}
+For the subinterval beginning at position one, six occupations restore
+the original 89-edge run and six have exactly 88 main edges. The first
+six are excluded by Theorem~\ref{thm:two-connectors326}; a joint
+refutation for all 18 crossing choices of the other six excludes 191
+edges and above. For the initial 88 edges, there are 33 occupations
+with exactly 88 main edges, each with three crossing choices on the
+main run. The same six restored occupations are already excluded.
+
+For the new main tip $a=27$ and removed site $b=11$, suppose $a$ is the
+only native neighbour of $b$. Write $v'$ for the opposite copy of $v$.
+If neither $a'$ nor $b'$ occurs, append $b$ to the endpoint $a$. If
+both occur, the vertices $a,a',b'$ form a consecutive triple.
+Replacing $a'$ by $b$ restores the arm while preserving length and the
+two returns. Thus at least 191 edges require exactly one of the two
+mirrors. The analogous argument applies at the other end.
+
+To cover several native occupations in one formula, select a crossing
+choice and impose its entire native vertex set, its crossed and
+uncrossed tips, and the number of native endpoints. All other
+opposite-facet sites remain free. Apply the parity counts, degree
+constraints and face bounds as in Theorem~\ref{thm:two-connectors326}.
+Replayed refutations exclude 27 of the 33 occupations at every
+length from 192 upwards. The six remaining occupations all contain
+43 and exactly three native components. Only one has two two-edge
+returns. The other five each have a three-edge return. These six are
+necessary possibilities, with long completions still undecided.
+\end{proof}
+
+A separate comparison gives starting points for reconstruction. In the
+catalogue of 5,394 shapes of lengths 189 through 191, with the same
+two-return requirement and allowing arbitrary coordinate isometries,
+the longest interval from donor 59's initial 89 edges has 47 edges.
+The longest matching initial prefix has 22 edges. Requiring both
+returns to have two edges lowers these maxima to 19 and 9. The scan
+examines every facet run in both traversal directions by matching the
+equality pattern of its transition coordinates. A 190-edge path
+attains 47 with donor positions 23 through 70. Its two returned runs
+have 34 and 13 edges. In Carlson's 98-edge eight-cube snake, a marked
+arm of 24 edges is possible with returns of four and six edges;
+requiring even one of the returns to have two edges limits the arm to
+six. The eight-dimensional comparison concerns Carlson's isometry
+class.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

@@ -6,6 +6,8 @@ A snake is a path through a hypercube in which two vertices are neighbours exact
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
+A 190-edge construction retains 47 edges of donor 59 with two nonterminal returns. Among the two 88-edge subwindows of its marked arm, one excludes all paths of at least 191 edges with two returns. The other leaves only six native occupations at 192. [Near-record starting sequence and proof](milestones/327-releasing-a-tip-for-two-returns/README.md)
+
 **Two nonterminal returns around the first 89 edges of donor 59 give at most 190 edges.** A 177-edge construction uses two two-edge returns. Lengthening one return gives 180. [Constructions and checked exclusion](milestones/326-rebuilding-two-connectors/README.md)
 
 **Two optimal seven-dimensional donors placed in opposite facets, with arbitrary deletions, give at most 90 edges in eight dimensions. This bound is attained.** For five successful eight-dimensional donors, two nonterminal returns are impossible with 90 consecutive donor edges but occur for nine of the 89-edge intervals. A verified 184-edge nine-cube example makes one return while retaining 92 edges. [Two-parent theorem](milestones/325-splicing-two-eight-dimensional-snakes/README.md) · [Return thresholds and 184-edge witness](milestones/323-return-at-91/README.md) · [The final 91-edge interval of donor 59](milestones/324-maximising-a-returning-arm/README.md)

@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| Which shortened arms survive at 192, and is there a near-record starting point? | [327. Six possible native sets and a 47-edge match in a 190-edge snake](327-releasing-a-tip-for-two-returns/README.md) |
 | How long can two returns survive the first 89 edges of donor 59? | [326. A 177-edge short-return construction, a 180-edge mixed return and a 190-edge ceiling](326-rebuilding-two-connectors/README.md) |
 | How much can a pair of optimal lower-dimensional snakes contribute? | [325. Whole-parent deletions, outside sites and the exact seven-to-eight-dimensional comparison](325-splicing-two-eight-dimensional-snakes/README.md) |
 | How long can the last 91 edges of donor 59 survive in a returning snake? | [324. A 182-edge path, an upper bound of 189 and two-fragment limits](324-maximising-a-returning-arm/README.md) |

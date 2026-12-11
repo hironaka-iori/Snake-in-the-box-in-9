@@ -1,3 +1,3 @@
 # Next double-return construction
 
-Use the initial 88 edges of donor 59 and insist that native site 43 is occupied. Of the 33 shorter native occupations, these 27 obstruct restoration of tip 11. Start with the three possibilities for two three-edge returns, then broaden to the shorter pairs. The other 88-edge subwindow and the remaining 89-edge donor windows are alternatives. [Labelled paths and port choices](../../milestones/326-rebuilding-two-connectors/geometry/shortened.json)
+Use the donor-aligned 190-edge snake at index 883. Keep the 47-edge donor interval (positions 23–70) and rebuild the opposite paths around the 34- and 13-edge returns. Investigate how far the native tips must move for 191 or 192 edges. [Ordered starting sequence](../../milestones/327-releasing-a-tip-for-two-returns/nearby/matches.json)

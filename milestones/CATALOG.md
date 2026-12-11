@@ -363,3 +363,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 324 | [Optimising a returning arm and grafting fragments of 460 donors](324-maximising-a-returning-arm/README.md) |
 | 325 | [Deleting from two optimal parents and adding outside vertices](325-splicing-two-eight-dimensional-snakes/README.md) |
 | 326 | [Rebuilding two opposite-facet connectors and bounding the double-return arm](326-rebuilding-two-connectors/README.md) |
+| 327 | [Releasing one tip, restricting two returns and matching near-record snakes](327-releasing-a-tip-for-two-returns/README.md) |
