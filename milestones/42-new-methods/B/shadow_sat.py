@@ -4,6 +4,8 @@ Q8 points (projection along ax) that the snake visits.  Decide exactly whether a
 >= L edges exists whose shadow differs from the bank shadow in at most r points
 (symmetric difference).  Lift order, crossing count and crossing positions are all free.
 usage: shadow_sat.py L R TIMEOUT WORKER NWORKERS [k-range a:b]  (resumable via logs/shadow_L_R.txt)
+optional env: TAGS="k:ax,k:ax,..." runs exactly these tags in this order (shard filter still applies;
+use WORKER=0 NWORKERS=1 to run all); SHADOW_LOG=name.txt logs to logs/name.txt instead.
 """
 import sys, os, json, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,7 +40,9 @@ if __name__ == "__main__":
     lo, hi = (map(int, sys.argv[6].split(":")) if len(sys.argv) > 6 else (0, 131))
     bank = json.load(open(os.path.join(HERE, "../../../work/bank9.json")))
     jobs = [(k, ax) for k in range(lo, hi) for ax in range(9)]
-    res = os.path.join(HERE, f"logs/shadow_{L}_{r}.txt")
+    if os.environ.get("TAGS"):
+        jobs = [tuple(map(int, t.split(":"))) for t in os.environ["TAGS"].split(",") if t.strip()]
+    res = os.path.join(HERE, "logs", os.environ.get("SHADOW_LOG") or f"shadow_{L}_{r}.txt")
     done = set()
     if os.path.exists(res):
         done = {l.split()[0] for l in open(res) if l.strip()}
