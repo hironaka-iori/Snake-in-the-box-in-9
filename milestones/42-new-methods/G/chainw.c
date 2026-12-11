@@ -65,15 +65,27 @@ static void savecache(u64 k,int v){ FILE*f=fopen(cachefile,"a"); if(!f)return; f
 int nfix=0; u32 fixm[64]; int fixe[64], fixs0=0;
 // ---- search context ----
 #define MAXK 40
-typedef struct{ int N; int H[MAXK]; char rel[MAXK][MAXK]; short M[MAXK][MAXK]; u32 Fs[MAXK+1][MAXK]; int sumv,best; int cur[MAXK]; int bestc[MAXK];
+typedef struct{ int N; int H[MAXK]; char rel[MAXK][MAXK]; short M[MAXK][MAXK]; u32 Fs[MAXK+1][MAXK]; int sumv,best; int cur[MAXK]; int bestc[MAXK]; int pf[64]; int rtot[64];
   int stride,rank; long nodes; int found; int target; int usefix; } Ctx;
+int LFt[MAXK+2]; // LF_r(Q_h): max induced linear forest with <= r paths (h=5: 14,14,15,16,16,...)
 static int bound(Ctx*c,int from,u32*F){
   int N=c->N; int ub[MAXK]; for(int j=from;j<N;j++) ub[j]=ubF(F[j]);
   int dp[MAXK+1]; dp[from]=0;
-  for(int b=from;b<N;b++){ int s=0, bestv=1<<29;
-    for(int a=b;a>=from;a--){ s+=ub[a]; int cost=s; if(c->M[a][b]>=0&&c->M[a][b]<cost)cost=c->M[a][b]; int v=dp[a]+cost; if(v<bestv)bestv=v; }
+  int cnt[64], su[64];
+  for(int b=from;b<N;b++){ int s=0, bestv=1<<29, G=0;
+    memset(cnt,0,sizeof cnt); memset(su,0,sizeof su);
+    for(int a=b;a>=from;a--){ s+=ub[a]; int f=c->H[a];
+      int old = cnt[f]? (su[f]<LFt[cnt[f]]?su[f]:LFt[cnt[f]]) : 0;
+      cnt[f]++; su[f]+=ub[a]; int nw = su[f]<LFt[cnt[f]]?su[f]:LFt[cnt[f]];
+      G += nw-old;
+      int cost=s; if(G<cost)cost=G; if(c->M[a][b]>=0&&c->M[a][b]<cost)cost=c->M[a][b]; int v=dp[a]+cost; if(v<bestv)bestv=v;
+    }
     dp[b+1]=bestv; }
-  return dp[N];
+  // global per-fibre bound: placed + future in fibre f <= LF[rtot_f]
+  int G2=0; int done[64]={0};
+  for(int j=from;j<N;j++){ int f=c->H[j]; if(done[f])continue; done[f]=1; int sf=0; for(int t=j;t<N;t++) if(c->H[t]==f) sf+=ub[t];
+    int cap=LFt[c->rtot[f]]-c->pf[f]; G2 += sf<cap?sf:cap; }
+  return dp[N]<G2?dp[N]:G2;
 }
 static void dfs(Ctx*c,int i,int s){
   c->nodes++;
@@ -93,9 +105,9 @@ static void dfs(Ctx*c,int i,int s){
       else if(r==1){ if(!nbd){nb=nbhd(p->mask);nbd=1;} f|=nb; }
       FN[j]=f; }
     if(i+1<N && (FN[i+1]>>p->end&1)) continue;
-    int r2 = (i+1<N)? bound(c,i+1,FN):0;
+    c->pf[c->H[i]]+=p->len; int r2 = (i+1<N)? bound(c,i+1,FN):0; c->pf[c->H[i]]-=p->len;
     if(c->sumv+p->len+r2<=c->best) continue;
-    c->cur[i]=k; c->sumv+=p->len; dfs(c,i+1,p->end); c->sumv-=p->len;
+    c->cur[i]=k; c->sumv+=p->len; c->pf[c->H[i]]+=p->len; dfs(c,i+1,p->end); c->sumv-=p->len; c->pf[c->H[i]]-=p->len;
     if(c->target && c->best>=c->target) return;
   }
 }
@@ -106,7 +118,7 @@ static void fillM(Ctx*c){
 static void setup(Ctx*c,const int*Hs,int k){
   memset(c,0,sizeof(Ctx)); c->N=k; memcpy(c->H,Hs,k*sizeof(int));
   for(int a=0;a<k;a++)for(int b=0;b<k;b++){ int d=__builtin_popcount(Hs[a]^Hs[b]); c->rel[a][b]= a==b?0 : d==0?1 : d==1?2 : 0; }
-  fillM(c); c->stride=1;
+  fillM(c); c->stride=1; for(int a=0;a<k;a++) c->rtot[Hs[a]]++;
 }
 double T0;
 static int blockmax(const int*Hs,int k);
@@ -188,6 +200,8 @@ int main(int argc,char**argv){
   ck=calloc(1u<<CB,4); cv=calloc(1u<<CB,1); mkey=calloc(1u<<MC,8); mval=calloc(1u<<MC,2);
   if(getenv("FIX")){ char*q=getenv("FIX"); fixs0=strtol(q,&q,10); while(*q==','){ q++; fixm[nfix]=strtoul(q,&q,10); q++; fixe[nfix]=strtol(q,&q,10); nfix++; } }
   if(getenv("LIPTEST")) return liptest_main();
+  for(int r=0;r<=MAXK+1;r++) LFt[r]= r*MAXP;
+  if(h==5 && !getenv("NOLF")){ int t5[]={0,14,14,15,16}; for(int r=0;r<=MAXK+1;r++) LFt[r]= r<5? t5[r] : 16; }
   loadcache(); T0=(double)clock()/CLOCKS_PER_SEC;
   if(strcmp(argv[4],"-e")){
     char*w=argv[4]; int k=strlen(w)+1; int Hs[MAXK]; Hs[0]=0; for(int t=0;t<k-1;t++) Hs[t+1]=Hs[t]^(1<<(w[t]-'0'));
