@@ -131,7 +131,26 @@ static int maxpath(u64 R, int a, int b, int cap, int *bseq, int lb) {
 static void search(int depth, int psum);
 
 // ---------- candidate enumeration ----------
-typedef struct { u64 R; int a, b, T, cap, i, depth, psum, ex; int cur[64]; } Ctx;
+typedef struct { u64 R; int a, b, T, cap, i, depth, psum, ex; int cur[64];
+  int nw, wsame[MAXS], wa[MAXS], wb[MAXS], wneed[MAXS], wcap[MAXS]; u64 wR[MAXS]; } Ctx;
+static int LAK = 0, LAKX = 0; // lookahead (experimental, off by default: no net gain measured)
+// cheap upper bound on an induced path in R (fixed start a / end b if >= 0): best over components
+// of the bipartite alternation bound 2*min(n0,n1)+1
+static int cheapub(u64 R, int a, int b) {
+  int best = 0;
+  if (a >= 0 && !((R >> a) & 1)) return 0;
+  if (b >= 0 && !((R >> b) & 1)) return 0;
+  u64 rest = R;
+  if (a >= 0) rest = flood(1ULL << a, R); else if (b >= 0) rest = flood(1ULL << b, R);
+  if (a >= 0 && b >= 0 && !((rest >> b) & 1)) return 0;
+  while (rest) {
+    u64 comp = flood(rest & -rest, rest); rest &= ~comp;
+    int n1 = pc(comp & COL1), n0 = pc(comp & ~COL1);
+    int u = n0 < n1 ? 2 * n0 + 1 : (n1 < n0 ? 2 * n1 + 1 : 2 * n0);
+    if (u > best) best = u;
+  }
+  return best;
+} static long long lakcalls = 0, lakprunes = 0;
 static void place(int i, const int *s, int len) {
   placed[i] = 1; ln[i] = len; st[i] = s[0]; en[i] = s[len - 1];
   u64 m = 0, c = 0;
@@ -140,9 +159,21 @@ static void place(int i, const int *s, int len) {
 }
 static void unplace(int i) { placed[i] = 0; }
 
-static void candfs(Ctx *C, int v, u64 bl, int len) {
+static int maxpath(u64 R, int a, int b, int cap, int *bseq, int lb);
+static void candfs(Ctx *C, int v, u64 bl, int len, u64 pmask) {
   if (nsol >= maxsol) return;
   C->cur[len - 1] = v;
+  // lookahead: segments that interact with this one (not walk-adjacent) only lose region as it grows
+  if (C->nw && LAK > 0 && len % LAK == 0) {
+    u64 pcn = pmask | nbset(pmask);
+    for (int x = 0; x < C->nw; x++) {
+      u64 rm = C->wsame[x] ? pcn : pmask;
+      if (!(C->wR[x] & rm)) continue;
+      lakcalls++;
+      if (LAKX) { if (maxpath(C->wR[x] & ~rm, C->wa[x], C->wb[x], C->wcap[x], NULL, C->wneed[x] - 1) == 0) { lakprunes++; return; } }
+      else if (cheapub(C->wR[x] & ~rm, C->wa[x], C->wb[x]) < C->wneed[x]) { lakprunes++; return; }
+    }
+  }
   if ((C->b < 0 || v == C->b) && len >= C->T && (!C->ex || len == C->ex)) {
     place(C->i, C->cur, len);
     search(C->depth + 1, C->psum + len);
@@ -159,7 +190,7 @@ static void candfs(Ctx *C, int v, u64 bl, int len) {
   if (len + extb(reach, v) < (C->ex ? C->ex : C->T)) return;
   while (nx) {
     int w = __builtin_ctzll(nx); nx &= nx - 1;
-    candfs(C, w, bl | nb[v] | (1ULL << w), len + 1);
+    candfs(C, w, bl | nb[v] | (1ULL << w), len + 1, pmask | (1ULL << w));
     if (nsol >= maxsol) return;
   }
 }
@@ -249,12 +280,23 @@ static void search(int depth, int psum) {
     if (getenv("DBG") && depth <= atoi(getenv("DBG"))) { fprintf(stderr, "depth %d seg %d psum %d total %d Q %d X %d T %d cap %d |R| %d a %d b %d ubs:", depth, i, psum, total, Q, X, C.T, C.cap, pc(R), a, b);
       for (int j = 0; j < M; j++) if (!placed[j]) fprintf(stderr, " %d:%d%s", j, ub[depth][j], ubexact[depth][j] ? "e" : ""); fprintf(stderr, " BF:"); for (int f2 = 0; f2 < NF; f2++) fprintf(stderr, " %d", BF[f2]); fprintf(stderr, "\n"); } }
   if (C.T > C.cap) return;
+  C.nw = 0;
+  if (LAK > 0) for (int j = 0; j < M; j++) if (!placed[j] && j != i && inter[i][j] && j != i - 1 && j != i + 1 && ubexact[depth][j]) {
+    u64 Rj; int aj, bj;
+    if (!region(j, &Rj, &aj, &bj)) return;
+    if (pc(Rj) > EXLIM) continue;
+    int f = g[j]; int Qj = V - psum - (total - BF[f]); int Xj = unpF[f] - ub[depth][j];
+    int nd = Qj - Xj;
+    if (nd <= 1) continue;
+    C.wR[C.nw] = Rj; C.wa[C.nw] = aj; C.wb[C.nw] = bj; C.wneed[C.nw] = nd; C.wcap[C.nw] = ub[depth][j];
+    C.wsame[C.nw] = (g[j] == g[i]); C.nw++;
+  }
   // longest candidates first (exact-length passes), unless LF=0
   int lf = LFIRST;
   for (int ex = lf ? C.cap : 0; lf ? ex >= C.T : ex == 0; ex = lf ? ex - 1 : -1) {
     C.ex = ex;
-    if (a >= 0) candfs(&C, a, 1ULL << a, 1);
-    else { u64 s = R; while (s) { int v = __builtin_ctzll(s); s &= s - 1; candfs(&C, v, 1ULL << v, 1); if (nsol >= maxsol) return; } }
+    if (a >= 0) candfs(&C, a, 1ULL << a, 1, 1ULL << a);
+    else { u64 s = R; while (s) { int v = __builtin_ctzll(s); s &= s - 1; candfs(&C, v, 1ULL << v, 1, 1ULL << v); if (nsol >= maxsol) return; } }
     if (nsol >= maxsol) return;
   }
 }
@@ -311,6 +353,8 @@ int main(int argc, char **argv) {
   if (getenv("WW")) WW = atoi(getenv("WW"));
   if (getenv("WI")) WI = atoi(getenv("WI"));
   if (getenv("LF")) LFIRST = atoi(getenv("LF"));
+  if (getenv("LAKX")) LAKX = atoi(getenv("LAKX"));
+  if (getenv("LAK")) LAK = atoi(getenv("LAK"));
   if (getenv("EXLIM")) EXLIM = atoi(getenv("EXLIM"));
   NV = 1 << D;
   COL1 = 0; for (int v = 0; v < (1 << D); v++) if (__builtin_popcount(v) & 1) COL1 |= 1ULL << v; FULL = (NV == 64) ? ~0ULL : ((1ULL << NV) - 1);
@@ -362,7 +406,7 @@ int main(int argc, char **argv) {
     for (curlen = 27; curlen >= nlo; curlen--) { if (curlen > NV) continue; candS(0, 1, 1, 1, -1); if (nsol >= maxsol) break; }
     if (nsol >= maxsol) break;
   }
-  printf("DONE D=%d L=%d word=%s V=%d S=%d shard=%d/%d sols=%lld nodes=%lld reps=%lld time=%.1f\n",
-         D, L, w, V, Sarg, shard, nshard, nsol, nodes, repidx, (double)(clock() - t0) / CLOCKS_PER_SEC);
+  printf("DONE D=%d L=%d word=%s V=%d S=%d shard=%d/%d sols=%lld nodes=%lld reps=%lld lak=%lld/%lld time=%.1f\n",
+         D, L, w, V, Sarg, shard, nshard, nsol, nodes, repidx, lakprunes, lakcalls, (double)(clock() - t0) / CLOCKS_PER_SEC);
   return 0;
 }
