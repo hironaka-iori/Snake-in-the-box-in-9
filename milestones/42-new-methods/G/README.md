@@ -36,6 +36,8 @@ at the same Q5 point. For i < j the induced-path conditions of the Q9 snake are 
    With the first 19 segments of bank #0 fixed, the search wrongly answered UNSAT. Fixed, and `LIPTEST=1 ./chainw 5 4 0 0`
    compares `lip` with a brute-force scan of all enumerated paths on 200 000 random forbidden sets: 0 mismatches.
    All results from before the fix were discarded (moved to `logs/invalid_lipbug/`, do not use).
+   Two later engineering bugs did not affect soundness. Time limits were not checked inside candidate loops, and the `ubF`
+   hash cache could fill up, after which its probe loop spun forever. Both are fixed. They only caused hangs, not wrong answers.
 2. **Graduated bank re-find** (`bankgrad.sh IDX 192`): fix the first k segments of bank snake IDX (light word and
    segment masks from `bankseed.py`), and the search must find >= 192 vertices on that word. Results are in `logs/bankgrad_*.txt`.
 3. **Calibration, single segment per fibre** (Hamiltonian fibre order). Every SAT output passes `src/check.py`:
@@ -43,5 +45,35 @@ at the same Q5 point. For i < j the induced-path conditions of the Q9 snake are 
    - Q5xQ3 (Q8): max 95 vertices = 94 edges on each of the 3 Hamiltonian paths of Q3 (a(8) = 98).
    So single-segment chains fall short of the known maxima, as the bank's hub fibres also suggest.
 
+## Fibre capacity LF_r (`lfr.py`, CP-SAT; LF_2 rechecked by exhaustive pairs in `lf2.c`)
+LF_r(Q5) = max vertices of an induced linear forest in Q5 with <= r paths: **14, 14, 15, 16, 16, 16** for r = 1..6.
+So a single Q5 fibre never holds more than 16 snake vertices, and two segments in one fibre hold <= 14 together.
+`chainw` uses this in two ways. Inside each window, positions in the same fibre share the cap LF_r. Globally,
+placed + future vertices in fibre f are <= LF_{r_f}, where r_f = visits of the word to f. Window maxima computed with and
+without this bound agree on all 21 shared windows.
+
 ## Results
-(filled in below as runs complete)
+Notation: L = light word length = total number of crossings of the 4 light axes; segments = L+1; target 193 vertices (192 edges).
+The decomposition is fully general. Any Q9 snake and any choice of 4 "light" axes give such a word and segments.
+So "no 193 vertices with L <= x" means: **no 192-edge snake has 4 axes that are crossed <= x times in total.**
+
+### Exact window maxima W_k (max vertices over all k-segment chains, any light word, revisits allowed)
+W1..W5 = 14, 26, 39, 52, 64. (Consecutive segments lose: two segments joined by one crossing hold <= 26, against 28 for two disjoint ones.)
+
+### L <= 14: impossible
+15 segments split into three 5-windows give <= 3 x 64 = 192 vertices < 193. Fewer segments give less.
+`./chainw 5 4 193 -e L` with KMAX=5 leaves **0 words for every L = 1..14** (`logs/enum_L1-14_V193.txt`).
+**No 192-edge snake in Q9 has some 4 axes crossed <= 14 times in total.**
+
+### L = 15, single segment per fibre (Hamiltonian fibre order; `run_single.sh`, `logs/single_V193.txt`)
+131 Hamiltonian paths of Q4 up to Aut(Q4) x reversal (`hampaths.py`, 91392 directed paths). Status: see log.
+
+### Window precompute (`run_windows.sh`, KMAX=9)
+All canonical light words of 6..9 segments (31, 107, 379, 1451 words) get an exact maximum, or a proven upper bound
+when the exact solve exceeds WLIM CPU seconds. The window search refutes targets ub0, ub0-1, ... in turn. On time-out at
+target t, t+1 has already been refuted, so `max <= t` is stored. Such windows are listed in `logs/windows_inexact.txt`. Windows are
+only ever used as upper bounds, so this is sound.
+
+### L = 15, all words (`run_enum.sh 15`, `logs/enum_L15_V193_*.txt`)
+263 316 canonical words survive the 5-window bound. Each is decided exactly. Hamiltonian words are tagged HAM and left to the
+single-segment sweep. Words over the per-word CPU limit are tagged TIMEOUT and re-run without a limit.
