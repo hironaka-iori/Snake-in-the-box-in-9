@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 328, 11 December 2026}
+\date{Research state after Round 329, 11 December 2026}
 \begin{document}
 \maketitle
 
@@ -3528,6 +3528,46 @@ and adding 420, 432 and 440 produces a 191-edge path. Its first and
 last runs are the remaining 12-edge piece and the 34-edge piece. The
 path is equivalent to archived class 37. Two parity cases exclude
 every longer path through the three retained intervals.
+
+\subsection*{Moving the crossing sites}
+Keep the main arm of the 190-edge parent fixed. Replace one vertex of
+either returned run, keeping its length and requiring it to remain
+separate from the other native runs. Repeating this operation gives
+505 native placements. The corresponding 191-edge parent, which retains
+35 edges of donor 59, has 1,044. When both returns cross at each end,
+a path of at least 192 edges must omit at least seven original
+opposite-facet vertices in every one of these placements. The
+190-edge parent then needs at least nine new opposite vertices and
+the 191-edge parent at least eight. These counts allow both connectors
+and both outer ends to change.
+
+Of the 505 placements from the first parent, only one changes the
+shorter return. Even with the entire opposite facet available, that
+placement admits at most 190 edges. In eight dimensions the original
+96-edge donor 17 admits two ways to add a first edge and one way to
+reach 98 while retaining the whole donor. The latter simply prepends
+132 and 133, keeping all seven crossing sites.
+
+A different sequence of three exchanges in the longer return
+recovers 191 edges with both returns still nonterminal. It exchanges
+nine vertices in the opposite facet and gives a copy of archive
+member 20. Changing the crossing tips of both returns from the
+original 191-edge parent is more restrictive. A 192-edge snake
+then needs at least 15 omissions and 16 additions in the opposite
+facet across all 343 such native placements.
+
+There is precisely one way to lengthen the shorter return from
+12 to 13 edges while retaining the other three native components
+of this 191-edge construction. Remove 169 and 180 and add 160, 161
+and 189. The same 13-edge return fits all 348 allowed placements
+of the longer return.
+
+With the other components fixed as in the second 191-edge example,
+the 13-edge replacement cannot reach 192. The same holds for the
+six single exchanges of its longer companion. A different position
+of the longer return gives an explicit 174-edge snake using the
+13-edge return. The three opposite connectors and both outer ends can be rebuilt
+from this example.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained

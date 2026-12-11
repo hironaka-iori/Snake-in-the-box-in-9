@@ -1,3 +1,5 @@
-# Moving a return port
+# Rebuilding around a 13-edge return
 
-Start from the 190-edge snake with the 47-edge main arm and the 191-edge snake retaining 35 donor edges. Keep the main arm and the other native components. Move a return tip by changing one native site and optimise all opposite vertices. If one move is insufficient, permit a sequence of native exchanges while keeping both returned runs. [Eight-dimensional example](../../milestones/328-rebuilding-a-near-record-double-return/comparison/README.md)
+**Marked route after Round 329. Lengthen the shorter return in the second 191-edge construction.** With the other native components drawn from the marked exchange graph, exactly one 13-edge short return fits all 348 longer-return supports. Begin with longer-return representative 21 and its verified 174-edge construction. Keep both returns nonterminal, rebuild the three opposite connectors, and grow both outer ends. Seven other pairings have checked ceilings of 191. [Ordered starting snake](../../milestones/329-moving-a-return-port/longer-short-witness.json) · [Native choices and proof scope](../../milestones/329-moving-a-return-port/lengthening.md) · [Four-round handoff](../../milestones/329-moving-a-return-port/PAUSED.md)
+
+Alternatives are the 198 remaining placements with both tip pairs moved, and native occupation 15 on the initial 88-edge arm with two two-edge returns. [Opposite-facet decisions](../../milestones/329-moving-a-return-port/closure/README.md) · [Initial 88-edge arm](../../milestones/327-releasing-a-tip-for-two-returns/README.md)

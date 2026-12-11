@@ -365,3 +365,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 326 | [Rebuilding two opposite-facet connectors and bounding the double-return arm](326-rebuilding-two-connectors/README.md) |
 | 327 | [Releasing one tip, restricting two returns and matching near-record snakes](327-releasing-a-tip-for-two-returns/README.md) |
 | 328 | [The 190-to-191 transition and exact containment maxima](328-rebuilding-a-near-record-double-return/README.md) |
+| 329 | [Changing the crossings of two native returns](329-moving-a-return-port/README.md) |

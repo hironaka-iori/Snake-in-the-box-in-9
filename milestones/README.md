@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| How many opposite vertices must change when two returns move? | [329. Complete native exchange families and necessary opposite-facet omissions](329-moving-a-return-port/README.md) |
 | What changes when the returns of a 190-edge path can become terminal? | [328. Exact maxima of 190 and 191 for the same three placed intervals](328-rebuilding-a-near-record-double-return/README.md) |
 | Which shortened arms survive at 192, and is there a near-record starting point? | [327. Six possible native sets and a 47-edge match in a 190-edge snake](327-releasing-a-tip-for-two-returns/README.md) |
 | How long can two returns survive the first 89 edges of donor 59? | [326. A 177-edge short-return construction, a 180-edge mixed return and a 190-edge ceiling](326-rebuilding-two-connectors/README.md) |

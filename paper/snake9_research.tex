@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 328, 11 December 2026}
+\date{Research state after Round 329, 11 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -17507,6 +17507,141 @@ site. The new order is $(\ldots,a,x,t,\ldots,b)$ with the old
 $b$-to-$t$ segment reversed. Its opposite-facet connections must
 be rebuilt. The 34-edge return of the 190-edge example admits three
 such replacements.
+
+\subsection{Changing the crossing sites of two native returns}
+\label{sec:returns329}
+Use the two placements from Section~\ref{sec:released-tip327} that give
+the longest matches to donor 59 at lengths 190 and 191 respectively.
+They retain donor positions 23 to 70 and 48 to 83. In each placement,
+fix the main run and every native component other than the two designated
+returns. An exchange removes one site of either return and adds a
+previously unoccupied native site. The resulting component must be an
+induced path of the same length, disjoint from and nonadjacent to the
+other native components. Its crossing sites may change.
+
+\begin{theorem}\label{thm:exchanges329}
+The two placements have respectively 505 and 1,044 reachable native
+occupations. Require both ends of each designated return to cross.
+Every completion of at least 192 edges omits at least seven opposite
+vertices of its original placed parent. At least nine new opposite
+vertices are required for the 190-edge parent and at least eight for
+the 191-edge parent. In the 505-state family a completion of at least
+191 edges must retain the original 13-edge return.
+\end{theorem}
+\begin{proof}
+Deleting an endpoint of a return leaves one path. A replacement site
+must touch it exactly once, at an endpoint. Deleting an interior site
+leaves two fragments. The replacement must touch each exactly once,
+at a fragment end. In both cases it must avoid every other native
+component. These conditions characterise a legal exchange. Starting
+with the two original returns, enumerate the legal exchanges from
+each new occupation until all its neighbours have been seen. A second
+enumeration tries every unused site and every deletion and checks
+the resulting neighbours, reverse moves and distances from the parent.
+The two graphs have 3,370 and 2,814 undirected edges respectively.
+For the first parent, all 504 reachable supports of the longer return
+coexist with the original shorter return, and exactly one also admits
+a changed shorter return. For the second parent, each of 348 longer
+supports occurs with each of three shorter supports.
+
+For a fixed native occupation the opposite mirrors of the four return
+tips are compulsory. Start with these and the complete native set.
+An opposite site that would cause degree three with the compulsory
+sites can be removed from consideration. Charge every such original
+opposite site to the deletion allowance. Tentatively include the other
+original opposite sites. If a vertex still has degree at least three,
+take it and three occupied neighbours. Branch on the omission of one
+of these four, retaining compulsory sites on every branch. Once the
+maximum degree is at most two, enumerate all further original
+omissions within the allowance. For each resulting set, enumerate
+additions from the remaining fresh opposite sites. Adding sites cannot
+repair a degree violation. Discard a branch when its maximum remaining
+cardinality falls below 193. Otherwise accept precisely when the
+occupied graph is a connected path of sufficient size.
+
+An allowance of six gives no completion in either family. All
+505 occupations of the first were searched. For the second, the root
+and its seven neighbours already violate Theorem~\ref{thm:four-parity311}
+under that allowance. The remaining 1,036 were searched. Native
+cardinality is constant, so opposite additions exceed opposite
+omissions by the increase in length. Finally, for the unique changed
+short support of the first parent impose its exact native occupation
+and the four compulsory crossings. With all opposite vertices free,
+a checked degree and cardinality refutation excludes 191 edges and
+all greater lengths.
+\end{proof}
+
+At the first exchange, require the tip pair of the exchanged return to
+change. Each primary placement has four choices. Fix the native sites
+and the two new crossings, leaving all other crossing requirements
+free. Eight checked refutations give at most 190 edges in each case.
+A changed return on the 191-edge parent has an explicit 182-edge
+completion with both designated returns nonterminal.
+
+The eight-dimensional comparison also admits a completion without
+changing any return. Prepending 132 and 133 to the labelled donor
+17, whose first vertex is 135, preserves all seven original crossings
+and gives 98 edges. Swapping coordinates 2 and 7 and translating by
+132 identifies the resulting path with Carlson's construction.
+All 4,851 unordered pairs verify its induced-path condition. Thus the
+exact maximum with these fixed crossings and native occupation is 98
+by the eight-cube bound~\cite{ostergard}.
+
+Three native exchanges recover 191 edges with the two returns still
+nonterminal. In order, replace 22 by 7, 114 by 18, and 103 by 118
+in the longer return of the second parent. The resulting longer
+return has tips 75 and 122. The shorter retains tips 178 and 180.
+Replacing nine original opposite vertices by nine others gives a
+copy of archived record 20~\cite{orland}. All 18,336 pairs verify the
+result. A comparison with the contributor's fixed-facet decisions
+identifies ten reachable native sets that agree with an occupied facet
+of an archived record, including this placement. For these ten sets
+the contributor reports infeasibility at every length from 192 upwards
+with all opposite vertices and all crossings free. Each attains 191
+when the crossing choices are free. The archived decisions for these
+ten were inspected without an independent replay.
+
+If both unordered tip pairs change from those of the original
+191-edge parent, precisely 343 native occupations remain. A path
+of at least 192 edges in this group must omit at least 15 original
+opposite vertices and add at least 16. For a proof, begin with the
+four required opposite tips, each admitting at most one horizontal
+neighbour. Old opposite sites touching a common tip cannot both
+survive. Count the maximum that remain by enumerating disjoint
+subsets of the four tip neighbourhood indices. Also charge the
+mirrors of native return interiors that must be omitted. At most
+14 omissions are excluded in 46 occupations by checked refutations
+with the whole opposite facet free, in 58 others by these degree
+conditions, and in the remaining 239 by the exhaustive reconstruction
+in Theorem~\ref{thm:exchanges329}.
+
+The 12-edge short return may also be replaced in its entirety.
+Fix the other two native components and choose any of the 348
+longer-return supports. Removing these three components and all
+their native neighbours leaves the same 18 sites for every choice.
+An enumeration of induced paths on those sites gives eleven of
+length 12 and exactly one of length 13, up to reversal. The latter is
+\[
+161,160,168,172,174,166,167,183,181,189,185,187,186,178.
+\]
+Every nonempty subset of the 18 sites was independently classified
+by connectivity and degrees, giving the same counts. No longer
+short return can coexist with these three other components. Relative
+to the second 191-edge construction above, the 13-edge path removes
+169 and 180 and adds 160, 161 and 189. Thus there are 348 distinct
+native occupations using this longer short return.
+
+Require the exact four native components and let both designated
+returns cross at both ends. With the longer return of the second
+191-edge witness fixed, four checked parity refutations exclude
+192 edges for the unique 13-edge short return and for the eight
+12-edge choices outside the three reachable by exchanges. A further
+two refutations cover all six one-site changes of this longer return
+when paired with the 13-edge replacement. All other opposite sites
+are free. Of the 348 pairings with the 13-edge replacement, 341 lie
+outside these seven longer-return cases. One of the 341 has an
+explicit 174-edge snake using the 13-edge and 35-edge returns.
+All 15,225 unordered pairs verify the induced-path condition.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
