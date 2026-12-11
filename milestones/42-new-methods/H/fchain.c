@@ -133,7 +133,24 @@ static void search(int depth, int psum);
 // ---------- candidate enumeration ----------
 typedef struct { u64 R; int a, b, T, cap, i, depth, psum, ex; int cur[64];
   int nw, wsame[MAXS], wa[MAXS], wb[MAXS], wneed[MAXS], wcap[MAXS]; u64 wR[MAXS]; } Ctx;
-static int LAK = 3; static long long lakcalls = 0, lakprunes = 0;
+static int LAK = 0, LAKX = 0; // lookahead (experimental, off by default: no net gain measured)
+// cheap upper bound on an induced path in R (fixed start a / end b if >= 0): best over components
+// of the bipartite alternation bound 2*min(n0,n1)+1
+static int cheapub(u64 R, int a, int b) {
+  int best = 0;
+  if (a >= 0 && !((R >> a) & 1)) return 0;
+  if (b >= 0 && !((R >> b) & 1)) return 0;
+  u64 rest = R;
+  if (a >= 0) rest = flood(1ULL << a, R); else if (b >= 0) rest = flood(1ULL << b, R);
+  if (a >= 0 && b >= 0 && !((rest >> b) & 1)) return 0;
+  while (rest) {
+    u64 comp = flood(rest & -rest, rest); rest &= ~comp;
+    int n1 = pc(comp & COL1), n0 = pc(comp & ~COL1);
+    int u = n0 < n1 ? 2 * n0 + 1 : (n1 < n0 ? 2 * n1 + 1 : 2 * n0);
+    if (u > best) best = u;
+  }
+  return best;
+} static long long lakcalls = 0, lakprunes = 0;
 static void place(int i, const int *s, int len) {
   placed[i] = 1; ln[i] = len; st[i] = s[0]; en[i] = s[len - 1];
   u64 m = 0, c = 0;
@@ -153,7 +170,8 @@ static void candfs(Ctx *C, int v, u64 bl, int len, u64 pmask) {
       u64 rm = C->wsame[x] ? pcn : pmask;
       if (!(C->wR[x] & rm)) continue;
       lakcalls++;
-      if (maxpath(C->wR[x] & ~rm, C->wa[x], C->wb[x], C->wcap[x], NULL, C->wneed[x] - 1) == 0) { lakprunes++; return; }
+      if (LAKX) { if (maxpath(C->wR[x] & ~rm, C->wa[x], C->wb[x], C->wcap[x], NULL, C->wneed[x] - 1) == 0) { lakprunes++; return; } }
+      else if (cheapub(C->wR[x] & ~rm, C->wa[x], C->wb[x]) < C->wneed[x]) { lakprunes++; return; }
     }
   }
   if ((C->b < 0 || v == C->b) && len >= C->T && (!C->ex || len == C->ex)) {
@@ -335,6 +353,7 @@ int main(int argc, char **argv) {
   if (getenv("WW")) WW = atoi(getenv("WW"));
   if (getenv("WI")) WI = atoi(getenv("WI"));
   if (getenv("LF")) LFIRST = atoi(getenv("LF"));
+  if (getenv("LAKX")) LAKX = atoi(getenv("LAKX"));
   if (getenv("LAK")) LAK = atoi(getenv("LAK"));
   if (getenv("EXLIM")) EXLIM = atoi(getenv("EXLIM"));
   NV = 1 << D;
