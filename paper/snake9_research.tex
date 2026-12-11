@@ -17643,6 +17643,14 @@ outside these seven longer-return cases. One of the 341 has an
 explicit 174-edge snake using the 13-edge and 35-edge returns.
 All 15,225 unordered pairs verify the induced-path condition.
 
+At contributor revision \texttt{61ecdf48}, a separate search fixes
+an archived 191-edge snake and one projection axis. It requires the
+symmetric difference of occupied projection sets to have size at
+most four, allows all crossing positions and seeks at least 192
+edges. Its merged log reports 92 infeasible member--axis choices
+and 23 timeouts. These are reported solver decisions. The unrestricted
+upper-bound proof reviewed earlier is unchanged at that revision.
+
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
 \begin{tabular}{rrrr}
