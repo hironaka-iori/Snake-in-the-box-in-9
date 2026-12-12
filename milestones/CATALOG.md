@@ -372,3 +372,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 333 | [Releasing a second connector and proving the 187-edge maxima](333-releasing-a-second-connector/README.md) |
 | 334 | [The 968 native occupations with site 42 and the two maximum returns](334-rebuilding-all-long-returns/README.md) |
 | 335 | [Changing the shorter nonterminal return and its crossing](335-changing-the-short-return/README.md) |
+| 336 | [Removing site 42 from the marked native arm](336-removing-the-native-extension/README.md) |

@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 335, 12 December 2026}
+\date{Research state after Round 336, 12 December 2026}
 \begin{document}
 \maketitle
 
@@ -3743,6 +3743,33 @@ vertex 29. With the other native runs fixed, the exact maximum
 rises from 49 to 50. The 50-edge path occurs in Palani's
 catalogue~\cite{palani}. In six dimensions a change from a four-edge
 return to a three-edge one raises the exact maximum from 24 to 26.
+
+\paragraph{Omitting the extension at 42.}
+Keep the two marked native intervals and require both returns to cross
+at both ends, with lengths 13 and 35. Omitting vertex 42 gives 968
+possible native occupations. Adjoining 42 pairs these with the 968
+already bounded by 191. The square through 34 and 42 gives a path at
+least as long in the paired occupation unless opposite site 290 is
+internal and 298 is absent. A detached native site must be an endpoint.
+Removing one or two of these vertices and pinning the new endpoints
+excludes all 86 such occupations at 192. Earlier decisions cover 24
+four-component occupations containing 193 and 40 omitting it.
+An ordered path without 42 reaches 189 at longer-return placement 392.
+The known 191-edge path at placement 569 contains 42.
+The remaining 818 four-component occupations omit both 42 and 193.
+Checked refutations at 192 exclude the remaining square case for all
+of them. Thus the two marked intervals and two maximum nonterminal
+returns permit exactly 191 edges over all 1,936 native occupations,
+with the opposite sites and both ends free. Without 42 alone the
+known bounds are 189 and 191.
+
+Shortening the longer return to 34 edges gives 3,580 choices. With
+exactly the two marked native arms, 42 present, 193 absent and
+the 13-edge short return, eight ordered 189-edge paths provide four
+distinct opposite occupations. Starting from any one of the four,
+a snake of 192 edges or more must omit at least three opposite
+vertices and add at least six, even when the longer return can use
+any of the 3,580 placements. Both returns still cross at both tips.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained

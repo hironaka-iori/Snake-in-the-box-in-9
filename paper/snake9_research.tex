@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 335, 12 December 2026}
+\date{Research state after Round 336, 12 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -18225,6 +18225,103 @@ exact maximum from 24 to 26 with the other two native components
 fixed. In each six-cube case 21 opposite sites remain optional
 after imposing the required crossings and degree restrictions.
 Enumerating their subsets verifies both maxima.
+
+\subsection{Omitting the extension at vertex 42}
+\label{sec:remove-extension336}
+
+Keep the two marked native intervals of lengths 12 and 35 and the two
+nonterminal returns of maximum lengths 13 and 35 from
+Section~\ref{sec:all-long-returns334}. Now omit vertex 42, the possible
+extension at 34. The labelled classification gives 968 possible native
+occupations. Of the four-component occupations, 858 omit 193 and 24
+contain it. The remaining 86 contain one or two detached native sites.
+Adjoining 42 pairs these 968 occupations with those of
+Corollary~\ref{cor:contained334}.
+
+The square on $34,42,290,298$ reduces the search. In each occupation,
+34 is the only native neighbour of 42. The exchanges of
+Section~\ref{sec:square332} preserve the two required returns and their
+crossings. They also preserve every detached native endpoint, since its
+mirror cannot be a neighbour of 298. Except when 290 is internal and
+298 is absent, the exchange gives a path at least as long containing 42.
+The paired occupation has maximum at most 191. Thus every path of length
+at least 192 in the family without 42 must contain 290 internally and
+omit 298.
+
+Each of the $k$ detached native vertices must be a global endpoint
+adjacent to its mirror. Deleting these vertices reduces the threshold to
+$192-k$ and makes their mirrors endpoints. The deletion preserves the
+degree of 290. Fifteen grouped decisions with the prescribed endpoints
+exclude the square residual for all 86 occupations with $k=1$ or $2$.
+For the four-component cases, Section~\ref{sec:square332} already
+excludes all 24 occupations containing 193. Matching the labelled
+native supports to the earlier exchange decisions covers a further
+40 of the 858 occupations without 193.
+
+\begin{theorem}\label{thm:contained336}
+Prescribe the two marked native intervals from 34 to 36 and from 201
+to 133 as subpaths. Require nonterminal returns of lengths 13 and 35 in
+their respective native compartments. With either choice at 42, arbitrary
+other native sites and a freely chosen opposite facet, the exact
+maximum is 191.
+\end{theorem}
+\begin{proof}
+The remaining 818 four-component occupations omit 42 and 193.
+Fifty-nine grouped refutations at threshold 192 exclude the residual
+throughout these occupations. Each formula requires 290 internally
+and omits 298. Independent counts recover the native placements, the
+eligible opposite vertices, the compulsory crossings and the formula
+dimensions. The refutations were checked against the generated formulae.
+Together with the 40 earlier exclusions these cover all 858
+four-component occupations without 193. The 24 with 193 and the 86
+with detached endpoints complete the 968 occupations without 42.
+Corollary~\ref{cor:contained334} covers the other 968, and its
+191-edge construction gives equality.
+\end{proof}
+
+An ordered 189-edge snake without 42 uses longer-return placement 392.
+Among the 131 archived 191-edge snakes there are 22 alignments on the
+marked 35-edge arm or its extension through 193. Four omit 42.
+The corresponding counts among the 1,042 archived 190-edge snakes
+are 43 and eight. None of these 12 alignments supplies the required
+returns without 42. The 191-edge snake at placement 569 contains 42
+and attains the bound in Corollary~\ref{cor:contained334}.
+
+Shortening the longer return to 34 edges gives 3,580 possible
+placements. Keep 42, omit 193, require exactly the four native runs
+and retain the unique 13-edge short return. Both returns are
+nonterminal. Eight archived 189-edge paths have these runs, with four
+distinct opposite occupations and four longer-return placements.
+Placements 1645 and 1652 have tips 26 and 82, while 2641 and 2643
+have tips 82 and 122.
+
+\begin{proposition}\label{prop:three-omissions336}
+For any of these four opposite occupations, a completion of at least
+192 edges in any of the 3,580 placements must omit at least three of
+its opposite sites and add at least six.
+\end{proposition}
+\begin{proof}
+The opposite mirror of each interior return vertex is forbidden.
+Suppose a longer-return tip $u$ admits an extension by the native
+vertex $v$. If its mirror $v+256$ is present, the nonterminal crossing
+at $u$ forces the consecutive segment $u,u+256,v+256$ up to reversal.
+Replace it by $u,v,v+256$. The extension is induced in the native
+facet, and the other crossing is unchanged. This produces an equally
+long snake with a 35-edge return, contrary to
+Corollary~\ref{cor:contained334} at the claimed threshold. Thus the
+mirrors of all such extensions are also forbidden.
+
+For each parent these forbidden sites already require at least three
+omissions in 3,003 placements. In another 548 the compulsory crossings
+force degree greater than two even after the allowed omissions.
+For the remaining 29 placements per parent, enumerate at most two
+omissions and all compatible opposite additions. Checking every
+candidate occupation for an induced path with the required crossings
+excludes 192 edges and above. Finally each parent has 99 native and
+91 opposite vertices. Since every candidate still has 99 native
+vertices, gaining three edges with at least three omissions requires
+at least six opposite additions.
+\end{proof}
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
