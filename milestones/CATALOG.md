@@ -375,3 +375,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 336 | [Removing site 42 from the marked native arm](336-removing-the-native-extension/README.md) |
 | 337 | [Changing the crossings of the 34-edge longer return](337-shortening-the-longer-return/README.md) |
 | 338 | [Moving the longer crossing to 69](338-moving-the-crossing-to-69/README.md) |
+| 339 | [Switching the longer tip to 1 or 97](339-rebuilding-at-1-and-97/README.md) |

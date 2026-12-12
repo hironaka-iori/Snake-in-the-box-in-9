@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| Can the crossing at 69 move to 1 or 97? | [339. Two groups reaching 184 and an individual maximum of 183](339-rebuilding-at-1-and-97/README.md) |
 | How much must change to attain 184 after moving a crossing to 69? | [338. The minimum numbers of opposite omissions at two marked placements](338-moving-the-crossing-to-69/README.md) |
 | How long can a 34-edge longer return with tip 82 make the snake? | [337. The sharp maximum of 189 over all 128 placements with tip 82](337-shortening-the-longer-return/README.md) |
 | What can be gained by omitting 42 from the marked native arm? | [336. The exact maximum of 191 over all 1,936 candidate native occupations](336-removing-the-native-extension/README.md) |

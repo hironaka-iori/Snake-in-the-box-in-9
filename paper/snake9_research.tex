@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 338, 12 December 2026}
+\date{Research state after Round 339, 12 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -18517,6 +18517,105 @@ Across all 28 extremal parents with that original native support
 and the fourteen three-edge replacements, four comparisons require
 three extra omissions to attain the last edge, 36 require two,
 60 require one and 292 require none.
+
+\subsection{Switching the longer tip to 1 or 97}
+\label{sec:switch339}
+
+Retain the two exact native arms and the 13-edge return of
+Section~\ref{sec:cross69}. The 34-edge return now has tips
+1 and 122 or 26 and 97. The designated returns cross at both
+ends. The positions of the global ends and all opposite vertices
+remain free.
+
+\begin{theorem}\label{thm:switch339}
+Each of these tip pairs has maximum between 184 and 191 edges.
+At placement 1687 the maximum is 183. At 225 the maximum lies
+between 183 and 185.
+\end{theorem}
+\begin{proof}
+Filtering the catalogue by the two tips gives ten native choices
+per pair. The colour counts are unchanged. One checked refutation
+per group at threshold 192 uses the conditions of
+Theorem~\ref{thm:cross69}. Two individual refutations at 186 cover
+225 and 1687, and a third at 184 covers 1687. No cycle cuts
+beyond the initial clauses are required in these five refutations.
+
+The two 183-edge orders have global ends 133 and 269 at 225,
+and 133 and 365 at 1687. At 1698 an order from 133 to 440 uses
+opposite runs from 457 to 282, 353 to 292, 298 to 434 and
+417 to 440 of lengths 33, 17, 25 and 7. With seven crossings
+and 95 native edges this gives 184. The same opposite sites
+are compatible with 1614. Neither 388 nor 389 occurs, so the
+following reflection gives orders at 243 and 241 respectively.
+Complement and interchange bits 5 and 6, then replace native
+132 by 228 and traverse the restored arm from 201 to 133.
+The original arm ended at 133 and its interior blocked 484 and
+485. After reflection the four mirrors 388, 389, 484 and 485
+are therefore absent. The restored arm meets the opposite
+vertices only at the original crossing at 201. Each order was checked for distinctness
+and for adjacency exactly at consecutive positions.
+\end{proof}
+
+At placement 1603, attaining 184 or more requires opposite site
+278. Indeed, replacing the native interior by that of 1687 removes
+site 7 and adds 22. The latter meets the opposite facet only at
+278. If it were absent, the new return could be traversed between
+the same tips without creating a chord, contradicting
+Theorem~\ref{thm:switch339}.
+
+\paragraph{Combining the new crossings.}
+Twenty longer returns have tips 1 and 97. All twenty allow the
+arm starting at 201 to extend to 193 within the native facet.
+Both with and without this extension, the opposite sites
+257, 353 and 417 must occur, as mirrors of 1, 97 and 161.
+Sites 289 and 321 would each close a cycle through the longer
+return. Thus the only possible two-edge connections from 417
+to 257 and to 353 go through 385 and 481 respectively.
+With 193 present, at least one of 389 and 449 must occur to
+attach its arm. Both touch 385, which would then have degree
+at least three. Using 481 similarly excludes 449 and makes 193
+a global end. In particular, when 193 crosses, any opposite
+run directly connecting 417 to either longer tip's mirror has
+at least four edges by parity.
+
+\paragraph{Holding the middle fixed.}
+At longer placements 192 and 212, start at 457 and cross to
+201. Follow its arm to 133, pass through 389, 261 and 257 to
+1 and traverse the longer return to 97. From 353 onwards
+use the suffix of the 184-edge order at 1698 through 417,
+ending there. This gives a 147-edge segment in each case.
+Alternatively replace the initial pair $(457,201)$ by
+$(449,193,201)$ to obtain 148 edges.
+
+If only opposite extensions of the two ends are allowed, the
+exact maxima are 165 and 159 respectively. Indeed, remove from
+the opposite facet every occupied vertex and every neighbour
+of the segment except neighbours solely of the end being extended.
+At each step choose an available neighbour of the current end
+and discard all its alternatives before the next step.
+Every legal continuation has a unique sequence of these choices.
+Counting also the empty extension, there are 77 possibilities
+at 457 with maximum length 17, or 46 at 449 with maximum length
+10. At 417 only the empty extension and single steps to 419
+and 433 occur. In both cases a longest first extension is
+compatible with the final step to 419. Thus adding one native
+edge reduces the best combined length by six in this comparison.
+
+A six-cube example illustrates the cost of a two-edge connection.
+Fix exactly the native runs $(1,3,2)$, $(4,20,22)$ and $(13,29)$
+on sites below 32, the first two nonterminal. The common neighbours
+of 33 and 36 are 32 and 37. Site 32 also touches the compulsory 34.
+Using 37 excludes 45, the mirror of 13. Among the 228 orders
+up to reversal, 55 use 37 and have maximum length 20. The other
+173 have maximum 21. These counts follow by fixing the native
+vertices and the four compulsory mirrors, branching on the presence
+of each remaining opposite site, pruning degrees above two, and
+keeping connected sets with two ends and all other degrees two.
+
+For the nine-cube, releasing the middle and rejoining two pieces
+gives 180 edges at 212 without 193. Both designated returns still
+cross at both tips. All 181 vertices are distinct and
+all 16,290 pairs have the required adjacency.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
