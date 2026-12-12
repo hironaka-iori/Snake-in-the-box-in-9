@@ -61,21 +61,30 @@ def main():
         if os.path.exists(fn):
             for l in open(fn):
                 t = l.split(); done.add((int(t[0]), int(t[1]), t[2], t[3]))
+        # (e,s) whose 'all' release timed out: supersets (conn1/conn2/two) are skipped (harder relaxations)
+        hard = set()
+        if os.path.exists(fn):
+            for l in open(fn):
+                t = l.split()
+                if t[2] == 'all' and t[4] == 'TIMEOUT': hard.add((int(t[0]), int(t[1])))
         for e in range(9):
             for s in (0, 1):
                 R = oruns(S, e, s)
+                if (e, s) in hard and kinds != ['all']: continue
+                light = len(R) < 10   # connector phases only on heavy (e, s): light ones time out
                 key = lambda kind, ks: (e, s, kind, ','.join(map(str, ks)))
                 NR = nruns(S, e, s)
-                if 'conn1' in kinds:
+                if 'conn1' in kinds and not light:
                     for k in range(len(NR)):
                         if key('conn1', [k]) not in done: tasks.append((sid, S, e, s, 'conn1', [k], timeout))
-                if 'conn2' in kinds:
+                if 'conn2' in kinds and not light:
                     for k1 in range(len(NR)):
                         for k2 in range(k1 + 1, len(NR)):
                             if key('conn2', [k1, k2]) not in done: tasks.append((sid, S, e, s, 'conn2', [k1, k2], timeout))
                 if 'two' in kinds:
                     for e2 in range(e + 1, 9):
                         for s2 in (0, 1):
+                            if (e2, s2) in hard: continue
                             if key('two', [e2, s2]) not in done: tasks.append((sid, S, e, s, 'two', [e2, s2], timeout))
                 if 'all' in kinds:
                     ks = list(range(len(R)))
