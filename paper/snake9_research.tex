@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 337, 12 December 2026}
+\date{Research state after Round 338, 12 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -18420,6 +18420,103 @@ the chosen coordinate and side recovered 98 in all 19 cases according
 to the solver log. The log does not include the ordered recovered
 paths.\footnote{Contributor's Track K,
 \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/63d7c95c8721ec7408d7a555628c2b3c013ff70b/milestones/42-new-methods/K/logs/calib_damage_q8_k4.txt}{eight-dimensional damage and recovery log}.}
+
+\subsection{Moving the longer crossing to 69}
+\label{sec:cross69}
+Keep the four exact native runs of Section~\ref{sec:long-thirty-four337}.
+The longer return still has 34 edges, with one tip now at 69.
+Both designated returns must cross at both tips. All opposite
+vertices, global ends, traversal orders and orientations are free.
+The numbering refers to the lexicographically ordered 34-edge paths
+in the 59-site compartment, each oriented from its smaller tip
+and indexed from zero.
+
+\begin{theorem}\label{thm:cross69}
+Every such snake has at most 191 edges. At each of placements
+1695 and 2159 the exact maximum is 184.
+\end{theorem}
+\begin{proof}
+Starting at 69, append an unused native neighbour of the current tip
+that touches no earlier vertex. Induction on the path length gives
+all possible orders from that tip. At 34 edges the count is 168,
+with 23 possible other tips. The eight with other tip 82 have
+upper bound 189 by Theorem~\ref{thm:tip82189337}.
+For the remaining 160, group alternatives with the same tip pair.
+The 99 native vertices comprise 49 even and 50 odd vertices.
+Thus 192 edges or more require at least 94 opposite vertices,
+including at least 47 even and 46 odd in the nine-cube.
+The opposite-facet decision of Section~\ref{sec:square332} with
+these counts and the four compulsory crossings gives 26 checked
+refutations covering all 160 choices. For each of the two marked
+placements a separate refutation at 185 uses the necessary lower
+bound of 93 vertices of each colour overall.
+
+For 1695 the successive opposite runs join 395 to 389, 457 to 325,
+282 to 298, 292 to 417 and 434 to 468. Their edge lengths are
+$5,25,18,9,24$. For 2159 the corresponding pairs are
+$(332,457),(389,417),(434,378),(325,298),(292,413)$,
+with lengths $9,2,25,12,33$. Each order has 95 native edges,
+81 horizontal opposite edges and eight crossings. The 185 vertices
+in each order are distinct, and among all 17,020 unordered pairs
+only consecutive pairs are adjacent.
+\end{proof}
+
+The two marked constructions have different costs when measured
+by omissions from their respective 189-edge parents. For a candidate
+let $F$ be its set of opposite vertices, and let $F_0$ be that of
+the indicated parent. Count omissions by $|F_0\setminus F|$, with
+no bound on the number of new vertices.
+
+\begin{proposition}\label{prop:cost69}
+The minimum numbers of opposite omissions to attain at least the
+indicated lengths are as follows.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Placement & Parent & 179 edges & 183 edges & 184 edges\\
+\midrule
+1695 & 245 & 10 & 10 & 20\\
+2159 & 1227 & 10 & 10 & 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+Each parent has 91 opposite sites. At most nine omissions would
+leave at least 82, hence at least 180 edges with the 99 native
+vertices. Require at most nine omissions by counting the missing
+parent sites, including those outside the available domain.
+Both decisions at 180 are refuted. The following replacements of
+opposite vertices, together with the indicated new native return,
+give checked paths of 183 edges.
+\begin{itemize}
+\item For 1695 omit $265,269,276,284,328,338,344,345,349,357$
+and insert $256,287,343,361$.
+\item For 2159 omit $261,328,338,344,345,349,361,365,372,380$
+and insert $265,343,352,383$.
+\end{itemize}
+At threshold 184 the decisions permitting up to 19 omissions at
+1695 and 18 at 2159 are both refuted. The orders in Theorem~\ref{thm:cross69} attain
+the next counts with 15 and 14 insertions respectively.
+\end{proof}
+
+A smaller example shows why retaining as many parent vertices as
+possible can obstruct the last edge. In the six-cube comparison of
+Section~\ref{sec:short-twelve335}, take the native side with bit zero
+equal to one. Keep the runs from 1 to 13 and from 21 to 37, and
+replace the native run $(27,25,57,41,43)$ by $(25,27,59,43)$.
+The first and the replacement runs are nonterminal.
+For the 24-edge parent whose opposite vertices are
+$0,12,18,26,28,32,36,42,46,50,60,62$, the minimum number
+of opposite omissions is two to attain 23 edges and five to
+attain 24. To obtain these minima, retain the compulsory mirrors
+and enumerate inclusion and exclusion of each other opposite site.
+Discard choices forcing degree above two and keep connected sets
+with two vertices of degree one and the rest of degree two.
+Across all 28 extremal parents with that original native support
+and the fourteen three-edge replacements, four comparisons require
+three extra omissions to attain the last edge, 36 require two,
+60 require one and 292 require none.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

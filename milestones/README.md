@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| How much must change to attain 184 after moving a crossing to 69? | [338. The minimum numbers of opposite omissions at two marked placements](338-moving-the-crossing-to-69/README.md) |
 | How long can a 34-edge longer return with tip 82 make the snake? | [337. The sharp maximum of 189 over all 128 placements with tip 82](337-shortening-the-longer-return/README.md) |
 | What can be gained by omitting 42 from the marked native arm? | [336. The exact maximum of 191 over all 1,936 candidate native occupations](336-removing-the-native-extension/README.md) |
 | How much does a shorter nonterminal return permit? | [335. The 188-edge maxima and the sharp 191 bound for all 418 placements with longer tip 75](335-changing-the-short-return/README.md) |
