@@ -1,5 +1,5 @@
 # TL=14400 retag sets for r=4 TIMEOUT tags (as of 2026-12-11T16:27:27Z). One line per set: name owner tags
-set1 D 0:8,5:5,5:6,3:2,7:8,9:8,16:5,20:6,25:5,25:6,27:5,27:6,27:8,29:8,40:8,42:8,45:5,46:8
+set1 D 0:8,5:5,5:6,3:2,7:8,9:8,16:5,20:6,25:5,25:6,27:5,27:6,27:8,29:8,40:8,42:8,45:5,46:8  [2026-12-12: D keeps 9:8,20:6,25:6,27:5,27:6,27:8; 16:5->set27, 25:5->set28, rest unassigned]
 set2 M3 15:5,15:6,19:8,28:6,28:8,37:5,37:6,37:8,46:5,46:6,50:8,51:5,54:5,55:5,55:6,56:6,59:5,59:8
 set3a M3 0:7,1:8,2:6,4:4,5:7,8:8,10:4,11:6,12:7,14:8,17:5,19:6,21:6,24:6,26:6
 set3b M3 1:5,2:4,3:8,4:6,5:8,9:6,10:5,12:5,13:6,15:8,17:8,20:4,22:5,25:8,26:8
@@ -34,5 +34,19 @@ set22 B - 68:5,68:6,68:8,69:5,69:8,70:6,70:8,71:6 (log _retag_b5.txt)
 set23 C - 72:5,72:6,72:7,72:8,73:5,73:6 (log _retag_c2.txt) | 73:8,74:4,74:8,75:8,76:8,77:2 (log _retag_c3.txt)
 set24 M9 - 106:6,63:5 at TL 43200 (log _retag_m9_long2.txt)
 set25 D - 122:8,79:5,79:8,80:5,81:5,81:6 (log _retag_d4.txt)
-set26 M9 - 82:5,82:8,83:8,84:5,84:6,84:8,48:5 (log _retag_m9e.txt)
-unassigned - 39:5,107:8
+set26 M9 - 82:5,82:8,83:8 (log _retag_m9e.txt); 48:5,84:8,84:6 on m9g; 84:5 on m9h (log _retag_m9h.txt)
+set27 fold30 - 39:5,107:8,127:8,16:5 (log _retag_f30.txt; 16:5 duplicate of set1, no result seen)
+set28 M9 - 25:5 (log _retag_m9f.txt; dup of set1, no result seen)
+set29 S0 - 29:8,40:8 (log _retag_s0b.txt)
+set30 M3 - 42:8,45:5,46:8 (queued; start as M3 cores free; log _retag_m3b.txt)
+set31 R3w16 - 4:8 (log _retag_r3w16.txt)
+set32 C - 117:5,130:8 (117:5 log _retag_c4.txt; 130:8 log _retag_c5.txt)
+set33 R3w20 - 51:8,125:5 (log _retag_r3w20.txt)
+set34 M8 - 101:6,114:8,114:6 (log _retag_m8.txt)
+set35 M1 - 110:8 (TL 14400, log _retag_m1c.txt) + 112:8 at TL 43200 (log _retag_m1_long.txt)
+set36 M4 - 122:6 then 105:5 at TL 43200 (logs _retag_m4b.txt, _retag_m4_long.txt)
+set37 M8 - 60:8 (TL 14400, _retag_m8b.txt); 41:5 (TL 43200, _retag_m8_long2.txt)  [72:5 moved to B]
+set38 M6 - 52:8,130:0,125:6 (one per core if free; logs _retag_m6*.txt)
+set39 B - 72:5 at TL 43200 (log _retag_b_long.txt)
+unassigned -
+hard43200 - 112:8 (M1),105:5 (M4 after 122:6),72:5 (B),41:5 (M8) (TIMEOUT at TL 14400; need TL 43200 on a free core)
