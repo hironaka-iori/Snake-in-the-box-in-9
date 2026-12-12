@@ -167,6 +167,13 @@ static int decide(const int*Hs,int k,int V,const char*tag){
   int f=c->found; free(c); return f;
 }
 // ---- word enumeration ----
+#define RS (1<<22)
+char **rset; int rsetn=0;
+static u64 strh(const char*w){u64 x=1469598103934665603ULL; while(*w){x^=(unsigned char)*w++; x*=1099511628211ULL;} return x;}
+static int rhas(const char*w){ if(!rset) return 0; u64 i=strh(w)&(RS-1); while(rset[i]){ if(!strcmp(rset[i],w)) return 1; i=(i+1)&(RS-1);} return 0; }
+static void radd(const char*w){ u64 i=strh(w)&(RS-1); while(rset[i]){ if(!strcmp(rset[i],w)) return; i=(i+1)&(RS-1);} rset[i]=strdup(w); rsetn++; }
+static void loadresume(const char*fn){ FILE*f=fopen(fn,"r"); if(!f)return; if(!rset) rset=calloc(RS,sizeof(char*)); char line[512];
+  while(fgets(line,512,f)){ char*p=strstr(line,"word="); if(!p)continue; p+=5; char w[64]; int n=0; while(p[n]&&p[n]!=' '&&p[n]!='\n'&&n<63){w[n]=p[n];n++;} w[n]=0; radd(w);} fclose(f); }
 int L, V, shards=1, shard=0; long wcount=0, wsurv=0, wsat=0; int Hw[MAXK]; int wd[MAXK];
 static int wordUB(int k){ // DP bound with windows over the first k segments; unknown windows bounded by sums of sub windows
   int dp[MAXK+1]; dp[0]=0;
@@ -190,7 +197,8 @@ static void enumw(int k,int nl){ // k = segments placed (word letters = k-1)
     if(cmp<0) return;
     wcount++; if(wcount%shards!=shard) return;
     wsurv++;
-    char tag[128]; char ws[MAXK+1]; for(int t=0;t<L;t++)ws[t]='0'+wd[t]; ws[L]=0; sprintf(tag,"word=%s ub=%d",ws,ub);
+    char tag[128]; char ws[MAXK+1]; for(int t=0;t<L;t++)ws[t]='0'+wd[t]; ws[L]=0;
+    if(rhas(ws)) return; sprintf(tag,"word=%s ub=%d",ws,ub);
     if(getenv("SKIPHAM")){ int seen[64]={0},d=0; for(int t=0;t<=L;t++){ if(!seen[Hw[t]])d++; seen[Hw[t]]=1; } if(d==L+1 && d==(1<<m)){ printf("HAM %s\n",tag); fflush(stdout); return; } }
     if(getenv("COUNTONLY")){ if(getenv("PRINTW")) printf("SURV %s\n",tag); }
     else if(decide(Hw,L+1,V,tag)) wsat++;
@@ -233,6 +241,7 @@ int main(int argc,char**argv){
     char tag[128]; sprintf(tag,"word=%s",w); decide(Hs,k,V,tag);
   } else {
     L=atoi(argv[5]); if(argc>7){shards=atoi(argv[6]);shard=atoi(argv[7]);}
+    if(getenv("RESUME")) { loadresume(getenv("RESUME")); fprintf(stderr,"resume: %d words skipped\n",rsetn); }
     // Wk: max over all windows of r segments = max over canonical words of length r-1 (computed lazily by enumeration)
     Wk[0]=0; Wk[1]=MAXP;
     for(int r=2;r<=KMAX;r++){ // enumerate all canonical words of r-1 letters
