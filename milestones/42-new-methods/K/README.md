@@ -1,7 +1,6 @@
 # K: facet-return catalogue + exact assembly (Q9, target >= 192 edges)
 
-Worker K (Dec 2026). Status: **in progress** (production pipeline `run.sh` running; results below are
-updated as phases finish).
+Worker K (Dec 2026). Status: **paused** (2026-12-12 11:45 UTC, on request). Phases 1-2 complete, phase 3 partial.
 
 ## Definitions (exact)
 
@@ -117,9 +116,20 @@ any subset of the returns of that (e, s) (in particular the log-style "release o
 instances). The axis-5 UNSAT instances say: keeping one half of the snake (one Q8 facet, ~96
 vertices, a single native run) fixed, no completion in the rest of Q9 reaches 192.
 
-### Phase 3 — all O-runs + one native connector (running)
-### Phase 4 — union of all O-runs of two (axis, side) (queued)
-### Phase 5 — all O-runs + two native connectors (queued)
+### Phase 3 — all O-runs + one native connector (PAUSED 2026-12-12 11:45 UTC by request)
+Release = all O-runs of (e, s) plus one native run k of (e, s); time limit 60 s. Restricted to heavy
+(e, s) (>= 10 O-runs) whose phase-2 release was UNSAT (light ones almost all timed out: 148/156 in a
+first sample, plus 8 UNSAT, kept in the logs).
+Logged when paused: 7005 UNSAT, 310 TIMEOUT, 15 SKIP (release would free the whole snake), 0 SAT.
+About 15.7k of the 21,493 tasks of the restricted list remained.
+
+### Phase 4 — union of all O-runs of two (axis, side) (not started)
+### Phase 5 — all O-runs + two native connectors (not started)
+
+### Resuming
+`cd milestones/42-new-methods/K && nohup ./run.sh &` (and `nohup ./autocommit.sh &` for hourly pushes).
+Every phase skips instances already in `logs/multi` / `logs/sat`, so phases 1-2 pass in about 2 min
+and phase 3 continues where it stopped; phases 4 and 5 follow.
 
 ### Caveats
 * "UNSAT" relies on the correctness of the encoding (J's repair.py, calibrated by J and here on
