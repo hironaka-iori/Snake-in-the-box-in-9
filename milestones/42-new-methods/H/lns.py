@@ -13,6 +13,7 @@ if os.path.exists(log):
     for l in open(log):
         if l.startswith('INST'): done.add(l.split()[1])
 jobs = []
+only = set(open(os.environ['ONLY']).read().split()) if os.environ.get('ONLY') else None
 for line in open(seedf):
     p = line.split(); name = p[1]; s = list(map(int, p[2:]))
     word, segs = decompose(s)
@@ -20,6 +21,7 @@ for line in open(seedf):
     for st in range(0, M - W + 1):
         key = f"{name}:{st}:{W}"
         if key in done: continue
+        if only is not None and key not in only: continue
         jobs.append((key, word, segs, st))
 def run(job):
     key, word, segs, st = job
