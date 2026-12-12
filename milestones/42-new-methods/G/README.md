@@ -86,3 +86,12 @@ First pass, KMAX=9, 10 s CPU limit per word: 9 552 canonical words survive the p
 W6..W9 (upper bounds) = 77, 90, 102, 114.
 263 316 canonical words survive the 5-window bound. Each is decided exactly. Hamiltonian words are tagged HAM and left to the
 single-segment sweep. Words over the per-word CPU limit are tagged TIMEOUT and re-run without a limit.
+
+## Status at PAUSE (12 Dec, about 11:45 UTC): no 192, 0 SAT in every run
+- L <= 14: impossible (proved; see audit above).
+- L = 15, non-Hamiltonian: 9 552 words survive the KMAX=9 bound. 9 076 are UNSAT at 10 s and 378 hit TIMEOUT. In the 600 s second pass
+  (`logs/timeouts_L15_lim600.txt`), 217/378 are done: 181 UNSAT, 36 TIMEOUT. 161 have not been run yet.
+- L = 15, Hamiltonian (`logs/single_V193.txt`): 110/131 UNSAT, 21 TIMEOUT at 1800 s CPU.
+- L = 16 (`logs/enum_L16_V193_s{0,1}of2.txt`, NOT finished): 250 669 UNSAT, 11 753 TIMEOUT (10 s), 0 SAT.
+- Resume: `KMAX=9 NODELIM=10 ./run_enum.sh 16 193 2` skips logged words. `./run_timeouts.sh 15 600 2` skips done words.
+  The Hamiltonian TIMEOUTs need long single runs (`KMAX=9 ./chainw 5 4 193 WORD`).
