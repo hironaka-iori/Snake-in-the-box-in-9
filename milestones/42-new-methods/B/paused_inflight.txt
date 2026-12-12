@@ -15,4 +15,15 @@ M5: H oneseg shards 99,96,93,92,91..88 (unstable container; prefer moving to sta
 H: ./run_oneseg.sh 193 100 4 (0102101 S=1 82 shards left, then S=0); ./rerun_w7.sh (24 keys)
 M8: r=4 shard 32 TL7200; 114:8,114:6 TL14400 (_m8); 41:5 TL43200 (_m8_long2); 94:5 TL14400 (_m8c). NEW TIMEOUT: 123:5
 NEW TIMEOUT tags needing retag (TL14400): 78:6 (M2), 70:6 (M6), 123:5 (M8). NEW hard (TL43200): 68:5 (B)
-Pending replies: E, G, S0, R3w16, M3, M4
+Pending replies: none. 19 workers confirmed PAUSED; S0 container is disconnected (no worker, so no processes); its last known retags 106:5,105:6,42:8,45:5 (TL 14400, log shadow_192_4_retag_s0b.txt) are lost and need rerun if not in logs.
+
+--- late pause replies (11:45 UTC) ---
+R3w16: idx 44 DONE (max=191). In flight: w4 0:66 (shard 4, next after 44:8), w5 0:66 (shard 5, next after 49:4),
+  retag 22:6 (TL 14400, lost). Resume: shadow_sat.py 192 4 7200 {4,5} 40 0:66; TAGS=22:6,44:8,40:5 SHADOW_LOG=shadow_192_4_retag_r3w16.txt shadow_sat.py 192 4 14400 0 1
+G: L=15 2nd pass 217/378 (181 UNSAT/36 TO); L=15 Ham 110/131 UNSAT, 21 TO; L=16 shard0 126848 U/5871 TO, shard1 123821 U/5882 TO.
+  Resume: G/run_timeouts.sh 15 600 2; KMAX=9 NODELIM=10 ./run_enum.sh 16 193 2; then run_timeouts.sh 16 600 2.
+M3 (retag m3, TL 14400): set2 46:5,46:6,50:8,51:5,54:5,55:5,55:6,56:6,59:5,59:8 | set3a 12:7,14:8,17:5,19:6,21:6,24:6,26:6
+  | set3b 12:5,13:6,15:8,17:8,20:4,22:5,25:8,26:8 | set3c 14:6,16:8,18:5,21:5,23:5,26:5,28:5
+M4: r=4 shard 37 (10 jobs from 88:5): shadow_sat.py 192 4 7200 37 40. retag m4: 65:5,65:6,66:5,66:6,66:8,67:5,67:6,68:2.
+  H one-seg shards 63,62,61,60,78,79 not done.
+E: P=100 idx 6 split (~1218 pieces left): E/run_split_E.sh. set14 retag: only 90:5 left (SHADOW_LOG=shadow_192_4_retag_e2.txt).
