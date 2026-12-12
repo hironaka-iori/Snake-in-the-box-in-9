@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 333, 12 December 2026}
+\date{Research state after Round 334, 12 December 2026}
 \begin{document}
 \maketitle
 
@@ -3683,6 +3683,37 @@ and reaches an optimum 50-edge path from Palani's
 catalogue~\cite{palani} by releasing two of its three internal
 connectors. Keeping any two of the three gives exact maximum 49,
 even with both ends free.
+
+\subsection*{The maximum over all 858 longer returns}
+Keep the four native runs exact and both designated returns
+nonterminal, at their maximum lengths of 13 and 35. With 42 present
+and 193 absent, the maximum over all 858 longer-return placements is
+191 edges. The opposite facet, order of the four native runs and both
+global endpoints are free. Five placements had already been excluded
+at 192. A further 36 checked decisions cover the other 505 outside
+placements, and 29 decisions cover the original 348. A 191-edge
+archive path with longer return 569 attains the bound.
+
+The same sharp maximum of 191 holds when the marked arms need only
+be contained and the shorter arm includes 42. This allows 968
+candidate native occupations, including extensions through 193
+and additional native sites. Beyond the possible arm extensions,
+each extra site is isolated in the native facet and must be a
+global endpoint. Removing one or two of these sites leaves a path
+with their opposite mirrors as endpoints. Fifteen checked decisions
+exclude all 86 cases with such extra sites at 192 edges and above.
+
+A shorter native return can give a longer snake. At longer-return
+placements 378 and 408, replacing the 13-edge short return by a
+12-edge path with tips 178 and 180 permits 188 edges, one above
+the earlier exact maximum. Restoring the 13-edge return in the
+four examples at 378 moves one crossing from 180 to 161. Opposite
+site 417 must then meet native site 161, so its two old opposite
+neighbours 385 and 481 cannot both remain.
+
+Keeping the 13-edge return and shortening its companion from 35 to
+34 gives eight placed 189-edge examples. Two are obtained from
+opposite support 507 by removing three of its sites and adding two.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained

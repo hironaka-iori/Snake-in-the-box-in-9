@@ -4,6 +4,7 @@ Each numbered folder holds the mathematical argument and evidence for one round.
 
 | Question | Where to read |
 |---|---|
+| Can any of the 858 longer returns or an extra native site reach 192 with the marked arm through 42? | [334. Exact maximum 191 across 968 contained native occupations](334-rebuilding-all-long-returns/README.md) |
 | Which second connector must change to surpass 185? | [333. Exact 187-edge maxima and two distinct connector bounds](333-releasing-a-second-connector/README.md) |
 | Can the marked 35-edge arm grow through site 193 in a 192-edge snake? | [332. All 48 exact native occupations excluded; a 187-edge maximum in a different placement](332-escaping-the-native-exchange-component/README.md) |
 | How can the two nonterminal returns be rebuilt outside the earlier 348 placements? | [331. Two native compartments and 858 longest placements](331-rebuilding-the-longer-return/README.md) |

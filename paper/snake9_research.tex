@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 333, 12 December 2026}
+\date{Research state after Round 334, 12 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -18010,6 +18010,119 @@ blocks of at most five segments, each of order at most 64. Thus a snake
 of at least 192 edges has at least 15 transitions on every choice of
 four coordinates. This necessary condition holds independently of which
 facet or which native returns are prescribed.
+
+\subsection{The exact maximum with two longest returns}
+\label{sec:all-long-returns334}
+Keep the four native components of Section~\ref{sec:second-connector333},
+with 42 present and 193 absent. The 13-edge short return is unique.
+The 35-edge longer return may be any longest path in its 59-site
+component. Both returns must cross at both tips.
+
+\begin{theorem}\label{thm:outsiders334}
+The maximum over all 858 longest-return placements is exactly 191
+edges. All opposite sites, the four-run order and orientations,
+and both global endpoints are free.
+\end{theorem}
+\begin{proof}
+Sections~\ref{sec:square332} and~\ref{sec:second-connector333} cover
+placements 378, 383, 408, 563 and 565. Partition the other 505
+placements into 36 groups. For each group use the opposite-facet
+decision of Section~\ref{sec:square332} to select a native alternative,
+require its four return crossings, and seek an opposite occupation
+giving at least 193 vertices in total. The alternatives in these
+groups are disjoint and their union contains all 505 placements.
+A further 29 groups partition the 348 placements in the original
+exchange component. Checked LRAT refutations exclude every group.
+The initial clauses suffice in all 65 decisions, without further
+clauses from disconnected solutions. The 191-edge path with opposite
+support 507 and longer return 569 in Proposition~\ref{prop:archive332}
+attains the bound. Opposite support 593 and longer return 392 give
+another attainment.
+\end{proof}
+
+One can also require the two marked native arms only as subpaths,
+keeping both maximal returns nonterminal with their four crossing
+tips prescribed. Enumerating native additions gives 968 candidate
+occupations containing 42 and 968 omitting it. For either choice of
+42, there are 902 occupations without 193 and 66 with 193. The only
+possible arm extensions are 42 at 34 and 193 at 201. Each other
+additional native site is isolated in the native facet and must be a
+global endpoint. At most two such sites occur. For a prescribed set
+$S$ of these sites, a completion of at least $L$ edges exists exactly
+when the four-component core admits at least $L-|S|$ edges with the
+mirror of every site in $S$ as a global endpoint. Removing or
+appending those sites proves the equivalence. The possible two-site
+sets are $\{1,69\}$ and $\{69,97\}$.
+
+\begin{corollary}\label{cor:contained334}
+Prescribe the marked 35-edge arm and the arm from 42 through 34 to 36
+as native subpaths, and keep the two designated 13-edge and 35-edge
+returns nonterminal in their respective compartments. Allow arbitrary
+additional native sites and any opposite occupation. The maximum
+among all 968 candidate native occupations is exactly 191.
+\end{corollary}
+\begin{proof}
+The 858 four-component cores omitting 193 are covered by
+Theorem~\ref{thm:outsiders334}. The 24 four-component cores
+containing 193 are covered by Theorem~\ref{thm:extension193}.
+There remain 86 occupations with one or two isolated native
+endpoints, 44 without 193 and 42 with it. For one isolated site,
+require its opposite mirror to be a global endpoint of a core with
+at least 191 edges. For two sites, require both mirrors as global
+endpoints at a threshold of 190. Fifteen checked refutations
+exclude these reduced cases. The preceding trimming equivalence
+therefore excludes every original length of at least 192, and the
+191-edge construction attains equality.
+\end{proof}
+
+For the other 968 candidate occupations, which omit 42, the square
+argument of Theorem~\ref{thm:extension193} leaves one case at 192
+edges and above. Opposite site 290 must be present and nonterminal,
+and 298 must be absent. Indeed, 34 is the sole occupied native
+neighbour of 42, and no designated tip or isolated native endpoint is
+a neighbour of 42. The square modifications therefore preserve every
+compulsory crossing and yield an equally long or longer path in the
+excluded family containing 42 in each of the other cases.
+
+The 510 alternatives outside the original exchange component have
+92 distinct longer-return tip pairs. Fix
+one tip pair and let $U_i$ be the permitted opposite sites for
+native alternative $i$ after the compulsory crossings and local
+native degree restrictions are taken into account. An opposite
+occupation $F$ containing the four compulsory crossings is locally
+compatible exactly when $F\subseteq U_i$ for some $i$. The minimal sets contained in no
+$U_i$ describe this test by forbidden subsets. For 72 of the 92
+tip pairs, representing 310 native alternatives, excluding single
+sites and pairs suffices. The other 20 pairs require some forbidden
+set of size three, four or five. The separate degree, path-length,
+endpoint and connectivity requirements still apply.
+
+Shortening the short return by one edge gives a longer snake in two
+placements where Theorem~\ref{thm:second-connector333} gives an
+exact maximum of 187. Choose the 12-edge return with tips 178 and
+180, numbered 10 when the eleven 12-edge returns are oriented from
+their smaller tip and sorted lexicographically. Four placed archive
+paths of length 188 use this return and longer placement 378.
+For two of them, substituting $(0,64,65)$ for $(0,1,65)$ also gives
+188 at placement 408 with the entire opposite occupation unchanged.
+The ordered paths contain 189 distinct vertices and have exactly
+188 consecutive adjacencies among their 17,766 unordered pairs.
+
+In any of the four examples at 378, changing the short return back
+to its unique 13-edge optimum deletes native sites 169 and 180 and
+adds 160, 161 and 189. The old crossing $180$--$436$ is replaced by
+$161$--$417$, while the crossing at 178 remains. With the old
+opposite sites retained, opposite site 417 now has the three neighbours
+161, 385 and 481. Keeping the new nonterminal return therefore
+requires deleting at least one of opposite sites 385 and 481.
+
+Shortening the longer return instead gives eight placed 189-edge
+archive snakes with the 13-edge return intact. They use four
+different 34-edge longer returns. Two examples, with longer-return
+tips 82 and 122, remove 331, 343 and 347 from opposite support 507
+and add 338 and 349. For each of the eight exact native occupations
+and its own opposite starting set, permitting at most one old
+opposite omission and arbitrary insertions has exact maximum 189.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
