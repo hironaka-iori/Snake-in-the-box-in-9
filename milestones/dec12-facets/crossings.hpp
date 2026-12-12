@@ -6,6 +6,7 @@ struct Crossings {
     int e, lo, hi, dir[7];
     long long tried = 0, passed = 0, nodes = 0, leaves = 0;
     int found_t = 0;
+    std::function<bool(M, M, int)> accept;
     // Check the chosen neighbourhood W. Only sites of r may still be erased.
     bool complete(M x, M w, M r, int t, int erase) {
         M b = x | w | r, one = x, two = 0, three = 0;
@@ -31,6 +32,8 @@ struct Crossings {
                     return true;
             return false;
         }
+        if (accept)
+            return accept(x | w, r, erase);
         // Allow excess vertices in this relaxation.
         return true;
     }

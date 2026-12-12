@@ -2,7 +2,9 @@
 
 A snake is a path through a hypercube in which two vertices are neighbours exactly when they are consecutive on the path. Its length counts edges. The question is how long such a path can be in the nine-dimensional cube.
 
-**The exact maximum is open. This branch proves $191 \le a(9) \le 225$.** A least-used coordinate reduces the upper bound to an induced forest of 114 vertices in the eight-cube. The [computer-assisted proof and standalone replay](milestones/dec12-facets/SHARP.md) exclude every such forest with at most 13 components. The [191-edge witness](outputs/snake9_witness.json) has 192 distinct vertices.
+**The exact maximum is open. This branch proves $191 \le a(9) \le 223$.** A least-used coordinate cuts any 224-edge snake into at most 13 paths in each eight-face. The [computer-assisted proof and replay](milestones/dec12-facets/THRESHOLD.md) show that an induced union of at most 13 paths in the eight-cube has at most 112 vertices. Eight paths suffice to attain 112. The [191-edge witness](outputs/snake9_witness.json) has 192 distinct vertices.
+
+The [seven-cube classification](milestones/dec12-global/README.md) gives the exact maximum number of edges for every forest order from 55 through 64. The [overlap census](milestones/dec12-construction/README.md) shows that a longer snake must omit at least five vertices of each colour of every placed record in the archive.
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 

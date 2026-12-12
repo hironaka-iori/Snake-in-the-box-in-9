@@ -1,5 +1,5 @@
 #define Q7_LIBRARY
-#include "crossings.hpp"
+#include "exact.hpp"
 #include "proof.cpp"
 #include "refine.hpp"
 #include <cstdlib>
@@ -17,6 +17,7 @@ int main(int argc, char **argv) {
         Refined test;
         test.N = N;
         Crossings crossing;
+        Exact exact;
         long long masks = 0, open = 0, second = 0;
         int threshold = N == 114 ? (n == 57   ? 45
                                     : n == 58 ? 34
@@ -40,6 +41,8 @@ int main(int argc, char **argv) {
                 if (!test.possible(w, cap))
                     return;
                 ++second;
+                if (N == 113)
+                    exact.bind(crossing, cap);
                 if (!crossing.inspect(w, N, 13, test.lo, test.hi))
                     return;
                 ++open;
@@ -49,7 +52,7 @@ int main(int argc, char **argv) {
         }
         cout << N << " sites, Q7 " << n << " hosts " << from << "-" << to << " masks " << masks
              << " nodes " << test.nodes << " crossing tests " << second << " X sets "
-             << crossing.tried << " survivors " << open << endl;
+             << crossing.tried << " final nodes " << exact.nodes << " survivors " << open << endl;
         if (open)
             return 1;
     }
