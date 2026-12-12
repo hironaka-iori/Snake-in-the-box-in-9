@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 334, 12 December 2026}
+\date{Research state after Round 335, 12 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -18025,8 +18025,8 @@ and both global endpoints are free.
 \end{theorem}
 \begin{proof}
 Sections~\ref{sec:square332} and~\ref{sec:second-connector333} cover
-placements 378, 383, 408, 563 and 565. Partition the other 505
-placements into 36 groups. For each group use the opposite-facet
+placements 378, 383, 408, 563 and 565. Partition the other 505 placements outside the original exchange
+component into 36 groups. For each group use the opposite-facet
 decision of Section~\ref{sec:square332} to select a native alternative,
 require its four return crossings, and seek an opposite occupation
 giving at least 193 vertices in total. The alternatives in these
@@ -18123,6 +18123,108 @@ tips 82 and 122, remove 331, 343 and 347 from opposite support 507
 and add 338 and 349. For each of the eight exact native occupations
 and its own opposite starting set, permitting at most one old
 opposite omission and arbitrary insertions has exact maximum 189.
+
+\subsection{Shortening the nonterminal return by one edge}
+\label{sec:short-twelve335}
+Retain site 42 and omit 193. The native facet consists exactly of
+the two marked arms and two nonterminal returns. Choose any of the
+eleven 12-edge paths in the 18-site compartment and any of the 858
+35-edge paths in the 59-site compartment. These choices give
+$11\cdot858=9{,}438$ native occupations, each of 99 vertices.
+
+\begin{proposition}\label{prop:short-twelve335}
+For each of longer-return placements 378, 408, 563 and 565, the
+maximum over all eleven short returns is exactly 188 edges. The
+opposite facet, order of the four native components and both global
+ends are free throughout.
+\end{proposition}
+\begin{proof}
+For each fixed longer return, two checked refutations at 189 edges
+and above cover disjoint groups of four and seven short returns.
+They enforce all four return crossings. The 188-edge paths with
+short return 10 in Section~\ref{sec:all-long-returns334} attain
+the bound at 378 and 408. At 563, traverse the native runs from 133
+to 201, 180 to 178, 36 to 42 and 122 to 75 in that order. The
+opposite runs go from 457 to 436, 434 to 292, 298 through 362 to
+378, and 331 to 328, with respective lengths 44, 18, 2 and 22.
+Together with seven crossings these give 188 edges. Substituting 97
+for native site 64 gives placement 565 with every opposite site
+unchanged. The same opposite occupation also permits longer returns
+569 and 576. A second opposite occupation, found at 565, permits
+the same four longer returns. All eight ordered paths are induced
+and have different transition words after canonical relabelling and
+reversal. None occurs in the collection of 6,558 archived 188-edge
+shapes. Eight further checked refutations at 188 exclude the other
+ten short returns at each of the four marked longer placements.
+At 563 and 565 two refutations at 187 also cap the seven short
+returns with odd-weight tips (indices 1 through 7) at 186. Thus
+short return 10 is necessary for every 188-edge completion at
+all four marked placements. Every such completion contains opposite
+site 427. If it were
+absent, replacing native interior 185 by 171 would give a
+completion of the same length with short return 8, keeping the
+entire opposite occupation and all crossings.
+\end{proof}
+
+The eleven short returns have six distinct tip pairs, and the 858
+longer returns have 140. Fix one pair of each kind, require their
+opposite mirrors, and prescribe an opposite occupation. A source
+path in either native compartment is compatible precisely when
+its interior has no occupied opposite mirror. The compartments
+are disjoint and nonadjacent, so any compatible short path and
+any compatible longer path can be chosen together. Contracting the
+four native runs tests whether the opposite occupation and these
+crossings form one path, independently of the two interior choices.
+For example, short returns 8 and 10 have the same tips 178 and 180.
+After forbidding the common interior mirrors, at least one of the
+two choices remains precisely when opposite sites 427 and 441 are
+not both occupied.
+
+Each 12-edge short return shares exactly one tip with the unique
+13-edge return. Let $t$ be the other tip of the shorter path and
+$u$ the other tip of the longer one. Write $f_v=256+v$. Suppose
+the opposite segment from $f_t$ reaches $f_u$ after $d$ steps and
+before its next native crossing. Replace the short return by the
+13-edge path, deleting the first $d$ vertices of that opposite
+segment and retaining $f_u$. If no new native interior has a
+surviving occupied mirror, the result is induced and its length
+is $L+1-d$ for an original length $L$. In particular, if short
+return 0 occurs at length at least 192, site 417 must be absent.
+For short return 2 the corresponding forbidden site is 434.
+In either case the missing native tip is adjacent to the old tip,
+so its occupied mirror would give $d=1$ and preserve the length,
+contradicting Corollary~\ref{cor:contained334}.
+
+\begin{theorem}\label{thm:tip75335}
+If the 35-edge longer return has tip 75, the exact maximum over all
+eleven 12-edge short returns and all compatible longer returns is
+191 edges.
+\end{theorem}
+\begin{proof}
+There are 38 longer returns having tip 75. Their other tips take
+ten possible values, so this condition selects 418 native occupations.
+The eight checked decisions of Proposition~\ref{prop:short-twelve335}
+cover 44 occupations already at the threshold of 189. Group the other
+374 by the two long tips and the bipartition colours of the short tips.
+Twenty checked refutations at the threshold of 192 cover these groups.
+Eight placed 191-edge archive paths attain the bound, all with short
+return 10. Their longer-return indices are 339, 392, 568 and 569.
+For instance, archive record 3 uses longer return 392 with tips
+26 and 75. These are attainments of the maximum over the family.
+\end{proof}
+
+In dimension seven, deleting site 25 from the nonterminal return
+$(25,29,21,53,49)$ moves its crossing from $25$--$24$ to $29$--$28$
+and leaves the crossing $49$--$48$ unchanged. Keep the other four
+native runs exact and a second specified run nonterminal. The maximum
+rises from 49 to 50, attained in row 8 of Palani's
+catalogue~\cite{palani}. Checking all placements of the optimum
+shapes excludes length 50 for the longer return. In the six-cube,
+replacing $(43,41,57,25,27)$ by $(63,59,43,41)$ increases the
+exact maximum from 24 to 26 with the other two native components
+fixed. In each six-cube case 21 opposite sites remain optional
+after imposing the required crossings and degree restrictions.
+Enumerating their subsets verifies both maxima.
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

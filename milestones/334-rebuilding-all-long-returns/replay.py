@@ -2,7 +2,13 @@
 from argparse import ArgumentParser
 from tempfile import TemporaryDirectory
 from pathlib import Path
-from compact import HERE,read,verify,digest
+from importlib.util import module_from_spec, spec_from_file_location
+from search import HERE,read
+
+spec=spec_from_file_location('proof334',HERE/'compact.py')
+compact=module_from_spec(spec)
+spec.loader.exec_module(compact)
+verify,digest=compact.verify,compact.digest
 
 parser=ArgumentParser()
 parser.add_argument('--offset',type=int,default=0)
