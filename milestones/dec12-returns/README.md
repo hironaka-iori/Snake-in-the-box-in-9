@@ -2,6 +2,8 @@
 
 **Placement 212 reaches 185 edges with 42 and 193 present.** The [order from 133 to 365](record-185.json) uses the two marked arms, the 13-edge short return and the 34-edge longer return. Both returns cross at both tips. The 100 native and 86 opposite vertices form one induced path.
 
+The [four-path census](chambers.md) gives the sharp occupancy of this type of eight-face when the two long paths are free. With both short paths fixed it is 101 vertices. Allowing all optimal short paths raises it to 102.
+
 ## Releasing the connectors
 
 The 185-edge snake starts at 133 and crosses from 193 to 449. It next visits the short return from 178 to 161, the other marked arm from 36 to 42, and the longer return from 97 to 1. Its final opposite run goes from 257 to 365. In particular the earlier connector through 389, 261 and 257 has been released.
