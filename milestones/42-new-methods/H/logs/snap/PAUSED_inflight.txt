@@ -1,0 +1,8 @@
+Paused 2026-12-12 11:44 UTC on coordinator request (user pause). In flight when killed (no partial results kept):
+- one-segment run (run_oneseg.sh, V=193, NSH=100, LF=0): word 0102101 S=1 shards 0, 6, 10, 21.
+  Queue after those: 0102101 S=1 remaining shards, then 0102101 S=0 (all 100). Done units are in logs/oneseg_V193.txt.
+- W=7 TIMEOUT rerun (rerun_w7.sh -> lns.py ... 7 193 logs/lns_W7_rerun7200_V193.txt 1 7200): in flight other0:0:7 (word 012212012221).
+  Done: bank127..130:3:7 (UNSAT). Remaining 24 keys: other0:0:7 other44:6:7 other54:0:7 other185:2:7 other9:7:7 other26:5:7
+  other41:1:7 other41:2:7 other68:0:7 other68:1:7 other68:2:7 other69:1:7 other69:2:7 other181:0:7 other181:1:7 other181:2:7
+  other181:3:7 other184:0:7 other184:2:7 other187:0:7 other187:1:7 other187:2:7 other186:1:7 other189:0:7 (TL 7200 s each).
+Resume: ./run_oneseg.sh 193 100 4 and ./rerun_w7.sh (both skip logged units).
