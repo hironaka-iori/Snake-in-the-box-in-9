@@ -21,7 +21,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../20-lower-bound
 from sym3 import SymModel, make_g, is_snake  # noqa: E402
 
 
+NOCANON = False
+
+
 def canon_ok(ts, n, k, w):
+    if NOCANON:
+        # only the symmetry SymModel itself imposes (w = 0: path leaves 0 along coordinate 0 or 1)
+        return not (w == 0 and ts[0] not in (0, 1)) if ts else True
     seen = set()
     fixed = [d for d in range(2 * k, n) if not (w and d == 2 * k)]
     for d in ts:
@@ -45,7 +51,7 @@ def full_seq(half, g, w):
     return [g(v) for v in reversed(half)] + half
 
 
-def prefixes(n, k, w, depth):
+def prefixes(n, k, w, depth, start=()):
     g, pi, c = make_g(n, k, w)
     out = []
 
@@ -63,7 +69,10 @@ def prefixes(n, k, w, depth):
             if not canon_ok(ts2, n, k, w):
                 continue
             rec(ts2, half + [half[-1] ^ (1 << d)])
-    rec([], [0])
+    half = [0]
+    for d in start:
+        half.append(half[-1] ^ (1 << d))
+    rec(list(start), half)
     return out
 
 
@@ -90,12 +99,12 @@ def cube_assumptions(M, ts, n, w):
     return sorted(pos) + [-x for x in sorted(neg)]
 
 
-def worker(args, q, lock):
+def worker(args, q, lock, stop):
     n, k, w = args.n, args.k, 0 if (args.edges + 1) % 2 else 1
     M = SymModel(n, k, w, args.edges + 1, q4=True)
     while True:
         item = q.get()
-        if item is None:
+        if item is None or stop.is_set():
             break
         idx, ts = item
         t0 = time.time()
@@ -111,6 +120,8 @@ def worker(args, q, lock):
             outd = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results')
             with open(os.path.join(outd, f'candidate{args.edges}.txt'), 'a') as f:
                 f.write(' '.join(map(str, path)) + '\n')
+            if args.stop_on_sat:
+                stop.set()
 
 
 def main():
@@ -124,10 +135,24 @@ def main():
     ap.add_argument('--log', required=True)
     ap.add_argument('--count', action='store_true')
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--nocanon', action='store_true')
+    ap.add_argument('--split-from', default=None, help='re-cube the UNKNOWN prefixes of this log')
+    ap.add_argument('--extra', type=int, default=3)
+    ap.add_argument('--shuffle', type=int, default=None, help='random cube order with this seed')
+    ap.add_argument('--stop-on-sat', action='store_true')
     ap.add_argument('--stride', type=int, default=1)
     args = ap.parse_args()
+    global NOCANON
+    NOCANON = args.nocanon
     w = 0 if (args.edges + 1) % 2 else 1
-    cubes = prefixes(args.n, args.k, w, args.depth)
+    if args.split_from:
+        cubes = []
+        for line in open(args.split_from):
+            r = json.loads(line)
+            if r['status'] == 'UNKNOWN':
+                cubes += prefixes(args.n, args.k, w, len(r['prefix']) + args.extra, start=r['prefix'])
+    else:
+        cubes = prefixes(args.n, args.k, w, args.depth)
     if args.count:
         print(len(cubes))
         return
@@ -137,6 +162,9 @@ def main():
             r = json.loads(line)
             done.add(tuple(r['prefix']))
     todo = [(i, ts) for i, ts in enumerate(cubes) if tuple(ts) not in done and i % args.stride == 0]
+    if args.shuffle is not None:
+        import random
+        random.Random(args.shuffle).shuffle(todo)
     if args.limit:
         todo = todo[:args.limit]
     print(f'class ({args.k},{w}) N={args.edges} depth={args.depth}: {len(cubes)} cubes, {len(todo)} to do',
@@ -147,7 +175,9 @@ def main():
     for _ in range(args.workers):
         q.put(None)
     lock = mp.Lock()
-    ps = [mp.Process(target=worker, args=(args, q, lock)) for _ in range(args.workers)]
+    global STOP
+    STOP = mp.Event()
+    ps = [mp.Process(target=worker, args=(args, q, lock, STOP)) for _ in range(args.workers)]
     for p in ps:
         p.start()
     for p in ps:
