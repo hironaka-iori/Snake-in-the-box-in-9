@@ -160,7 +160,7 @@ struct Test {
                     return true;
         return false;
     }
-    bool test(M fixed, int partner_cap = 100) {
+    bool admissible(M fixed, int partner_cap) {
         a = fixed;
         n = pop(a);
         std::array<int, 7> order{0, 1, 2, 3, 4, 5, 6};
@@ -191,6 +191,9 @@ struct Test {
             if (hi < lo)
                 return false;
         }
-        return representative(U(a >> 64)) && search(d);
+        return representative(U(a >> 64));
+    }
+    bool test(M fixed, int partner_cap = 100) {
+        return admissible(fixed, partner_cap) && search(~a);
     }
 };

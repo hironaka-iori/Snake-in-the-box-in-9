@@ -269,57 +269,64 @@ bool representative(U x) {
     return true;
 }
 
+// Emit every qualifying seven-face with a as its marked largest section.
+template <class Visitor> void enumerate(Face a, int n, int threshold, Visitor visit) {
+    int p = popcount(a.mask), r = n - p;
+    if (r > p)
+        return;
+    // a is a largest Q6 section. The two new rows fill the opposite
+    // section. Neither row can make its parallel section larger than p.
+
+    unsigned low = unsigned(a.mask), high = unsigned(a.mask >> 32);
+    for (int k = r - popcount(low); k <= popcount(high); ++k) {
+        auto L = layer(low, unsigned(a.full), k);
+        if (L.empty())
+            continue;
+        auto R = layer(high, unsigned(a.full >> 32), r - k);
+        if (R.empty())
+            continue;
+
+        auto join = [&](Row x, Row y) {
+            if ((x.blocked & y.mask) || (x.mask & y.blocked))
+                return;
+            int e = a.edges + x.score + y.score + popcount(x.mask & y.mask);
+            if (e < threshold)
+                return;
+            M w = a.mask | (M(x.mask) << 64) | (M(y.mask) << 96);
+            bool keep = true;
+            for (int j = 0; j < 5; ++j) {
+                int h = pop(w & q.low[j]);
+                if (h > p || n - h > p) {
+                    keep = false;
+                    break;
+                }
+            }
+            if (!keep || components(w, 7) != n - e)
+                return;
+
+            visit(w, e);
+        };
+        product(L, R, threshold - a.edges, join);
+    }
+}
 struct Check {
     Test test;
     long long seen[65]{}, open[65]{};
     int minimum[65]{};
     void check(Face a, int n) {
-        int p = popcount(a.mask), r = n - p;
-        if (r > p)
-            return;
-        // a is a largest Q6 section. The two new rows fill the opposite
-        // section. Neither row can make its parallel section larger than p.
         if (n != 57)
             stabilize(a.mask);
-        unsigned low = unsigned(a.mask), high = unsigned(a.mask >> 32);
-        for (int k = r - popcount(low); k <= popcount(high); ++k) {
-            auto L = layer(low, unsigned(a.full), k);
-            if (L.empty())
-                continue;
-            auto R = layer(high, unsigned(a.full >> 32), r - k);
-            if (R.empty())
-                continue;
-
-            auto join = [&](Row x, Row y) {
-                if ((x.blocked & y.mask) || (x.mask & y.blocked))
-                    return;
-                int e = a.edges + x.score + y.score + popcount(x.mask & y.mask);
-                if (e < minimum[n])
-                    return;
-                M w = a.mask | (M(x.mask) << 64) | (M(y.mask) << 96);
-                bool keep = true;
-                for (int j = 0; j < 5; ++j) {
-                    int h = pop(w & q.low[j]);
-                    if (h > p || n - h > p) {
-                        keep = false;
-                        break;
-                    }
-                }
-                if (!keep || components(w, 7) != n - e)
-                    return;
-                ++seen[n];
-                if (n == 57 ? e > 48 : test.test(w, n == 58 ? 48 : 100)) {
-                    ++open[n];
-                    if (open[n] < 30)
-                        cout << "open " << n << " " << U(w) << " " << U(w >> 64) << " " << e
-                             << endl;
-                }
-            };
-            product(L, R, minimum[n] - a.edges, join);
-        }
+        enumerate(a, n, minimum[n], [&](M w, int e) {
+            ++seen[n];
+            if (n == 57 ? e > 48 : test.test(w, n == 58 ? 48 : 100)) {
+                ++open[n];
+                if (open[n] < 30)
+                    cout << "open " << n << " " << U(w) << " " << U(w >> 64) << " " << e << endl;
+            }
+        });
     }
 };
-
+#ifndef Q7_LIBRARY
 int main() {
     make_four();
     auto six = make_six(29);
@@ -338,3 +345,4 @@ int main() {
     }
     cout << "No induced linear forest of order 115 with at most 13 components in Q8.\n";
 }
+#endif

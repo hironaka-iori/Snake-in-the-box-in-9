@@ -2,7 +2,7 @@
 
 **Theorem.** If an induced subgraph of $Q_8$ is a disjoint union of at most 13 paths, including isolated vertices, it has at most 114 vertices. Consequently **every snake in $Q_9$ has at most 227 edges**.
 
-The proof is computer-assisted. The [enumerator](proof.cpp) and [cover test](forest.hpp) start from the four-cube and need no data files.
+The [stronger 225-edge bound](SHARP.md) uses the same seven-face generator. The proof here is computer-assisted. The [enumerator](proof.cpp) and [cover test](forest.hpp) start from the four-cube and need no data files.
 
 ## From nine dimensions to eight
 
@@ -55,11 +55,11 @@ If $x$ has degree at least three in $S$, branch on deleting $x$ or retaining jus
 
 The set $X$ is independent, since two adjacent shared addresses would give a square. Each horizontal edge of $B$ touching $X$ thus joins a crossing to $D$. For every candidate value of $t$ put
 
-$
+$$
 b_j=e_j(A)+e_j(S),\quad
 m_j=\max(0,t-b_j),\quad m=\sum_j m_j,\qquad
 L=\sum_j b_j+2t-\max(102,8t).
-$
+$$
 
 Exactly $h=|S|+t+n-115$ sites must disappear from $S$. The number of lost edges of $S$, plus the number of crossings with no horizontal edge in $B$, is at most $L$. Reject $h<0$, $L<0$ or $m>t$. At least $m_j$ crossings must have a horizontal edge in direction $j$ and at least $\max(m,t-L)$ must have one overall.
 
