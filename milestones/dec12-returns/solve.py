@@ -155,7 +155,6 @@ def encode(ids, target, limit=6, added=None, paths=LONG, free=False, base=MARKED
     """Contract every native interior to a virtual edge between its tips."""
     native = runs(ids[0], paths, base)
     first = [(p[0], p[-1]) for p in native]
-    tips = set().union(*first)
     fixed = set().union(*native)
     counts = Counter(map(parity, fixed))
     domains = []
@@ -167,13 +166,23 @@ def encode(ids, target, limit=6, added=None, paths=LONG, free=False, base=MARKED
             assert added <= extras
             extras = added
         domains.append(extras | opposite)
+    required = sorted(added) if added is not None else []
+    if not free:
+        required.extend(v + 256 for pair in first[2:] for v in pair)
+    return matrix(ids, domains, first, counts, target, limit, required)
+
+
+def matrix(ids, domains, first, counts, target, limit=6, required=()):
+    """Encode a union of domains with the same contracted path components."""
+    tips = set().union(*first)
     possible = set.union(*domains)
     assert not (possible & tips)
     nodes = possible | tips
     adj = {v: N[v] & nodes for v in nodes}
     for u, v in first:
-        adj[u].add(v)
-        adj[v].add(u)
+        if u != v:
+            adj[u].add(v)
+            adj[v].add(u)
     f = CNF()
     x = {v: f.var() for v in sorted(nodes)}
     end = {v: f.var() for v in sorted(nodes)}
@@ -184,13 +193,8 @@ def encode(ids, target, limit=6, added=None, paths=LONG, free=False, base=MARKED
             f.add(-sel[i], -x[v])
     for v in sorted(tips):
         f.add(x[v])
-    if added is not None:
-        for v in sorted(added):
-            f.add(x[v])
-    if not free:
-        for u, v in first[2:]:
-            f.add(x[u+256])
-            f.add(x[v+256])
+    for v in required:
+        f.add(x[v])
     for v in sorted(nodes):
         ns = [x[u] for u in sorted(adj[v])]
         f.add(-end[v], x[v])

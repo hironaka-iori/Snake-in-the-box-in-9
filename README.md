@@ -8,7 +8,7 @@ The [seven-cube classification](milestones/dec12-global/README.md) gives the exa
 
 The short explanation compares 96- and 98-edge parents. The full paper gives the construction and the proofs. [Short explanation (PDF)](paper/pdf/snake9_frontier_explanation.pdf) · [Full paper (PDF)](paper/pdf/snake9_research.pdf) · [Manuscript sources and verification](paper/README.md)
 
-**The 34-edge longer returns with tips 1 and 122 or 26 and 97 each give a group maximum between 184 and 191.** This keeps the two marked arms and 13-edge short return fixed, with both returns crossing at both tips. Placement 1687 has exact maximum 183. [Reconstruction and proof scope](milestones/339-rebuilding-at-1-and-97/README.md) · [Using both new crossings](milestones/339-rebuilding-at-1-and-97/crossings.md)
+**The [sharp maximum is 189 edges across all 3,580 placements of a 34-edge longer return](milestones/dec12-returns/completion.md)** with the two marked arms and 13-edge short return fixed and both returns crossing at both tips. Placement 1687 has exact maximum 183. [Reconstruction and proof scope](milestones/339-rebuilding-at-1-and-97/README.md) · [Using both new crossings](milestones/339-rebuilding-at-1-and-97/crossings.md)
 
 **The 168 placements with tip 69 of the 34-edge longer return give at most 191 edges with the marked arms and 13-edge short return fixed.** Both designated returns cross at both tips. Rebuilding the opposite facet gives exact maximum 184 at 1695 and 2159. [Constructions and proof scope](milestones/338-moving-the-crossing-to-69/README.md) · [New starting paths](milestones/338-moving-the-crossing-to-69/geometry/README.md)
 

@@ -1,8 +1,10 @@
 # Rebuilding the returns through 1 and 97
 
+**The [sharp maximum is 189 edges](completion.md) across all 3,580 placements of the 34-edge return.** Keep the two marked arms and the 13-edge short return. Both returns cross at both tips. Additional native vertices and both ends are free. The twenty placements with tips 1 and 97 are included.
+
 **Placement 212 reaches 185 edges with 42 and 193 present.** The [order from 133 to 365](record-185.json) uses the two marked arms, the 13-edge short return and the 34-edge longer return. Both returns cross at both tips. The 100 native and 86 opposite vertices form one induced path.
 
-The [four-path census](chambers.md) gives the sharp occupancy of this type of eight-face when the two long paths are free. With both short paths fixed it is 101 vertices. Allowing all optimal short paths raises it to 102.
+The [four-path census](chambers.md) gives the sharp occupancy of this type of eight-face when the two long paths are free. With both short paths fixed it is 101 vertices. Allowing all optimal short paths raises it to 102. The [102-site arrangements](completion.md#the-four-classes-attaining-102-native-sites) have sharp nine-dimensional completion maximum 179 edges.
 
 ## Releasing the connectors
 
