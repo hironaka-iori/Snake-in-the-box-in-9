@@ -76,6 +76,53 @@ s in {0,1}.
 * `logs/sat/s{sid}.txt`: `e s kind ks RESULT secs` (SAT)
 * any >= 192 snake goes to `results/candidate192.txt` (verified by `is_snake`, re-check with check.py).
 
-## Results
+## Results (target 192 edges; bank = work/bank9.json, 131 snakes of 191 edges)
 
-(in progress — see below once phases complete)
+No snake with >= 192 edges has been found (`results/candidate192.txt` does not exist).
+
+### Phase 1 — kcat catalogue + assembly (complete, all 131 snakes)
+Releases: every single O-run of every (e, s), and every interacting pair of O-runs on (e, s) with
+>= 10 O-runs ("heavy"); time limit 20 s per instance.
+
+| size | PRUNED (ceiling < T) | UNSAT (exact assembly) | TIMEOUT |
+|---|---|---|---|
+| 1 | 26022 | 0 | 178 |
+| 2 | 25343 | 2265 | 0 |
+
+All 178 timeouts are single releases on the light axes (axis 5: 162 = the whole half-snake is one
+end piece; axes 6/7/8: 6/4/6). Interpretation: for every single return (and every interacting pair
+of returns on heavy axes) of every bank snake, the exact region ceiling or the exact assembly shows
+that no re-routing of those returns alone (fixed part unchanged) gives >= 192.
+
+### Phase 2 — SAT, all O-runs of (e, s) released at once (complete, 131 x 18 = 2358 instances)
+Time limit 120 s (200 s for snake 0). UNSAT = no snake of >= 192 edges contains the fixed part
+(all native runs of (e, s) in their order), even with re-pairing.
+
+| axis e | UNSAT | TIMEOUT |
+|---|---|---|
+| 0 | 260 | 2 |
+| 1 | 262 | 0 |
+| 2 | 262 | 0 |
+| 3 | 262 | 0 |
+| 4 | 262 | 0 |
+| 5 | 165 | 97 |
+| 6 | 207 | 55 |
+| 7 | 261 | 1 |
+| 8 | 203 | 59 |
+
+Total 2144 UNSAT, 214 TIMEOUT, 0 SAT. Per snake, number of the 18 (e, s) left open (timeouts):
+0 for 11 snakes, 1 for 50, 2 for 51, 3 for 16, 4 for 1, 5 for 2.
+By monotonicity every phase-1 instance of an UNSAT (e, s) is implied, and so is every release of
+any subset of the returns of that (e, s) (in particular the log-style "release one or two returns"
+instances). The axis-5 UNSAT instances say: keeping one half of the snake (one Q8 facet, ~96
+vertices, a single native run) fixed, no completion in the rest of Q9 reaches 192.
+
+### Phase 3 — all O-runs + one native connector (running)
+### Phase 4 — union of all O-runs of two (axis, side) (queued)
+### Phase 5 — all O-runs + two native connectors (queued)
+
+### Caveats
+* "UNSAT" relies on the correctness of the encoding (J's repair.py, calibrated by J and here on
+  Q7/Q8 damage recovery and Q9 identity) and of the solver; no independent proof certificate (DRAT)
+  was produced.
+* TIMEOUT instances are open; they are not evidence either way.
