@@ -63,6 +63,7 @@ def repair(n, seq, windows, target_edges, solver_name='glucose4',
     top = len(cand)
     cl = []
     evar = {}
+    if free_ends > len(cand): return ('UNSAT', None)
     if free_ends:
         for v in cand:
             top += 1; evar[v] = top

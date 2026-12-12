@@ -26,7 +26,7 @@ note - 80:8,89:7,98:6 are in both set6 (S2, late) and set12 (D)
 set15 S0 - 112:5,112:6 (log _retag_s0.txt)
 set16 M9 - 120:5 (log _retag_m9d.txt)
 set17 B - 90:7
-set18 M5 - 94:5 (log _retag_m5.txt)
+set18 M8 - 94:5 (moved from M5 11:11Z; log _retag_m8c.txt)
 set19 S0 - 112:8,106:5 (log _retag_s0b.txt) | 105:5,105:6 (log _retag_s0c.txt) | 109:8 (log _retag_s0d.txt)
 set20 C - 116:8,40:6 (log _retag_c.txt)
 set21 M1 - 117:6 (log _retag_m1.txt) | 117:8 (log _retag_m1b.txt)
@@ -52,4 +52,6 @@ set40 fold30 - 105:5 at TL 43200 (_retag_f30_long.txt); 46:8 TL 14400 (_retag_f3
 set41 R3w16 - 22:6 + any new w4/w5 TIMEOUTs (chain; log _retag_r3w16.txt)
 set42 M1 - 128:6 TL 14400 (_retag_m1c.txt); 117:6 TL 43200 (_retag_m1_long2.txt)
 unassigned -
-hard43200 - 112:8 (M1),105:5 (fold30),72:5 (B),41:5 (M8),39:5 (fold30),117:6 (M1),117:5 (C) (TIMEOUT at TL 14400; need TL 43200 on a free core)
+hard43200 - 112:8 (M1),105:5 (fold30),72:5 (B),41:5 (M8),39:5 (fold30),117:6 (M1),117:5 (C),110:8 (M1) (TIMEOUT at TL 14400; need TL 43200 on a free core)
+move-next - H oneseg 0102010 S=0 shards 78-99 likewise
+# PAUSED 2026-12-12 ~11:45Z at the user's request: all local jobs killed, coordinator check deleted, all workers told to stop and report in-flight work. Nothing relaunches until the user resumes.
