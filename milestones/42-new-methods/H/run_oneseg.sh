@@ -1,6 +1,6 @@
 #!/bin/bash
 # Word 0121012 is run by the coordinator (results in logs/snap/oneseg_V193_coord.txt).
-# Units in assigned_elsewhere.txt run on other machines (word 0102010 S=0 shards 70-99: worker M5).
+# Units in assigned_elsewhere.txt run on other machines (word 0102010 S=0 shards 70-99: worker M5; 60-69: worker M4).
 # Exhaustive one-segment-per-fibre (Hamiltonian light word) decision in Q6 x Q3 at V vertices.
 # Units: word x S (position of the first maximal segment) x shard (of NSH). Resumable.
 # usage: setsid nohup ./run_oneseg.sh V NSH P > /dev/null 2>&1 &
