@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 336, 12 December 2026}
+\date{Research state after Round 337, 12 December 2026}
 \begin{document}
 \maketitle
 
@@ -3770,6 +3770,32 @@ distinct opposite occupations. Starting from any one of the four,
 a snake of 192 edges or more must omit at least three opposite
 vertices and add at least six, even when the longer return can use
 any of the 3,580 placements. Both returns still cross at both tips.
+
+\paragraph{Changing the crossings of the longer return.}
+Keep exactly the marked arms, with 42 present and 193 absent, the
+13-edge short return and a 34-edge longer return. Both returns cross
+at both ends. The four longer-return placements 1645, 1652, 2641
+and 2643 each permit exactly 189 edges with a freely chosen opposite
+facet and global ends. All four have a crossing at 82.
+
+Moving that crossing to 88 gives 187 edges at placements 1673 and
+2858. For the two corresponding 189-edge parents, replace the native
+longer return, remove opposite sites 338, 345 and 349 and add 343.
+The maximum stays at 187 if at most three old opposite sites may be
+removed, even with arbitrary additions. This holds at 1673 for three
+distinct opposite parents and at 2858 for a fourth.
+
+There are 128 longer returns with tip 82 and seven each with tips
+26 and 88, or 88 and 122. Checked refutations exclude 192 edges and
+above across all 142 placements with the opposite sites free.
+
+Sixteen checked refutations at 190 show that the exact maximum across
+all 128 choices with tip 82 is 189. Each of the two 39-placement
+groups, with other tip 26 or 122, also attains 189. The two
+seven-placement groups with tip 88 each have bounds of 187 and 191.
+
+Moving the crossing to 69 gives verified 179-edge starts at 1695
+and 2159, outside these 142 placements.
 
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained

@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 336, 12 December 2026}
+\date{Research state after Round 337, 12 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -18322,6 +18322,104 @@ excludes 192 edges and above. Finally each parent has 99 native and
 vertices, gaining three edges with at least three omissions requires
 at least six opposite additions.
 \end{proof}
+
+\subsection{Changing the crossings of the 34-edge return}
+\label{sec:long-thirty-four337}
+
+Keep the native arms from 42 to 36 and from 201 to 133, the unique
+13-edge short return from 161 to 178, and one 34-edge longer return.
+These four paths are the entire native occupation, 193 is absent and
+both returns cross to the opposite facet at both tips. Their traversal
+order, the opposite occupation and the two global endpoints are free.
+Among the paths of Proposition~\ref{prop:three-omissions336} the four
+archived longer-return placements give the following sharp result.
+
+\begin{proposition}\label{prop:four189337}
+At each of placements 1645 and 1652 with tips 26 and 82, and 2641
+and 2643 with tips 82 and 122, the maximum is exactly 189 edges.
+\end{proposition}
+\begin{proof}
+Eight ordered archive snakes reach 189, with at least one at each
+placement. Two grouped refutations at threshold 190 cover the two
+placements in each tip pair. They allow all opposite occupations
+and require the return-tip mirrors. No extension-mirror exclusions
+derived at threshold 192 enter these decisions.
+\end{proof}
+
+Rooting the compartment recurrence at 82 gives maximum 34 and
+exactly 128 maximisers. Each of the 128 different catalogue paths
+with tip 82 has a unique orientation from 82. Of these, 39 end at 26
+and 39 at 122. Moving the crossing at 82 while retaining 26 gives
+279 other 34-edge returns, all containing 82 in their interior.
+The same count and interior condition hold when 122 is retained.
+Consequently the old opposite mirror 338 must disappear on either
+move. Of each set of 279, precisely 194 admit no single-vertex
+native extension.
+
+Keeping tip 26, placement 1673 moves the other crossing to 88.
+Keeping tip 122 gives placement 2858 with the same new crossing.
+For the respective parents 245 and 1227, replace the old longer
+return, remove opposite vertices 338, 345 and 349, and add 343.
+Both resulting paths have 187 edges. Their endpoints are 310 and 384,
+and 133 and 480, respectively. Each passes all 17,578 pairwise
+adjacency checks.
+
+At 1673 the maximum is exactly 187 when at most three opposite sites
+can be omitted from any one of parents 245, 1225 and 1936. At 2858
+the same statement holds for parent 1227. In all four comparisons
+opposite additions are unrestricted. The new crossing at 88 requires
+344, which touches old opposite sites 328 and 345. At least one of
+those two sites must be omitted in addition to 338. For each parent
+this leaves 171 candidate sets with two or three omissions. Enumerating
+every compatible opposite addition that could reach 187 gives,
+respectively, 231, 210, 204 and 201 subsets to check. Their maximum is
+the attained 187. Reaching 192 with these new native placements would
+require at least four old opposite omissions and seven additions in
+the corresponding comparisons.
+
+\begin{proposition}\label{prop:tip82337}
+Among the 128 longer returns with tip 82 and the fourteen with tips
+$\{26,88\}$ or $\{88,122\}$, every completion has at most 191 edges.
+\end{proposition}
+\begin{proof}
+Excluding the four placements of Proposition~\ref{prop:four189337}
+leaves 124 with tip 82. Sixteen grouped refutations at threshold 192
+cover them, with the opposite facet free. For each of the other two
+tip pairs the catalogue gives seven placements. A further refutation
+at 192 covers each seven-placement group. Independently rebuilding
+the native occupations, opposite domains, crossings and formula
+dimensions identifies the same 142 placements. Each refutation was
+checked against its decision formula.
+\end{proof}
+
+\begin{theorem}\label{thm:tip82189337}
+With tip 82 the exact maximum across all 128 placements is 189.
+The same exact maximum holds for the 39 placements with tips 26 and
+82 and for the 39 with tips 82 and 122.
+\end{theorem}
+\begin{proof}
+Fourteen further checked refutations at threshold 190, together with
+the two in Proposition~\ref{prop:four189337}, exclude every length
+from 190 upwards at all 128 placements. The archived 189-edge paths
+attain equality for both specified tip pairs. For each seven-placement
+group with crossing 88, the attained 187 and the upper bound of 191
+from Proposition~\ref{prop:tip82337} remain the available bounds.
+\end{proof}
+
+Moving the longer crossing to 69 yields ordered 179-edge paths at
+placements 1695 and 2159, outside the preceding 142. Replace the
+longer return of parent 245 or 1227, respectively, and remove opposite
+sites 328, 338 and 341. The component containing all 99 native sites
+and the four crossing mirrors is the required 180-vertex path.
+
+A contributor's eight-dimensional facet-release calculation illustrates
+how several returns can be rebuilt together. Starting from the
+98-edge parent, damage to four runs produced 19 shorter paths, of lengths
+68--96, among 150 attempted trials. Releasing all opposite runs for
+the chosen coordinate and side recovered 98 in all 19 cases according
+to the solver log. The log does not include the ordered recovered
+paths.\footnote{Contributor's Track K,
+\href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/63d7c95c8721ec7408d7a555628c2b3c013ff70b/milestones/42-new-methods/K/logs/calib_damage_q8_k4.txt}{eight-dimensional damage and recovery log}.}
 
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}

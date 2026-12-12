@@ -373,3 +373,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 334 | [The 968 native occupations with site 42 and the two maximum returns](334-rebuilding-all-long-returns/README.md) |
 | 335 | [Changing the shorter nonterminal return and its crossing](335-changing-the-short-return/README.md) |
 | 336 | [Removing site 42 from the marked native arm](336-removing-the-native-extension/README.md) |
+| 337 | [Changing the crossings of the 34-edge longer return](337-shortening-the-longer-return/README.md) |
