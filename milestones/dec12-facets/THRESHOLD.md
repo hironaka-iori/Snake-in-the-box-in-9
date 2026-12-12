@@ -17,7 +17,7 @@ Use the [product construction in Section 7 of *New Snake-in-the-Box Records via 
 31 30 28 24  8  9 13  5  4  6  2 18 19 17
 ~~~
 
-Identify $Q_8=Q_5\times Q_3$. At each even-parity address of $Q_3$ place the first path, and at each odd address place the second. Within a five-face, two entries differ by one bit exactly when consecutive. Adjacent five-faces use disjoint five-bit labels. Thus there are eight components on 14 vertices each, for 112 vertices and 104 edges. This gives the same maximum order of 112 for every component limit from 8 to 13.
+Identify $Q_8=Q_5\times Q_3$. At each even-parity address of $Q_3$ place the first path, and at each odd address place the second. Within a five-face, two entries differ by one bit exactly when consecutive. Adjacent five-faces use disjoint five-bit labels. Thus there are eight components on 14 vertices each, for 112 vertices and 104 edges. This gives the same maximum order of 112 for every component limit from 8 to 13. At that order the [104-edge maximisers](../dec12-global/SHARP8.md) form 1,173 classes.
 
 ## Reducing 113 vertices to seven-cube tests
 
