@@ -13,7 +13,7 @@
 \newtheorem{lemma}{Lemma}
 \title{The Nine-Dimensional Snake Problem:\\A Short Explanation of the Current Argument}
 \author{Iori Hironaka \quad Tommy Ma \quad Steven Zhan}
-\date{Research state after Round 332, 11 December 2026}
+\date{Research state after Round 333, 12 December 2026}
 \begin{document}
 \maketitle
 
@@ -3662,6 +3662,28 @@ Around opposite support 507 with 42 alone, removing at most three old
 sites and adding at most three new ones gives exact maximum 191,
 even when both native returns can take any positive length.
 
+\subsection*{What changes when a second connector is released?}
+Keep the four native runs exact, including the 13-edge and 35-edge
+nonterminal returns, with site 42 present and 193 absent. Three
+placements of the longer return, numbered 408, 563 and 565, now have
+exact maximum 187 even when the whole opposite facet and both global
+ends are free.
+
+At placement 563, removing three opposite sites and adding five to
+its 185-edge path gives 187. The native runs occur in a different
+order. Placements 563 and 565 can both attain 187 while retaining
+the entire parent connector from 434 to 378. Keeping the connector
+from 457 to 417 instead gives exact maximum 185 in both placements.
+At placement 408, any path avoiding opposite site 257 can be
+transferred to the earlier placement 378 at the same length. A
+separate exclusion covers paths containing 257.
+
+In the seven-cube, a 49-edge parent keeps all four native runs
+and reaches an optimum 50-edge path from Palani's
+catalogue~\cite{palani} by releasing two of its three internal
+connectors. Keeping any two of the three gives exact maximum 49,
+even with both ends free.
+
 \smallskip
 {\small Detailed proofs, witnesses and verification records are retained
 in the companion manuscript, including its section on two nonterminal returns.
@@ -3677,5 +3699,11 @@ F.~Barahona and A.~R.~Mahjoub. On the cut polytope.
 
 \bibitem{oeis} OEIS Foundation. \emph{A099155: Maximum length of a simple path with no chords in the $n$-dimensional hypercube}. \url{https://oeis.org/A099155}. Accessed 29 October 2026.
 \bibitem{orland} P.~Orland et al. \emph{New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction}. arXiv:2607.15270v3, 30 September 2026. \url{https://arxiv.org/html/2607.15270v3}.
+\bibitem{palani}
+A.~Palani. \emph{An Analysis of Hypercube Space for Solving the
+Snake-In-The-Box Problem}. MSc thesis, University of Georgia, 2010,
+Tables~5.1 and~5.2.
+\url{https://openscholar.uga.edu/record/17854/files/palani_ananta_201005_ms.pdf}.
+
 \end{thebibliography}
 \end{document}

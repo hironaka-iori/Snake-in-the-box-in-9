@@ -369,3 +369,4 @@ Open a round to read its account and supporting material. The [milestone guide](
 | 330 | [Lengthening the short return in a 191-edge parent](330-lengthening-two-returns/README.md) |
 | 331 | [Rebuilding two returns in separate native compartments](331-rebuilding-the-longer-return/README.md) |
 | 332 | [The extension through 193 and the exact maximum for longer-return placement 378](332-escaping-the-native-exchange-component/README.md) |
+| 333 | [Releasing a second connector and proving the 187-edge maxima](333-releasing-a-second-connector/README.md) |

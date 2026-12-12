@@ -36,7 +36,7 @@
 \title{Bounds and Constructions for the\\
 Nine-Dimensional Snake-in-the-Box Problem}
 \author{Iori Hironaka \and Tommy Ma \and Steven Zhan}
-\date{Research state after Round 332, 11 December 2026}
+\date{Research state after Round 333, 12 December 2026}
 \begin{document}
 \hypersetup{pageanchor=false}
 \pagenumbering{gobble}
@@ -252,7 +252,7 @@ census, local count and share certificates, and a finite potential summed
 along every actual snake. Section~\ref{sec:bound231} records the 230 theorem and the earlier bound of 231. Section~\ref{sec:bound233} preserves the earlier completed
 233 chain, and Section~\ref{sec:upper-proof} preserves the 235 argument
 and its empty-square refinement with their original constants.
-The contributor's branch on 11 December 2026 continued to state the
+The contributor's branch on 12 December 2026 continued to state the
 unconditional upper bound 230. Its Lean 4.35 audit checked 43,846
 certificate interfaces and 728 specification modules. The branch
 also states 229 under a stronger share-table assumption.
@@ -17932,6 +17932,85 @@ Proposition~\ref{prop:far-first331} examines 16,378,654 opposite
 occupations after the degree and native-interior restrictions. The
 aligned 191-edge parent attains the bound.
 
+\subsection{Releasing a second opposite connector}
+\label{sec:second-connector333}
+Use the labelled placements of Section~\ref{sec:square332}. The exact
+native occupation consists of the marked 35-edge arm, the 12-edge arm
+extended by 42, the 13-edge return and the chosen 35-edge longer
+return. Site 193 is absent. Both designated returns cross to the
+opposite facet at both tips.
+
+\begin{theorem}\label{thm:second-connector333}
+For each of longer-return placements 408, 563 and 565, the exact
+maximum is 187 edges. The order and directions of the four native
+runs, all opposite vertices and both global endpoints are free.
+For placements 563 and 565, keeping the entire connector from 434
+to 378 of the aligned 191-edge parent still permits 187 edges.
+Keeping the entire connector from 457 to 417 instead gives exact
+maximum 185 in each placement.
+\end{theorem}
+\begin{proof}
+Start with the 185-edge path of Section~\ref{sec:square332} at
+placement 563, obtained from opposite support 507. Remove opposite
+sites 280, 322 and 385 and insert 256, 328, 332, 334 and 481.
+Traversal from 133 now visits the native runs in the order
+$133$ to $201$, $42$ to $36$, $161$ to $178$, and $122$ to $75$,
+ending at opposite site 284. The connector from 434 to 378 is
+unchanged. All 188 vertices are distinct, and among their 17,578
+unordered pairs precisely the 187 consecutive pairs have Hamming
+distance one. The saved paths for placements 565 and 408 pass the
+same check. The 187-edge path at 565 can likewise retain the connector
+from 434 to 378.
+
+With the opposite facet free, a checked refutation at the threshold
+of 188 excludes both 563 and 565. Requiring all sites of the
+connector from 457 to 417 gives a checked refutation at 186 for both
+placements. Their earlier 185-edge constructions attain this bound.
+These decisions require crossings at all four tips of the two
+designated returns and allow all compatible orientations and orders.
+
+Placements 408 and 378 have the same longer-return tips, 26 and 75.
+Their native occupations differ only at the middle site of the square
+detour $(0,64,65)$ versus $(0,1,65)$. If opposite site 257 is absent,
+substituting 1 for 64 carries any completion at 408 to a completion
+of the same length at 378. The substitution preserves all native
+adjacencies along the return, and the only possible new opposite
+contact is the mirror 257 of site 1. Section~\ref{sec:square332}
+gives the exact maximum 187 at 378. With 257 present, a separate
+checked refutation at 188 completes the upper bound for 408.
+\end{proof}
+
+A seven-cube example shows that releasing a second connector can be
+necessary to improve. A 49-edge parent has four native runs and
+three internal opposite connectors. Keep its exact native occupation
+and any two of these connectors. Both outer ends and all other
+opposite choices remain free. After forbidding opposite vertices
+adjacent to a compulsory site of degree two, and those with more
+than two compulsory neighbours, the three cases have 17, 15 and 15
+eligible optional sites. Checking the subsets large enough to match
+the parent gives exact maximum 49 in each case. With only the
+connector from 51 to 34 retained, the same native occupation reaches
+the seven-cube optimum of 50 in class 9 of Palani's
+catalogue~\cite{palani}. The middle opposite run now goes from 22
+to 114, and the last two native runs exchange order.
+
+An eight-cube parent of 96 edges has seven native runs. Keeping their
+exact occupation and any five of the six internal opposite connectors
+permits at most 97 edges, with both tails free. Rebuilding the first
+connector permits 97, and changing a second reaches Carlson's optimum
+of 98 with all seven native runs retained.
+
+The \href{https://github.com/hironaka-iori/Snake-in-the-box-in-9/blob/8278f9519b7be21c2c1715cbb8d3ce4cfa2c7c2e/milestones/42-new-methods/G/audit_independent/README.md}{contributor's independent audit}
+counts paths with few transitions in four prescribed coordinates. The greatest numbers of vertices with at
+most one, two, three and four such transitions are 26, 39, 52 and 64
+respectively. Two independent search implementations in the contributor's
+record give the last upper bound. Fourteen transitions give at most 15
+successive five-dimensional segments. Group them into at most three consecutive
+blocks of at most five segments, each of order at most 64. Thus a snake
+of at least 192 edges has at least 15 transitions on every choice of
+four coordinates. This necessary condition holds independently of which
+facet or which native returns are prescribed.
+
 \section{A numerical conjecture and its limitations}\label{sec:hypothesis}
 \begin{center}
 \begin{tabular}{rrrr}
@@ -21194,6 +21273,12 @@ H.~H. L\'opez, C. Renter\'ia-M\'arquez and R.~H. Villarreal,
 A. Valyuzhenich and K. Vorob'ev, \emph{Minimum supports of functions
 on the Hamming graphs with spectral constraints}, Section~3.
 \url{https://arxiv.org/abs/1807.09139}.
+
+\bibitem{palani}
+A.~Palani. \emph{An Analysis of Hypercube Space for Solving the
+Snake-In-The-Box Problem}. MSc thesis, University of Georgia, 2010,
+Tables~5.1 and~5.2.
+\url{https://openscholar.uga.edu/record/17854/files/palani_ananta_201005_ms.pdf}.
 
 \end{thebibliography}
 \end{document}
