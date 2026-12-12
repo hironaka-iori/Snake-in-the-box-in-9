@@ -1,3 +1,18 @@
 # In-flight work at the 2026-12-12 ~11:45Z pause (restart from scratch). Format: worker: items
 LOCAL: r=4 shard 7 (left: 111:8 116:3 120:7 125:2 129:6); oneseg 0121012 S=0 coordinator (resume /home/user/farm230/oneseg_coord.sh; in flight shards 6,10,14)
 M1: 128:6 TL14400 (_m1c); 117:6 TL43200 (_m1_long2); 110:8 TL43200 (_m1_long3)
+fold30: 39:5 TL43200 (_f30_long2); H oneseg 0102010 S=0 shards 77, 84-87
+D: TAGS=25:6,27:5 (_retag.txt); TAGS=27:8,27:6 (_retag.txt); TAGS=77:5,77:6,77:8,82:7,91:7,97:8,107:5,129:8 (_d2); TAGS=79:5,79:8,80:5,81:5,81:6 (_d4) — all TL14400
+B: set9a 74:5,78:8,103:5 (_b2); set9b 111:5,9:5,81:8,7:5,90:8,70:5 (_b3); set22 68:6,68:8,69:5,69:8,70:6,70:8,71:6 (_b5) — TL14400; 72:5 TL43200 (_b_long); NEW hard: 68:5
+M9: 63:5 TL43200 (_m9_long2); 84:5 (_m9h); 82:8,83:8 (_m9e); 48:5,84:8,84:6 (_m9g) — TL14400
+R3w20: 51:8, 125:5 TL14400 (_r3w20)
+J: resume milestones/42-new-methods/J/resume_all.sh (L40 sweep snakes 77-130; crossover from match 55,852/109,511)
+C: c2 72:7,72:8,73:5,73:6; c3 74:8,75:8,76:8,77:2 — TL14400; 117:5 TL43200 (_c_long); H oneseg shards 81,82,83
+K: cd K && nohup ./run.sh & ; nohup ./autocommit.sh &  (phase 3 ~15.7k of 21,493 left; phases 4-5 not started)
+M2: r=4 shards 27 (at 87:4) and 28 (at 87:5) TL7200; retag A 44:6,48:6,50:5,52:5,53:6,54:8,56:5,57:8; retag B 44:5,45:8,48:8,51:6,52:7,54:6,55:8,57:6,60:6 (_m2) TL14400
+M6: r=4 shard 36 TL7200; 125:6 TL14400 (_m6); H oneseg shards 72,73. NEW TIMEOUT: 70:6
+M5: H oneseg shards 99,96,93,92,91..88 (unstable container; prefer moving to stable workers)
+H: ./run_oneseg.sh 193 100 4 (0102101 S=1 82 shards left, then S=0); ./rerun_w7.sh (24 keys)
+M8: r=4 shard 32 TL7200; 114:8,114:6 TL14400 (_m8); 41:5 TL43200 (_m8_long2); 94:5 TL14400 (_m8c). NEW TIMEOUT: 123:5
+NEW TIMEOUT tags needing retag (TL14400): 78:6 (M2), 70:6 (M6), 123:5 (M8). NEW hard (TL43200): 68:5 (B)
+Pending replies: E, G, S0, R3w16, M3, M4
