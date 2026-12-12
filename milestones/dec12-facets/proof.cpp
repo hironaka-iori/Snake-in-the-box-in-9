@@ -226,6 +226,49 @@ void product(const vector<Row> &L, const vector<Row> &R, int minimum, Callback j
         }
     }
 }
+// Permute axes, then enumerate translations in Gray order.
+struct Action {
+    unsigned perm[64]{};
+    U operator()(U s) const {
+        U r = 0;
+        for (; s; s &= s - 1)
+            r |= U(1) << perm[countr_zero(s)];
+        return r;
+    }
+};
+vector<Action> group;
+void stabilize(U a) {
+    group.clear();
+    array<int, 6> order = {0, 1, 2, 3, 4, 5};
+    do {
+        Action p;
+        for (int j = 0; j < 6; ++j)
+            p.perm[1 << j] = 1 << order[j];
+        for (int i = 1; i < 64; ++i)
+            p.perm[i] = p.perm[i & (i - 1)] | p.perm[i & -i];
+        U image = p(a);
+        for (unsigned k = 0; k < 64; ++k) {
+            if (k)
+                image = U(q.flip(image, countr_zero(k)));
+            if (image != a)
+                continue;
+            Action f = p;
+            unsigned offset = k ^ (k >> 1);
+            for (auto &b : f.perm)
+                b ^= offset;
+            if (f(a) != a)
+                throw runtime_error("bad symmetry");
+            group.push_back(f);
+        }
+    } while (next_permutation(order.begin(), order.end()));
+}
+bool representative(U x) {
+    for (const auto &f : group)
+        if (f(x) < x)
+            return false;
+    return true;
+}
+
 struct Check {
     Test test;
     long long seen[65]{}, open[65]{};
@@ -236,6 +279,8 @@ struct Check {
             return;
         // a is a largest Q6 section. The two new rows fill the opposite
         // section. Neither row can make its parallel section larger than p.
+        if (n != 57)
+            stabilize(a.mask);
         unsigned low = unsigned(a.mask), high = unsigned(a.mask >> 32);
         for (int k = r - popcount(low); k <= popcount(high); ++k) {
             auto L = layer(low, unsigned(a.full), k);
@@ -263,7 +308,7 @@ struct Check {
                 if (!keep || components(w, 7) != n - e)
                     return;
                 ++seen[n];
-                if (n == 57 ? e > 48 : test.test(w, n == 59 ? 48 : 100)) {
+                if (n == 57 ? e > 48 : test.test(w, n == 58 ? 48 : 100)) {
                     ++open[n];
                     if (open[n] < 30)
                         cout << "open " << n << " " << U(w) << " " << U(w >> 64) << " " << e
@@ -280,8 +325,8 @@ int main() {
     auto six = make_six(29);
     Check obj;
     obj.minimum[57] = 48; // Check the auxiliary lemma, including equality.
-    obj.minimum[58] = 46; // Equal populations: retain the edge-richer side.
-    obj.minimum[59] = 43; // At least 91 edges total, at most 48 opposite.
+    obj.minimum[58] = 42; // The opposite 57 sites give at most 48 of the 90 edges.
+    obj.minimum[59] = 35; // The opposite 56 sites give at most 55 edges.
     for (int n = 57; n <= 64; ++n) {
         obj.test.nodes = 0;
         for (auto a : six)
@@ -291,5 +336,5 @@ int main() {
         if (!obj.seen[n] || obj.open[n])
             return 1;
     }
-    cout << "No induced linear forest of order 116 with at most 13 components in Q8.\n";
+    cout << "No induced linear forest of order 115 with at most 13 components in Q8.\n";
 }
