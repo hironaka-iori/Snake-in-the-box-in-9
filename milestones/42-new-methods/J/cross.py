@@ -52,6 +52,12 @@ def covering_pairs(N, confl, L, maxpairs):
         step = len(res) / maxpairs
         res = [res[int(k * step)] for k in range(maxpairs)]
     return res
+import hashlib
+def canon_key(C):
+    def w(s):
+        t = [(s[k] ^ s[k+1]).bit_length() - 1 for k in range(len(s) - 1)]; m = {}
+        return tuple(m.setdefault(c, len(m)) for c in t)
+    return hashlib.md5(repr(min(w(C), w(C[::-1]))).encode()).hexdigest()[:16]
 def main():
     mfile, L, T, NS, SH = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
     maxdelta = int(sys.argv[6]) if len(sys.argv) > 6 else 10**9
@@ -61,9 +67,11 @@ def main():
     M.sort(key=lambda x: (x['delta'], -x['m']))
     d = os.path.join(HERE, 'logs', 'cross'); os.makedirs(d, exist_ok=True)
     fn = os.path.join(d, f'{os.path.basename(mfile)}_L{L}_{SH}of{NS}.txt')
-    done = set()
+    done = set(); seenC = set()
     if os.path.exists(fn):
-        for line in open(fn): done.add(line.split(' |')[0])
+        for line in open(fn):
+            done.add(line.split(' |')[0])
+            if ' h=' in line: seenC.add(line.split(' h=')[1].split()[0])
     f = open(fn, 'a')
     for idx, x in enumerate(M):
         if idx % NS != SH: continue
@@ -82,12 +90,16 @@ def main():
             assert Bp[j:j+m+1] == A[i:i+m+1]
             C = A[:i + 1] + Bp[j + 1:]
             N = len(C)
+            h = canon_key(C)
+            if h in seenC:
+                f.write(f'{tag} | DUP h={h}\n'); continue
+            seenC.add(h)
             confl = conflicts(C, i)
             t = time.time()
             if not confl:
                 st = 'DIRECT'
                 if is_snake(n, C) and N - 1 >= 192: found(x['A'], 'direct', C, 'cross direct')
-                f.write(f'{tag} | {N-1} 0 DIRECT\n'); f.flush(); continue
+                f.write(f'{tag} | {N-1} 0 DIRECT h={h}\n'); f.flush(); continue
             pairs = covering_pairs(N, confl, L, 60)
             stats = {}
             for w in pairs:
@@ -97,5 +109,5 @@ def main():
                     assert is_snake(n, p)
                     found(x['A'], w, p, f'cross {tag}')
                     break
-            f.write(f'{tag} | {N-1} {len(confl)} {len(pairs)} {stats} {time.time()-t:.1f}\n'); f.flush()
+            f.write(f'{tag} | {N-1} {len(confl)} {len(pairs)} {stats} {time.time()-t:.1f} h={h}\n'); f.flush()
 main()
